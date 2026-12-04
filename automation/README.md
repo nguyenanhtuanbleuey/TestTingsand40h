@@ -1,0 +1,30 @@
+# HIEC LinkedIn Learning automation
+
+This is a local Playwright runner for the test account. It uses the normal HIEC course catalog and LinkedIn Learning video player. It does not call progress or EC Points write APIs. The existing `E:\test-mooc\ec-points-framework` is a separate localhost simulator and does not update `member.hiec.com.vn`.
+
+## How it works
+
+- At 07:00, `start` picks up to four LinkedIn Learning courses aiming at 8 hours of unviewed video time measured from each LinkedIn contents list (catalog durations are only the first estimate), opens them, and plays every video at 2x in parallel. A course with any video already marked Viewed is skipped and replaced, because its catalog duration includes watched time. DevOps Foundations, Urban Futures and Measuring Sustainable Development are always excluded. The run records catalog minutes, measured unviewed video minutes and any shortfall. It logs stalls or login failures and never seeks to the end of a video.
+- At 19:00, `review` reads the EC Points page and records the hours and points actually displayed. HIEC says LinkedIn data updates daily, so a completed video run may appear later. If `start` is still running, `review` asks it to read the page and waits up to 15 minutes.
+- Chrome uses a dedicated Playwright profile in `work\hiec-automation\chrome-profile`. It cannot safely attach to the already running Keshi profile, so the same test accounts need a one-time sign-in in this profile.
+- Run logs and state live under `work\hiec-automation`. Do not share the Chrome profile directory; it contains login sessions.
+
+## State folder
+
+Set `HIEC_STATE_DIR` to choose where the Chrome profile, logs and state are kept (a relative path is resolved from the project folder). Without it, an existing `..\..\work\hiec-automation` folder is used, otherwise `%LOCALAPPDATA%\hiec-automation`. The paths below named `work\hiec-automation` mean this folder. For scheduled tasks, set it as a user environment variable (`setx`) and sign out and in again.
+
+## One-time sign-in
+
+From this folder run `npm install`, then `npm run setup`. A Chrome window opens HIEC and LinkedIn Learning. Sign in to the test accounts, return to the terminal, and press Enter. The setup command checks both sign-ins and saves the browser profile.
+
+## Run now
+
+Run `npm run start` to begin a full daily run immediately. It may take several hours depending on course duration and site behavior. Run `npm run review` to read EC Points, or `npm run status` for the saved run state.
+
+## Daily schedule
+
+Run `powershell -ExecutionPolicy Bypass -File .\install-tasks.ps1` once. It creates two Windows tasks for 07:00 and 19:00 in the computer's local time zone. The tasks run when the user is signed in, and run after login if the scheduled time was missed. The computer must be powered on for a run to start. The Task Scheduler entries are named `HIEC LinkedIn Start 0700` and `HIEC EC Points Review 1900`.
+
+If LinkedIn changes its player or HIEC changes its course catalog, inspect `work\hiec-automation\automation.log` and update the selectors. A course counts as viewed only when LinkedIn marks every video in its table of contents; quizzes are not attempted. Only the EC Points page can confirm recorded hours.
+
+`npm run smoke -- <linkedin-course-url>` checks login, EC Points, course selection and the table of contents without starting a course or playing video.

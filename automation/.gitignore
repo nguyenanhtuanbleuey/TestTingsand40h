@@ -1,0 +1,7 @@
+node_modules/
+*.log
+state.json
+auth-state.json
+chrome-profile/
+run.lock
+review-request
