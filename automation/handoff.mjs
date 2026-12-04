@@ -23,6 +23,15 @@ export async function waitForReview({ runOwn, readState, requestPath, timeoutMs 
   }
 }
 
+// Task Scheduler's "End" kills only the PowerShell wrapper, so the runner must notice and exit by itself.
+export function watchParent(pid, onGone, intervalMs = 2000) {
+  if (!pid) return;
+  setInterval(() => {
+    try { process.kill(pid, 0); }
+    catch (error) { if (error.code !== 'EPERM') onGone(); }
+  }, intervalMs).unref();
+}
+
 // Returns a stop function that waits for any read in flight, so the browser is not closed under it.
 export function serveReviewRequests({ requestPath, read, onError, intervalMs = 15000 }) {
   let inFlight = null;

@@ -33,6 +33,7 @@ $info.Arguments = '/d /s /c ""{0}" "{1}" {2} >> "{3}" 2>&1"' -f $node, $script, 
 $info.WorkingDirectory = $base
 $info.UseShellExecute = $false
 $info.CreateNoWindow = $true
+$info.EnvironmentVariables['HIEC_PARENT_PID'] = [string]$PID
 $process = [System.Diagnostics.Process]::Start($info)
 $process.WaitForExit()
 exit $process.ExitCode

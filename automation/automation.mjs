@@ -3,9 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import readline from 'node:readline/promises';
 import { chromium } from 'playwright-core';
-import { chooseCourses, courseSlugOf, durationFromCard, isKnownPartial, isLoginUrl, lessonSeconds, parseCardValue, redact,
+import { chooseCourses, contentLessons, courseSlugOf, durationFromCard, hasVideoContent, isKnownPartial, isLoginUrl, lessonSeconds, parseCardValue, redact,
   safeUrl, selectFreshCourses, tocProgress } from './core.mjs';
-import { serveReviewRequests, waitForReview } from './handoff.mjs';
+import { serveReviewRequests, waitForReview, watchParent } from './handoff.mjs';
 import { resolveStateDir } from './paths.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -75,6 +75,12 @@ async function browser(headless) {
     viewport: { width: 1440, height: 900 },
     args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'],
     acceptDownloads: false
+  });
+  // LinkedIn autoplays on open, which marks videos viewed. Media stays paused until playLesson allows it.
+  await context.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { return window.hiecPlay ? play.call(this) : Promise.resolve(); };
+    document.addEventListener('play', (event) => { if (!window.hiecPlay) event.target.pause(); }, true);
   });
   // The snapshot only fills gaps. Overwriting live values would replay stale SSO tokens on every navigation.
   const auth = readAuth();
@@ -169,7 +175,7 @@ async function catalogCandidates(page, usedTitles) {
         candidates.push({ title: item.title, minutes, pageNo });
     }
     // Keep spare candidates to replace any that turn out to be partly viewed.
-    if (candidates.length >= 24 && chooseCourses(candidates.slice(-40), targetMinutes, 4)) break;
+    if (candidates.length >= 48 && chooseCourses(candidates.slice(-40), targetMinutes, 4)) break;
     const next = page.locator('.ant-pagination-next button');
     if (!(await next.count()) || !(await next.isEnabled())) break;
     await nextCatalogPage(page, pageNo);
@@ -216,7 +222,7 @@ async function readToc(page, slug) {
   const collapsed = page.locator('.classroom-toc-section button[aria-expanded="false"]');
   for (let n = await collapsed.count(); n > 0 && await collapsed.count(); n--) await collapsed.first().click({ timeout: 5000 });
   return page.locator('a.classroom-toc-item__link').evaluateAll((anchors, courseSlug) => anchors
-    .filter((anchor) => new URL(anchor.href).pathname.startsWith('/learning/' + courseSlug + '/') && /\bvideo\b/i.test(anchor.textContent || ''))
+    .filter((anchor) => new URL(anchor.href).pathname.startsWith('/learning/' + courseSlug + '/') && /video$/i.test((anchor.textContent || '').trim()))
     .map((anchor) => ({
       title: (anchor.textContent || '').replace(/\s+/g, ' ').replace(/\((?:Viewed|In progress)\)/i, '').trim(),
       href: anchor.href,
@@ -255,6 +261,7 @@ async function playLesson(page, slug, lesson, courseTitle) {
     const data = await page.evaluate(() => {
       const element = document.querySelector('video');
       if (!element) return null;
+      window.hiecPlay = true;
       element.muted = true;
       element.playbackRate = 2;
       if (element.paused && !element.ended) element.play().catch(() => {});
@@ -293,10 +300,17 @@ async function markedComplete(page, slug, lesson) {
 }
 
 async function playCourse(page, item, state) {
-  const { slug, lessons } = await lessonsFor(page);
+  const found = await lessonsFor(page);
+  const { slug } = found;
+  // Trailers are neither played nor counted.
+  const lessons = contentLessons(found.lessons);
+  const { videoMinutes } = tocProgress(lessons);
+  if (!hasVideoContent(videoMinutes, item.minutes))
+    throw new Error('Only ' + videoMinutes + ' of ' + item.minutes + ' catalog minutes are course video');
   const alreadyViewed = lessons.filter((lesson) => lesson.completed).length;
-  log('Course lessons found', { title: item.title, count: lessons.length, alreadyViewed });
+  log('Course lessons found', { title: item.title, count: lessons.length, alreadyViewed, videoMinutes });
   const unverified = [];
+  const newlyViewed = [];
   for (const lesson of lessons) {
     if (lesson.completed) continue;
     let verified = false;
@@ -310,14 +324,20 @@ async function playCourse(page, item, state) {
         log('Lesson attempt failed', { courseTitle: item.title, lesson: lesson.title, attempt, error: error.message });
       }
     }
-    if (verified) log('Lesson marked viewed', { courseTitle: item.title, lesson: lesson.title });
-    else unverified.push(lesson.title);
+    if (verified) {
+      newlyViewed.push(lesson);
+      log('Lesson marked viewed', { courseTitle: item.title, lesson: lesson.title });
+    } else unverified.push(lesson.title);
   }
   if (unverified.length) throw new Error(unverified.length + ' of ' + lessons.length + ' videos not marked viewed by LinkedIn');
+  if (!newlyViewed.length) throw new Error('No video was newly viewed in this run');
+  const result = { newlyViewedVideos: newlyViewed.length,
+    newlyViewedMinutes: Math.floor(newlyViewed.reduce((sum, lesson) => sum + lesson.seconds, 0) / 60) };
   state.playedTitles ||= [];
   if (!state.playedTitles.includes(item.title)) state.playedTitles.push(item.title);
   saveState(state);
-  log('All course videos marked viewed', { title: item.title, lessons: lessons.length, alreadyViewed });
+  log('All course videos marked viewed', { title: item.title, lessons: lessons.length, alreadyViewed, ...result });
+  return result;
 }
 
 async function start() {
@@ -331,7 +351,7 @@ async function start() {
     try {
       context = await browser(true);
       const catalog = await context.newPage();
-      const used = [...(state.playedTitles || []), ...(state.partlyViewedTitles || [])];
+      const used = [...(state.playedTitles || []), ...(state.partlyViewedTitles || []), ...(state.noVideoTitles || [])];
       const candidates = await catalogCandidates(catalog, new Set(used.map((x) => x.toLowerCase())));
       run.skipped = [];
       const fail = (index, error) => {
@@ -352,13 +372,14 @@ async function start() {
             throw error;
           }
         },
-        reject: async (item, found) => {
-          const skipped = { title: item.title, catalogMinutes: item.minutes, viewedVideos: found.viewedVideos,
-            unviewedMinutes: found.unviewedMinutes };
+        reject: async (item, found, reason) => {
+          const skipped = { title: item.title, reason, catalogMinutes: item.minutes, videoMinutes: found.videoMinutes,
+            viewedVideos: found.viewedVideos };
           run.skipped.push(skipped);
-          state.partlyViewedTitles = [...new Set([...(state.partlyViewedTitles || []), item.title])];
+          const list = reason === 'partly_viewed' ? 'partlyViewedTitles' : 'noVideoTitles';
+          state[list] = [...new Set([...(state[list] || []), item.title])];
           saveState(state);
-          log('Skipped partly viewed course', skipped);
+          log('Skipped course', skipped);
           await found.page.close();
         },
         release: async (entry) => entry.page.close(),
@@ -374,6 +395,9 @@ async function start() {
       log('Daily plan selected', { date: run.date, courses: run.courses, catalogMinutes: run.catalogMinutes,
         unviewedVideoMinutes: run.unviewedVideoMinutes, targetMinutes, shortfallMinutes: run.shortfallMinutes,
         totalsDiffer: run.catalogMinutes !== run.unviewedVideoMinutes });
+      if (run.shortfallMinutes)
+        log('Target not reachable', { targetMinutes, verifiedMinutes: run.unviewedVideoMinutes,
+          shortfallMinutes: run.shortfallMinutes, skipped: run.skipped.length });
       await saveAuth(context);
       stopServing = serveReviewRequests({
         requestPath: reviewRequestPath,
@@ -388,16 +412,16 @@ async function start() {
       // Each course settles on its own so one failure does not close the browser under the others.
       await Promise.all(opened.map(async ({ index, item, page }) => {
         try {
-          await playCourse(page, item, state);
-          run.courses[index].status = 'videos_viewed';
+          Object.assign(run.courses[index], await playCourse(page, item, state), { status: 'videos_viewed' });
           saveState(state);
         } catch (error) { fail(index, error); }
       }));
+      run.newlyViewedMinutes = run.courses.reduce((sum, course) => sum + (course.newlyViewedMinutes || 0), 0);
       const done = run.courses.filter((course) => course.status === 'videos_viewed').length;
       run.status = done === run.courses.length ? 'videos_viewed' : done ? 'partial' : 'failed';
       if (done !== run.courses.length || run.shortfallMinutes) process.exitCode = 1;
       log('Daily run finished', { date: run.date, status: run.status, viewed: done, planned: run.courses.length,
-        shortfallMinutes: run.shortfallMinutes });
+        newlyViewedMinutes: run.newlyViewedMinutes, shortfallMinutes: run.shortfallMinutes });
     } catch (error) {
       run.status = 'failed';
       run.error = redact(error.message);
@@ -484,7 +508,7 @@ async function smoke(courseURL) {
       const { hours, points, completedText } = await readPoints(page);
       log('Smoke: EC Points readable', { hours, points, completedText });
       const state = readState();
-      const used = new Set([...(state.playedTitles || []), ...(state.partlyViewedTitles || [])].map((x) => x.toLowerCase()));
+      const used = new Set([...(state.playedTitles || []), ...(state.partlyViewedTitles || []), ...(state.noVideoTitles || [])].map((x) => x.toLowerCase()));
       const plan = chooseCourses((await catalogCandidates(page, used)).slice(-40), targetMinutes, 4);
       if (!plan) throw new Error('No eligible plan');
       log('Smoke: provisional plan (viewed lessons are checked only by start)', { courses: plan.courses, catalogMinutes: plan.total });
@@ -495,12 +519,16 @@ async function smoke(courseURL) {
       if (courseURL) {
         await page.goto(courseURL, { waitUntil: 'domcontentloaded' });
         const { slug, lessons } = await lessonsFor(page);
-        log('Smoke: LinkedIn contents', { slug, videos: lessons.length, ...tocProgress(lessons),
-          videoMinutes: Math.round(lessons.reduce((sum, x) => sum + x.seconds, 0) / 60) });
+        log('Smoke: LinkedIn contents', { slug, videos: lessons.length, ...tocProgress(lessons) });
       }
     } finally { await context.close(); }
   });
 }
+
+watchParent(Number(process.env.HIEC_PARENT_PID), () => {
+  log('Task wrapper was stopped; exiting');
+  process.exit(1);
+});
 
 const command = process.argv[2];
 try {

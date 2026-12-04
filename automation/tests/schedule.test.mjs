@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
-import { isKnownPartial, lessonSeconds, selectFreshCourses, tocProgress } from '../core.mjs';
+import { spawn, spawnSync } from 'node:child_process';
+import { isKnownPartial, isTrailer, lessonSeconds, rejectionReason, selectFreshCourses, tocProgress } from '../core.mjs';
 import { serveReviewRequests, waitForReview } from '../handoff.mjs';
 import { resolveStateDir } from '../paths.mjs';
 
@@ -25,18 +25,19 @@ test('counts unviewed video time from contents entries', () => {
   assert.equal(lessonSeconds('The foundations of DevOps 50s video'), 50);
   assert.equal(lessonSeconds('Chapter Quiz 8 questions'), 0);
   assert.deepEqual(tocProgress([{ completed: true, seconds: 300 }, { completed: false, seconds: 120 }]),
-    { viewedVideos: 1, unviewedMinutes: 2 });
+    { viewedVideos: 1, unviewedMinutes: 2, videoMinutes: 7 });
 });
 
-const select = async (minutes, video = {}, viewed = []) => {
+const select = async (minutes, video = {}, viewed = [], options = {}) => {
   const calls = { rejected: [], released: [] };
   const accepted = await selectFreshCourses({
     candidates: minutes.map((value, n) => ({ title: 'C' + n, minutes: value })),
     inspect: async (item) => ({ viewedVideos: viewed.includes(item.title) ? 3 : 0,
-      unviewedMinutes: video[item.title] ?? item.minutes }),
+      unviewedMinutes: video[item.title] ?? item.minutes, videoMinutes: video[item.title] ?? item.minutes }),
     reject: async (item) => calls.rejected.push(item.title),
     release: async (entry) => calls.released.push(entry.item.title),
-    onError: async (item, error) => { throw error; }
+    onError: async (item, error) => { throw error; },
+    ...options
   });
   return { ...calls, titles: accepted.map((entry) => entry.item.title),
     verified: accepted.reduce((sum, entry) => sum + entry.unviewedMinutes, 0) };
@@ -56,8 +57,8 @@ test('adds a course when verified video time is below the catalog total', async 
 });
 
 test('swaps the shortest course when all four slots are short', async () => {
-  const result = await select([120, 120, 120, 120, 300], { C0: 100 });
-  assert.deepEqual(result.released, ['C0']);
+  const result = await select([120, 120, 120, 120, 300], { C3: 100 });
+  assert.deepEqual(result.released, ['C3']);
   assert.ok(result.titles.includes('C4'));
   assert.equal(result.verified, 660);
 });
@@ -126,4 +127,66 @@ test('state folder: override, then existing legacy folder, then per-user default
   check({}, legacy);
   check({ HIEC_STATE_DIR: path.join(root, 'custom state') }, path.join(root, 'custom state'));
   check({ HIEC_STATE_DIR: 'relative-state' }, path.join(base, 'relative-state'));
+});
+
+test('trailers never count, viewed or not', () => {
+  assert.ok(isTrailer('Insurance and the SDGs trailer 2m 44s video'));
+  assert.ok(isTrailer('Breast cancer care: Course format  5s video'));
+  assert.ok(isTrailer('Format note 5s video'));
+  assert.ok(!isTrailer('How to cut a trailer for your film 4m 2s video'));
+  const trailer = { title: 'X trailer 2m video', seconds: 120 };
+  const lesson = { title: 'Basics 5m video', seconds: 300, completed: false };
+  for (const completed of [false, true])
+    assert.deepEqual(tocProgress([{ ...trailer, completed }, lesson]),
+      { viewedVideos: 0, unviewedMinutes: 5, videoMinutes: 5 });
+});
+
+test('rejects zero-minute, trailer-only and text courses', async () => {
+  const trailerOnly = tocProgress([{ title: 'Format note 5s video', seconds: 5, completed: true }]);
+  assert.equal(rejectionReason(trailerOnly, 146), 'no_video_content');
+  assert.equal(rejectionReason({ viewedVideos: 0, unviewedMinutes: 3, videoMinutes: 3 }, 146), 'no_video_content');
+  assert.equal(rejectionReason({ viewedVideos: 9, unviewedMinutes: 0, videoMinutes: 146 }, 146), 'partly_viewed');
+  const result = await select([146, 118, 240, 240], { C0: 0, C1: 0 });
+  assert.deepEqual(result.titles.sort(), ['C2', 'C3']);
+});
+
+test('keeps replacing beyond three rejections, within the limit', async () => {
+  const minutes = [240, 240, 240, 240, 240, 240, 240];
+  const text = { C0: 0, C1: 0, C2: 0, C3: 0, C4: 0 };
+  assert.equal((await select(minutes, text)).verified, 480);
+  const limited = await select(minutes, text, [], { maxInspections: 3 });
+  assert.equal(limited.rejected.length, 3);
+  assert.equal(limited.verified, 0);
+});
+
+test('fills the available slots when the target cannot be reached', async () => {
+  const result = await select([30, 40, 50, 60, 20]);
+  assert.deepEqual(result.titles.sort(), ['C0', 'C1', 'C2', 'C3']);
+  assert.equal(result.verified, 180);
+});
+
+test('runner exits when the task wrapper is killed', { skip: process.platform !== 'win32' }, async () => {
+  const root = temp();
+  const base = path.join(root, 'project');
+  const stateDir = path.join(root, 'state');
+  fs.mkdirSync(base, { recursive: true });
+  for (const name of ['run-task.ps1', 'handoff.mjs'])
+    fs.copyFileSync(new URL('../' + name, import.meta.url), path.join(base, name));
+  fs.writeFileSync(path.join(base, 'automation.mjs'), `import fs from 'node:fs';
+import { watchParent } from './handoff.mjs';
+watchParent(Number(process.env.HIEC_PARENT_PID), () => process.exit(1), 100);
+fs.writeFileSync('pid.txt', String(process.pid));
+setTimeout(() => {}, 30000);`);
+  const wrapper = spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+    path.join(base, 'run-task.ps1'), '-Mode', 'start'], { env: envWithout({ HIEC_STATE_DIR: stateDir }) });
+  const until = async (check) => {
+    for (let n = 0; n < 150 && !check(); n++) await new Promise((resolve) => setTimeout(resolve, 100));
+    return check();
+  };
+  const pidFile = path.join(base, 'pid.txt');
+  assert.ok(await until(() => fs.existsSync(pidFile) && fs.readFileSync(pidFile, 'utf8')));
+  const pid = Number(fs.readFileSync(pidFile, 'utf8'));
+  const alive = () => { try { process.kill(pid, 0); return true; } catch { return false; } };
+  wrapper.kill();
+  assert.ok(await until(() => !alive()), 'runner still alive');
 });

@@ -76,52 +76,73 @@ export function lessonSeconds(text) {
   return match ? Number(match[1] || 0) * 3600 + Number(match[2] || 0) * 60 + Number(match[3] || 0) : 0;
 }
 
+// Trailers and format notes are not course content. They are ignored everywhere: viewed or not.
+export function isTrailer(title) {
+  const name = String(title).replace(/\s*(?:\d+h\s*)?(?:\d+m\s*)?(?:\d+s\s*)?video$/i, '').trim();
+  return /\btrailer$|\bcourse format$|^format note$/i.test(name);
+}
+
+export const contentLessons = (lessons) => lessons.filter((lesson) => !isTrailer(lesson.title));
+
 export function tocProgress(lessons) {
-  const unviewed = lessons.filter((lesson) => !lesson.completed);
+  const content = contentLessons(lessons);
+  const unviewed = content.filter((lesson) => !lesson.completed);
+  const minutes = (list) => Math.floor(list.reduce((sum, lesson) => sum + lesson.seconds, 0) / 60);
   return {
-    viewedVideos: lessons.length - unviewed.length,
-    unviewedMinutes: Math.floor(unviewed.reduce((sum, lesson) => sum + lesson.seconds, 0) / 60)
+    viewedVideos: content.length - unviewed.length,
+    unviewedMinutes: minutes(unviewed),
+    videoMinutes: minutes(content)
   };
 }
 
+// Some catalog courses are mostly text articles with a token video; playing videos cannot cover those.
+export const hasVideoContent = (videoMinutes, catalogMinutes) => videoMinutes > 0 && videoMinutes >= catalogMinutes / 2;
+
+export function rejectionReason(found, catalogMinutes) {
+  if (!hasVideoContent(found.videoMinutes, catalogMinutes)) return 'no_video_content';
+  if (found.viewedVideos > 0) return 'partly_viewed';
+  return found.unviewedMinutes > 0 ? null : 'no_video_content';
+}
+
 // The target counts only video time verified as unviewed in each opened course. Catalog durations are just the
-// estimate used to pick what to open. Partly viewed courses are rejected, and rounds are bounded.
-export async function selectFreshCourses({ candidates, target = 480, maxCourses = 4, rounds = 3, inspect, reject,
-  release, onError }) {
+// estimate used to pick what to open next. The number of courses opened is bounded.
+export async function selectFreshCourses({ candidates, target = 480, maxCourses = 4, maxInspections = 20, inspect,
+  reject, release, onError }) {
   const accepted = [];
   const tried = new Set();
   const look = async (item) => {
     tried.add(item.title);
     try {
       const found = await inspect(item);
-      if (found.viewedVideos === 0) return { item, ...found };
-      await reject(item, found);
+      const reason = rejectionReason(found, item.minutes);
+      if (!reason) return { item, ...found };
+      await reject(item, found, reason);
     } catch (error) {
       if (error.name === 'AuthError') throw error;
       await onError(item, error);
     }
     return null;
   };
-  for (let round = 0; round < rounds; round++) {
+  while (tried.size < maxInspections) {
     const need = target - accepted.reduce((sum, entry) => sum + entry.unviewedMinutes, 0);
     if (need <= 0) break;
-    const untried = candidates.filter((item) => !tried.has(item.title));
+    const untried = candidates.filter((item) => !tried.has(item.title) && item.minutes > 0 && item.minutes <= 600);
+    const longest = [...untried].sort((a, b) => b.minutes - a.minutes)[0];
+    if (!longest) break;
     const slots = maxCourses - accepted.length;
     if (slots > 0) {
+      // When no combination can reach the target, still fill the slots with the longest courses left.
       const plan = chooseCourses(untried.slice(-40), need, slots);
-      if (!plan) break;
-      for (const item of plan.courses) {
-        const entry = await look(item);
-        if (entry) accepted.push(entry);
-      }
+      const entry = await look(plan ? plan.courses[0] : longest);
+      if (entry) accepted.push(entry);
       continue;
     }
     // Every slot is used but verified time is short: swap the shortest course for a longer one.
     const shortest = accepted.reduce((a, b) => (b.unviewedMinutes < a.unviewedMinutes ? b : a));
-    const next = untried.filter((item) => item.minutes >= shortest.unviewedMinutes + need && item.minutes <= 600)
+    if (longest.minutes <= shortest.unviewedMinutes) break;
+    const enough = untried.filter((item) => item.minutes >= shortest.unviewedMinutes + need)
       .sort((a, b) => a.minutes - b.minutes)[0];
-    if (!next) break;
-    const entry = await look(next);
+    const entry = await look(enough || longest);
     if (!entry) continue;
     const longer = entry.unviewedMinutes > shortest.unviewedMinutes;
     await release(longer ? shortest : entry);
