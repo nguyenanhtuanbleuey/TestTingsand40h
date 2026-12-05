@@ -12,6 +12,7 @@ Cập nhật: 2026-12-05 (giờ Việt Nam). Nguồn: `automation.log`, `state.j
 - [LinkedIn Learning Help](https://www.linkedin.com/help/learning/answer/a1492905) nêu Certificate of Completion được tạo khi tất cả video của khóa hoàn thành; quiz và exercise file không bắt buộc. Cần kiểm tra các dấu xanh của từng video, rồi `Completed` trong Learning History hoặc certificate. Đây là tiêu chí hoàn thành khóa; giờ/điểm HIEC vẫn phải đọc riêng.
 - Locator cấp khóa quan sát trong Chrome Keshi: `My Content` dẫn tới `/learning/me/my-library/in-progress`, tab `Learning history` dẫn tới `/learning/me/my-library/completed`; mỗi khóa hoàn thành nằm trong `.lls-card-detail-card` với `h3 > a` là tiêu đề và dòng `Completed <ngày>`. Menu của thẻ có `Download certificate`. Bỏ query `?u=...` khi ghi URL vào log.
 - 14:15 ngày 2026-12-05: runner tiếp tục 6 khóa đã chọn, tổng còn 708 phút video chưa xem và phát đồng thời 2 bài. HIEC từ chối phiên đăng nhập khi runner lấy baseline, nhưng lần đọc EC Points lúc 08:26 cùng ngày trước khi chạy là 0h/0 điểm. Không ghi 708 phút là giờ đã học.
+- 19:05 ngày 2026-12-05: `state.json` ghi 566,6 phút video nội dung mới đã `Viewed` trong ngày, vượt mục tiêu 480 phút ở mức video. Ba khóa đã được xác nhận `Completed` trong Learning History; một khóa còn `history_pending`, hai khóa còn `in_progress`. Đây chưa phải số giờ EC Points. Lượt review 19:00 không đọc được HIEC vì profile Playwright bị chuyển tới trang đăng nhập (`AuthError`); lần đọc HIEC gần nhất lúc 08:26 vẫn là 0h/0 điểm. Cần đăng nhập lại profile trước lần đối chiếu tiếp theo, rồi kiểm tra đồng bộ sau khoảng 48 giờ từ khi từng khóa hoàn thành.
 
 ## Theo từng khóa
 
@@ -20,22 +21,22 @@ Cập nhật: 2026-12-05 (giờ Việt Nam). Nguồn: `automation.log`, `state.j
 | DevOps Foundations | Probe: 39 video, 189 phút; 7 bài đã `Viewed` tại thời điểm kiểm tra. | Đã xem một phần; loại khỏi kế hoạch mới. |
 | Urban Futures | Đã phát trong profile Keshi trước runner; chưa đo số bài `Viewed` trong profile automation. | Đã xem một phần theo quan sát ban đầu. |
 | Measuring Sustainable Development | Đã phát trong profile Keshi trước runner; chưa đo số bài `Viewed` trong profile automation. | Đã xem một phần theo quan sát ban đầu. |
-| Insurance and the Sustainable Development Goals by SDG Academy | 19 video ở lần chạy đầu; trailer có thể tự đánh dấu `Viewed`. Kế hoạch cũ đọc 116 phút, lượt chạy bị ngắt trước khi xác minh hoàn thành. | Có video; chưa xác minh hoàn thành. |
-| dbt Essential Training | 39 video; lần đọc sau có 3 bài `Viewed`, 117 phút video nội dung. Bài `Meet the instructor` được đánh dấu trong lượt chạy bị dừng. 08:31 ngày 2026-12-05, lệnh `npm run lesson` bằng profile Playwright phát hết `Introducing the course project` (122 giây) ở 2x và ghi `markedViewed: true`. Lượt tiếp tục 14:16 đánh dấu thêm `Setting expectations` và `Section intro`; **chưa hoàn thành khóa**. | Đang tiếp tục, đã xem một phần. |
+| Insurance and the Sustainable Development Goals by SDG Academy | 19 video ở lần chạy đầu; trailer có thể tự đánh dấu `Viewed`. Ngày 05/12 runner xác nhận `Completed` trong Learning History (state: `history_confirmed`). | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
+| dbt Essential Training | 39 video; lần đọc sau có 3 bài `Viewed`, 117 phút video nội dung. Bài `Meet the instructor` được đánh dấu trong lượt chạy bị dừng. 08:31 ngày 2026-12-05, lệnh `npm run lesson` phát hết `Introducing the course project` (122 giây) và ghi `markedViewed: true`. Đến 19:05 runner ghi `history_pending`; chưa có xác nhận `Completed` trong Learning History. | Có video; chờ xác minh hoàn thành. |
 | Clinical Care for the Heart Failure Patient | Danh mục 146 phút nhưng probe chỉ có bài đọc và 0 phút video nội dung. Bản runner cũ ghi nhầm hoàn thành; bản ghi đó đã được sửa. | Chỉ bài đọc/trailer. |
 | Breast Cancer Types, Treatment, and Survivorship Care | Danh mục 118 phút; chỉ thấy một clip định dạng ngắn, không có phút video nội dung. Bản runner cũ ghi nhầm hoàn thành; bản ghi đó đã được sửa. | Chỉ bài đọc/trailer. |
 | Comprehensive Acute Stroke Care | Đã mở trong lượt chọn khóa đầu; chưa có log đủ để xác nhận thời lượng video. | Chưa kiểm tra đủ. |
 | Dementia: Alzheimer's Disease Patient Care | Đã mở trong lượt chọn khóa đầu; chưa có log đủ để xác nhận thời lượng video. | Chưa kiểm tra đủ. |
 | Mental Health Crisis Intervention and Support for Patients | Danh mục 147 phút, probe 0 phút video nội dung. | Chỉ bài đọc/trailer. |
 | Infection Control | Danh mục 164 phút, probe 0 phút video nội dung. | Chỉ bài đọc/trailer. |
-| AI in the Retail Industry by AI Business School | 17 video, 81 phút nội dung chưa xem tại lúc chọn. Video đầu `Evolution of AI technologies` (3m35s) báo stall ở lần thử đầu; chưa có dấu `Viewed` mới xác nhận. | Có video; đang lỗi phát/kết nối. |
-| Learning Power BI Service by Microsoft Press | 46 video, 185 phút nội dung chưa xem tại lúc chọn; chưa có dấu `Viewed` mới xác nhận. | Có video; chưa xác minh phát hết. |
-| AI in the Insurance Industry by AI Business School | 17 video, 92 phút nội dung chưa xem tại lúc chọn; chưa có dấu `Viewed` mới xác nhận. | Có video; chưa xác minh phát hết. |
-| Value-Based Selling: Win Better Clients by Mastering Outcome-Driven Selling Strategies That Elevate Your Worth | 21 video, 126 phút nội dung chưa xem tại lúc chọn. Video đầu dài 58 giây báo stall ở lần thử đầu; chưa có dấu `Viewed` mới xác nhận. | Có video; đang lỗi phát/kết nối. |
+| AI in the Retail Industry by AI Business School | 17 video, 81 phút nội dung chưa xem tại lúc chọn. Video đầu từng báo stall; ngày 05/12 runner xác nhận `Completed` trong Learning History. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
+| Learning Power BI Service by Microsoft Press | 46 video, 185 phút nội dung chưa xem tại lúc chọn. Đến 19:05 runner còn `in_progress`; log 19:04 xác nhận thêm bài `Building basic report visuals` được `Viewed`. | Có video; đang phát tiếp. |
+| AI in the Insurance Industry by AI Business School | 17 video, 92 phút nội dung chưa xem tại lúc chọn. Ngày 05/12 runner xác nhận `Completed` trong Learning History. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
+| Value-Based Selling: Win Better Clients by Mastering Outcome-Driven Selling Strategies That Elevate Your Worth | 21 video, 126 phút nội dung chưa xem tại lúc chọn. Đến 19:05 runner còn `in_progress`; log 19:01 xác nhận `Understanding value in a competitive world` được `Viewed`. | Có video; đang phát tiếp. |
 
 ## Việc cần kiểm chứng tiếp
 
-1. Khi LinkedIn hết reset kết nối, dùng lệnh `npm run lesson -- <URL bài chưa xem>` để hoàn tất **một bài** và kiểm tra `markedViewed: true`.
-2. Chỉ sau đó chạy lại lượt nhiều khóa. Với từng khóa được chọn, kiểm tra toàn bộ nội dung và dấu hoàn thành của khóa trên LinkedIn; đối chiếu log `Player status`, `Lesson marked viewed`, `Daily run finished` với trạng thái thực tế.
+1. Tiếp tục lượt đang chạy tới khi hai khóa `in_progress` hoàn thành; kiểm tra lại `dbt Essential Training` trong Learning History. Với từng khóa, đối chiếu log `Lesson marked viewed` và trạng thái `history_confirmed`.
+2. Đăng nhập lại HIEC trong profile Playwright sau khi lượt chạy nhả profile; chạy review lại để lấy số giờ/điểm EC Points thực tế.
 3. Với mỗi khóa mới được mở, thêm một dòng vào bảng ngay cả khi bị loại; ghi lý do và nguồn quan sát.
 4. Sau 48 giờ từ khi khóa được xác minh hoàn thành, kiểm tra EC Points; nếu thiếu, chuẩn bị bug report cho dev với thời điểm, khóa, bằng chứng và sai lệch.
