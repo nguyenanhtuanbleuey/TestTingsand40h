@@ -13,6 +13,7 @@ Cập nhật: 2026-12-05 (giờ Việt Nam). Nguồn: `automation.log`, `state.j
 - Locator cấp khóa quan sát trong Chrome Keshi: `My Content` dẫn tới `/learning/me/my-library/in-progress`, tab `Learning history` dẫn tới `/learning/me/my-library/completed`; mỗi khóa hoàn thành nằm trong `.lls-card-detail-card` với `h3 > a` là tiêu đề và dòng `Completed <ngày>`. Menu của thẻ có `Download certificate`. Bỏ query `?u=...` khi ghi URL vào log.
 - 14:15 ngày 2026-12-05: runner tiếp tục 6 khóa đã chọn, tổng còn 708 phút video chưa xem và phát đồng thời 2 bài. HIEC từ chối phiên đăng nhập khi runner lấy baseline, nhưng lần đọc EC Points lúc 08:26 cùng ngày trước khi chạy là 0h/0 điểm. Không ghi 708 phút là giờ đã học.
 - 19:05 ngày 2026-12-05: `state.json` ghi 566,6 phút video nội dung mới đã `Viewed` trong ngày, vượt mục tiêu 480 phút ở mức video. Ba khóa đã được xác nhận `Completed` trong Learning History; một khóa còn `history_pending`, hai khóa còn `in_progress`. Đây chưa phải số giờ EC Points. Lượt review 19:00 không đọc được HIEC vì profile Playwright bị chuyển tới trang đăng nhập (`AuthError`); lần đọc HIEC gần nhất lúc 08:26 vẫn là 0h/0 điểm. Cần đăng nhập lại profile trước lần đối chiếu tiếp theo, rồi kiểm tra đồng bộ sau khoảng 48 giờ từ khi từng khóa hoàn thành.
+- 20:25 ngày 2026-12-05: lượt chạy kết thúc với `dayNewMinutes: 711`, `targetMet: true`, 5/6 khóa `history_confirmed`; `dbt Essential Training` vẫn `history_pending`. Đây là 711 phút video được đánh dấu Viewed, không phải số giờ HIEC ghi nhận. Review 19:00 kết thúc lỗi `AuthError` (Windows Task result 1); không có số EC Points mới. Sáng 06/12 trước lịch 07:00, Windows Task học ở trạng thái `Ready`, không có lượt đang chạy.
 
 ## Theo từng khóa
 
@@ -30,13 +31,13 @@ Cập nhật: 2026-12-05 (giờ Việt Nam). Nguồn: `automation.log`, `state.j
 | Mental Health Crisis Intervention and Support for Patients | Danh mục 147 phút, probe 0 phút video nội dung. | Chỉ bài đọc/trailer. |
 | Infection Control | Danh mục 164 phút, probe 0 phút video nội dung. | Chỉ bài đọc/trailer. |
 | AI in the Retail Industry by AI Business School | 17 video, 81 phút nội dung chưa xem tại lúc chọn. Video đầu từng báo stall; ngày 05/12 runner xác nhận `Completed` trong Learning History. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
-| Learning Power BI Service by Microsoft Press | 46 video, 185 phút nội dung chưa xem tại lúc chọn. Đến 19:05 runner còn `in_progress`; log 19:04 xác nhận thêm bài `Building basic report visuals` được `Viewed`. | Có video; đang phát tiếp. |
+| Learning Power BI Service by Microsoft Press | 46 video, 185 phút nội dung chưa xem tại lúc chọn. Runner xác nhận `Completed` trong Learning History lúc 20:08 ngày 05/12. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | AI in the Insurance Industry by AI Business School | 17 video, 92 phút nội dung chưa xem tại lúc chọn. Ngày 05/12 runner xác nhận `Completed` trong Learning History. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
-| Value-Based Selling: Win Better Clients by Mastering Outcome-Driven Selling Strategies That Elevate Your Worth | 21 video, 126 phút nội dung chưa xem tại lúc chọn. Đến 19:05 runner còn `in_progress`; log 19:01 xác nhận `Understanding value in a competitive world` được `Viewed`. | Có video; đang phát tiếp. |
+| Value-Based Selling: Win Better Clients by Mastering Outcome-Driven Selling Strategies That Elevate Your Worth | 21 video, 126 phút nội dung chưa xem tại lúc chọn. Runner xác nhận cả 21 video `Viewed` và khóa `Completed` trong Learning History lúc 20:25 ngày 05/12. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 
 ## Việc cần kiểm chứng tiếp
 
-1. Tiếp tục lượt đang chạy tới khi hai khóa `in_progress` hoàn thành; kiểm tra lại `dbt Essential Training` trong Learning History. Với từng khóa, đối chiếu log `Lesson marked viewed` và trạng thái `history_confirmed`.
+1. Kiểm tra lại `dbt Essential Training` trong Learning History; không coi khóa hoàn thành cho tới khi có `history_confirmed` hoặc certificate.
 2. Đăng nhập lại HIEC trong profile Playwright sau khi lượt chạy nhả profile; chạy review lại để lấy số giờ/điểm EC Points thực tế.
 3. Với mỗi khóa mới được mở, thêm một dòng vào bảng ngay cả khi bị loại; ghi lý do và nguồn quan sát.
 4. Sau 48 giờ từ khi khóa được xác minh hoàn thành, kiểm tra EC Points; nếu thiếu, chuẩn bị bug report cho dev với thời điểm, khóa, bằng chứng và sai lệch.
