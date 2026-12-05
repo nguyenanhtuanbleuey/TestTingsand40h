@@ -7,7 +7,8 @@ Cập nhật: 2026-12-05 (giờ Việt Nam). Nguồn: `automation.log`, `state.j
 - HIEC lọc nền tảng bằng nút có tên `LinkedIn Learning <số khóa>`; thẻ khóa có tiêu đề `h3`, thời lượng nằm ở dòng riêng trong thẻ. Nút `Start learning` trong drawer mở tab LinkedIn. Danh sách video dùng `a.classroom-toc-item__link`; dấu hoàn thành là `data-live-test-classroom-toc-item-completed`/`(Viewed)`.
 - Thời lượng danh mục có thể gồm bài đọc. Đọc từng danh sách bài và loại `trailer`, `course format`, `format note`. Không tính khóa có 0 phút video nội dung, khóa đã xem một phần hoặc chỉ có video giới thiệu vào kế hoạch 480 phút.
 - Mở khóa có thể tự phát trailer hoặc đánh dấu bài đầu; trạng thái `Viewed` cần đọc lại sau khi trang tải. Khi dừng Windows Task, xác nhận tiến trình Node đã thoát và lượt chạy không còn `running`.
-- Ngày 2026-12-04: kế hoạch bốn khóa có 484 phút video chưa xem, nhưng hai player báo stall và chưa có dấu `Viewed` mới được xác nhận. Sau đó `www.linkedin.com` reset kết nối HTTPS, kể cả `curl`. Chưa có bằng chứng đạt 8 giờ.
+- Ngày 2026-12-04: kế hoạch bốn khóa có 484 phút video chưa xem, nhưng hai player báo stall và chưa có dấu `Viewed` mới được xác nhận. Sáng 2026-12-05 `www.linkedin.com` vẫn reset kết nối HTTPS, kể cả `curl`; phiên HIEC của profile automation cũng chuyển về trang đăng nhập. Chưa có bằng chứng đạt 8 giờ.
+- Yêu cầu test: mọi khóa **được chọn** từ danh mục LinkedIn trên HIEC phải hoàn thành hết trên LinkedIn; mỗi ngày cần tối thiểu 480 phút nội dung mới. Sau khoảng 48 giờ từ bằng chứng hoàn thành, đọc EC Points. Nếu HIEC không ghi nhận, báo bug cho dev với log đã bỏ thông tin đăng nhập. Các khóa chỉ có bài đọc/trailer không được tính là đã test hoàn thành chỉ vì trailer `Viewed`.
 
 ## Theo từng khóa
 
@@ -32,5 +33,6 @@ Cập nhật: 2026-12-05 (giờ Việt Nam). Nguồn: `automation.log`, `state.j
 ## Việc cần kiểm chứng tiếp
 
 1. Khi LinkedIn hết reset kết nối, dùng lệnh `npm run lesson -- <URL bài chưa xem>` để hoàn tất **một bài** và kiểm tra `markedViewed: true`.
-2. Chỉ sau đó chạy lại lượt nhiều khóa. Đối chiếu log `Player status`, `Lesson marked viewed`, `Daily run finished` và số giờ EC Points khi đồng bộ.
+2. Chỉ sau đó chạy lại lượt nhiều khóa. Với từng khóa được chọn, kiểm tra toàn bộ nội dung và dấu hoàn thành của khóa trên LinkedIn; đối chiếu log `Player status`, `Lesson marked viewed`, `Daily run finished` với trạng thái thực tế.
 3. Với mỗi khóa mới được mở, thêm một dòng vào bảng ngay cả khi bị loại; ghi lý do và nguồn quan sát.
+4. Sau 48 giờ từ khi khóa được xác minh hoàn thành, kiểm tra EC Points; nếu thiếu, chuẩn bị bug report cho dev với thời điểm, khóa, bằng chứng và sai lệch.
