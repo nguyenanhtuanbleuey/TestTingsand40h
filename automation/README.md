@@ -4,10 +4,20 @@ This is a local Playwright runner for the test account. It uses the normal HIEC 
 
 ## How it works
 
-- At 07:00, `start` picks up to four LinkedIn Learning courses aiming at 8 hours of unviewed video time measured from each LinkedIn contents list (catalog durations are only the first estimate), opens them, and plays the videos at 2x, two lessons at a time by default (`HIEC_CONCURRENCY`, 1 to 4), dropping to one if a player stalls. A stalled player is reloaded and resumes; nothing is marked without LinkedIn's Viewed marker. A course with any video already marked Viewed is skipped and replaced, because its catalog duration includes watched time. Courses whose video is under half the catalog duration (mostly text) are skipped. Trailers and format notes are neither counted nor played, media stays paused until a lesson is played, and a course with no newly viewed video is never recorded as viewed. DevOps Foundations, Urban Futures and Measuring Sustainable Development are always excluded. The run records catalog minutes, measured unviewed video minutes and any shortfall. It logs stalls or login failures and never seeks to the end of a video.
+- At 07:00, `start` picks up to four LinkedIn Learning courses aiming at 8 hours of unviewed video time measured from each LinkedIn contents list (catalog durations are only the first estimate), opens them, and plays the videos at 2x, two lessons at a time by default (`HIEC_CONCURRENCY`, 1 to 4), dropping to one if a player stalls. A stalled player is reloaded and resumes; nothing is marked without LinkedIn's Viewed marker. A course with any video already marked Viewed is skipped and replaced, because its catalog duration includes watched time. Courses whose video is under half the catalog duration (mostly text) are skipped. Trailers and format notes are not counted, media stays paused until a lesson is played, and a course with no newly viewed video is never recorded as viewed. DevOps Foundations, Urban Futures and Measuring Sustainable Development are always excluded. The run records catalog minutes, measured unviewed video minutes and any shortfall. It logs stalls or login failures and never seeks to the end of a video.
 - At 19:00, `review` reads the EC Points page and records the hours and points actually displayed. HIEC says LinkedIn data updates daily, so a completed video run may appear later. If `start` is still running, `review` asks it to read the page and waits up to 15 minutes.
 - Chrome uses a dedicated Playwright profile in `work\hiec-automation\chrome-profile`. It cannot safely attach to the already running Keshi profile, so the same test accounts need a one-time sign-in in this profile.
 - Run logs and state live under `work\hiec-automation`. Do not share the Chrome profile directory; it contains login sessions.
+
+## Completion and recording
+
+A course goes from `videos_viewed` (every content video marked Viewed) to `history_confirmed` only when LinkedIn's Learning History lists a card with its exact title and a Completed date. The run looks for up to about 10 minutes, then records `history_pending`; `review` and `npm run history` check again. Trailers are played so the course can complete but do not count towards the 480 minutes.
+
+`start` records the EC Points hours before playing. At least 48 hours after a confirmation, `review` compares the hours gained with the confirmed minutes and logs `BUG: completed learning not recorded in EC Points` if they fall short. The EC Points cards are monthly, so a comparison across a month change is reported as not comparable.
+
+## Resuming selected courses
+
+Every selected course is kept in `state.json` under `courses`, with one evidence entry per lesson marked Viewed. A course that was interrupted or failed is reopened from its course page at the next `start`, before any new selection; only its remaining unviewed video counts towards that day's 480 minutes, and new courses make up the rest. A lesson is counted once. A course waiting for Learning History is rechecked, not replayed. A course that gained nothing in its last two runs is still retried, but the day's plan no longer relies on it. Courses selected before this record existed are imported using the URLs in the run log.
 
 ## State folder
 

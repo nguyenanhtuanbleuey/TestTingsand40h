@@ -7,6 +7,10 @@ import { chooseCourses, contentLessons, courseSlugOf, durationFromCard, hasVideo
   safeUrl, selectFreshCourses, tocProgress } from './core.mjs';
 import { serveReviewRequests, waitForReview, watchParent } from './handoff.mjs';
 import { resolveStateDir } from './paths.mjs';
+import { awaitingHistory, cardMonth, checkRecording, collectHistory, confirmWithRetry, historyURL,
+  runStatus } from './history.mjs';
+import { confirmRecord, courseMinutes, dayMinutes, freshTarget, plannedMinutes, recordViewed, runMinutes, seedLedger,
+  selectCourse, unfinishedCourses, watchCourse } from './ledger.mjs';
 import { parseSetupArgs, verifySignIn, withoutHiec } from './setup.mjs';
 import { createGate, monitorPlayback, samplePlayer } from './player.mjs';
 import { acquireLock, lockHolder, markInterrupted, releaseLock } from './lifecycle.mjs';
@@ -323,54 +327,162 @@ async function viewLesson(page, slug, lesson, courseTitle, gate) {
   });
 }
 
-async function playCourse(page, item, state, gate) {
-  const found = await lessonsFor(page);
-  const { slug } = found;
-  // Trailers are neither played nor counted.
-  const lessons = contentLessons(found.lessons);
-  const { videoMinutes } = tocProgress(lessons);
-  if (!hasVideoContent(videoMinutes, item.minutes))
-    throw new Error('Only ' + videoMinutes + ' of ' + item.minutes + ' catalog minutes are course video');
-  const alreadyViewed = lessons.filter((lesson) => lesson.completed).length;
-  log('Course lessons found', { title: item.title, count: lessons.length, alreadyViewed, videoMinutes });
-  const unverified = [];
-  const newlyViewed = [];
-  let failedInARow = 0;
-  for (const lesson of lessons) {
-    if (lesson.completed) continue;
-    let verified = false;
-    for (let attempt = 1; attempt <= 2 && !verified; attempt++) {
-      try {
-        verified = await viewLesson(page, slug, lesson, item.title, gate);
-        if (!verified) log('Lesson not marked viewed', { courseTitle: item.title, lesson: lesson.title, attempt });
-      } catch (error) {
-        if (error.name === 'AuthError') throw error;
-        log('Lesson attempt failed', { courseTitle: item.title, lesson: lesson.title, attempt, error: error.message });
-        await sleep(30_000); // Give a network drop time to pass.
-      }
+async function loadHistory(context) {
+  const page = await context.newPage();
+  try {
+    await page.goto(historyURL, { waitUntil: 'domcontentloaded' });
+    try { return await collectHistory(page); }
+    catch (error) {
+      if (isLoginUrl(page.url())) throw new AuthError('LinkedIn Learning', page.url());
+      throw new Error('Learning History not loaded at ' + safeUrl(page.url()) + ': ' + error.message.split('\n')[0]);
     }
-    if (verified) {
-      newlyViewed.push(lesson);
-      log('Lesson marked viewed', { courseTitle: item.title, lesson: lesson.title });
-    } else unverified.push(lesson.title);
-    failedInARow = verified ? 0 : failedInARow + 1;
-    if (failedInARow >= 3) throw new Error('Stopped after 3 lessons in a row could not be viewed');
-  }
-  if (unverified.length) throw new Error(unverified.length + ' of ' + lessons.length + ' videos not marked viewed by LinkedIn');
-  if (!newlyViewed.length) throw new Error('No video was newly viewed in this run');
-  const result = { newlyViewedVideos: newlyViewed.length,
-    newlyViewedMinutes: Math.floor(newlyViewed.reduce((sum, lesson) => sum + lesson.seconds, 0) / 60) };
-  state.playedTitles ||= [];
-  if (!state.playedTitles.includes(item.title)) state.playedTitles.push(item.title);
+  } finally { await page.close(); }
+}
+
+function logHistory(record, result) {
+  log(result.confirmed ? 'Course confirmed in Learning History' : 'Course pending in Learning History',
+    { title: record.title, status: record.status, ...result });
+}
+
+async function confirmCourse(context, record, state) {
+  const result = await confirmWithRetry({ load: () => loadHistory(context), course: record });
+  if (!confirmRecord(state, record, result, stamp())) return;
   saveState(state);
-  log('All course videos marked viewed', { title: item.title, lessons: lessons.length, alreadyViewed, ...result });
-  return result;
+  logHistory(record, result);
+}
+
+// Rechecks every course whose videos are viewed but which Learning History had not listed yet. No replay.
+async function recheckHistory(context, state) {
+  const waiting = Object.values(state.courses || {}).filter(awaitingHistory);
+  if (waiting.length) {
+    let loaded;
+    const load = () => (loaded ||= loadHistory(context)); // One page load serves all of them.
+    for (const record of waiting) {
+      const result = await confirmWithRetry({ load, course: record, attempts: 1 });
+      if (confirmRecord(state, record, result, stamp())) logHistory(record, result);
+    }
+    for (const run of state.runs)
+      if (run.status === 'history_pending') run.status = runStatus(run.courses);
+    saveState(state);
+  }
+  return waiting.length;
+}
+
+async function playCourse(page, record, state, gate, { runStartedAt, resumed }) {
+  const { slug, lessons } = await lessonsFor(page);
+  // Every video is played so LinkedIn can complete the course; trailers never count towards minutes.
+  const content = new Set(contentLessons(lessons));
+  const { videoMinutes } = tocProgress(lessons);
+  if (!hasVideoContent(videoMinutes, record.catalogMinutes))
+    throw new Error('Only ' + videoMinutes + ' of ' + record.catalogMinutes + ' catalog minutes are course video');
+  const alreadyViewed = lessons.filter((lesson) => lesson.completed).length;
+  log('Course lessons found', { title: record.title, count: lessons.length, alreadyViewed, videoMinutes, resumed });
+  await watchCourse({
+    record,
+    lessons,
+    isContent: (lesson) => content.has(lesson),
+    view: async (lesson, attempt) => {
+      const verified = await viewLesson(page, slug, lesson, record.title, gate);
+      if (!verified) log('Lesson not marked viewed', { courseTitle: record.title, lesson: lesson.title, attempt });
+      return verified;
+    },
+    save: () => saveState(state),
+    runStartedAt,
+    resumed,
+    clock: () => ({ at: stamp(), date: localDate() }),
+    onViewed: (lesson) => log('Lesson marked viewed', { courseTitle: record.title, lesson: lesson.title }),
+    onError: async (lesson, attempt, error) => {
+      log('Lesson attempt failed', { courseTitle: record.title, lesson: lesson.title, attempt, error: error.message });
+      await sleep(30_000); // Give a network drop time to pass.
+    }
+  });
+  state.playedTitles ||= [];
+  if (!state.playedTitles.includes(record.title)) state.playedTitles.push(record.title);
+  saveState(state);
+  log('All course videos marked viewed', { title: record.title, lessons: lessons.length, alreadyViewed });
+}
+
+// Course URLs of earlier selections, taken from this runner's own log.
+function openedCourseURLs() {
+  const urls = {};
+  const lines = fs.existsSync(logPath) ? fs.readFileSync(logPath, 'utf8').split('\n') : [];
+  for (const line of lines) {
+    if (!line.includes('"Opened course"')) continue;
+    try {
+      const { title, url } = JSON.parse(line);
+      urls[title] = url;
+    } catch { /* a partly written line */ }
+  }
+  return urls;
+}
+
+// Reopens previously selected, unfinished courses through their normal course pages.
+async function reopenUnfinished(context, state) {
+  const resumed = [];
+  for (const record of unfinishedCourses(state)) {
+    const page = await context.newPage();
+    try {
+      await page.goto(record.url, { waitUntil: 'domcontentloaded' });
+      await waitForToc(page);
+      await sleep(5000); // Let the Viewed markers render.
+      const found = tocProgress((await lessonsFor(page)).lessons);
+      if (!hasVideoContent(found.videoMinutes, record.catalogMinutes)) {
+        record.status = 'ineligible';
+        log('Dropped course without video content', { title: record.title, videoMinutes: found.videoMinutes });
+        await page.close();
+      } else resumed.push({ record, page, resumed: true, unviewedMinutes: found.unviewedMinutes });
+    } catch (error) {
+      await page.close();
+      if (error.name === 'AuthError') throw error;
+      record.lastError = redact(error.message);
+      log('Unfinished course could not be reopened', { title: record.title, error: error.message });
+    }
+    saveState(state);
+  }
+  return resumed;
+}
+
+// Opens new HIEC LinkedIn courses until their unviewed video covers "target" minutes.
+async function selectNewCourses(context, catalog, state, run, target) {
+  const used = [...Object.values(state.courses || {}).map((record) => record.title), ...(state.playedTitles || []),
+    ...(state.partlyViewedTitles || []), ...(state.noVideoTitles || [])];
+  const candidates = await catalogCandidates(catalog, new Set(used.map((x) => x.toLowerCase())));
+  const accepted = await selectFreshCourses({
+    candidates,
+    target,
+    inspect: async (item) => {
+      const page = await openCourse(context, catalog, item);
+      try {
+        await sleep(5000); // Let the Viewed markers render.
+        return { page, ...tocProgress((await lessonsFor(page)).lessons) };
+      } catch (error) {
+        await page.close();
+        throw error;
+      }
+    },
+    reject: async (item, found, reason) => {
+      const skipped = { title: item.title, reason, catalogMinutes: item.minutes, videoMinutes: found.videoMinutes,
+        viewedVideos: found.viewedVideos };
+      run.skipped.push(skipped);
+      const list = reason === 'partly_viewed' ? 'partlyViewedTitles' : 'noVideoTitles';
+      state[list] = [...new Set([...(state[list] || []), item.title])];
+      saveState(state);
+      log('Skipped course', skipped);
+      await found.page.close();
+    },
+    release: async (entry) => entry.page.close(),
+    onError: async (item, error) => log('Course could not be opened', { title: item.title, error: error.message })
+  });
+  return accepted.map(({ item, page, unviewedMinutes }) => ({ page, resumed: false, unviewedMinutes,
+    record: selectCourse(state, { slug: courseSlugOf(page.url()), title: item.title, catalogMinutes: item.minutes }, stamp()) }));
 }
 
 async function start() {
   return withLock(async () => {
     const state = readState();
-    const run = { date: localDate(), startedAt: stamp(), status: 'running', courses: [] };
+    const run = { date: localDate(), startedAt: stamp(), status: 'running', courses: [], skipped: [] };
+    const seeded = seedLedger(state, openedCourseURLs());
+    if (seeded.added.length || seeded.missing.length) log('Earlier selections recorded', seeded);
     state.runs.push(run);
     saveState(state);
     activeState = state;
@@ -379,53 +491,38 @@ async function start() {
     try {
       context = await browser(true);
       const catalog = await context.newPage();
-      const used = [...(state.playedTitles || []), ...(state.partlyViewedTitles || []), ...(state.noVideoTitles || [])];
-      const candidates = await catalogCandidates(catalog, new Set(used.map((x) => x.toLowerCase())));
-      run.skipped = [];
-      const fail = (index, error) => {
-        Object.assign(run.courses[index], { status: 'failed', error: redact(error.message) });
-        saveState(state);
-        log('Course failed', { title: run.courses[index].title, kind: error.name, error: error.message });
-      };
-      const accepted = await selectFreshCourses({
-        candidates,
-        target: targetMinutes,
-        inspect: async (item) => {
-          const page = await openCourse(context, catalog, item);
-          try {
-            await sleep(5000); // Let the Viewed markers render.
-            return { page, ...tocProgress((await lessonsFor(page)).lessons) };
-          } catch (error) {
-            await page.close();
-            throw error;
-          }
-        },
-        reject: async (item, found, reason) => {
-          const skipped = { title: item.title, reason, catalogMinutes: item.minutes, videoMinutes: found.videoMinutes,
-            viewedVideos: found.viewedVideos };
-          run.skipped.push(skipped);
-          const list = reason === 'partly_viewed' ? 'partlyViewedTitles' : 'noVideoTitles';
-          state[list] = [...new Set([...(state[list] || []), item.title])];
-          saveState(state);
-          log('Skipped course', skipped);
-          await found.page.close();
-        },
-        release: async (entry) => entry.page.close(),
-        onError: async (item, error) => log('Course could not be opened', { title: item.title, error: error.message })
-      });
-      if (!accepted.length) throw new Error('No unviewed LinkedIn course could be opened from the catalog');
-      run.courses = accepted.map(({ item, unviewedMinutes }) =>
-        ({ title: item.title, catalogMinutes: item.minutes, unviewedVideoMinutes: unviewedMinutes, status: 'pending' }));
-      run.catalogMinutes = run.courses.reduce((sum, course) => sum + course.catalogMinutes, 0);
+      try {
+        const { hours, points, hoursText } = await readPoints(catalog);
+        run.baseline = { hours, points, month: cardMonth(hoursText), at: stamp() };
+        log('EC Points baseline', run.baseline);
+      } catch (error) { log('EC Points baseline unavailable', { kind: error.name, error: error.message }); }
+      try { await recheckHistory(context, state); }
+      catch (error) { log('Learning History recheck failed', { error: error.message }); }
+
+      // Unfinished selections come first; new courses only make up the rest of today's target.
+      const resumed = await reopenUnfinished(context, state);
+      run.viewedEarlierTodayMinutes = dayMinutes(state, run.date);
+      const resumedMinutes = resumed.reduce((sum, entry) => sum + plannedMinutes(entry.record, entry.unviewedMinutes), 0);
+      const target = freshTarget(targetMinutes, run.viewedEarlierTodayMinutes, resumedMinutes);
+      let fresh = [];
+      if (target) {
+        try { fresh = await selectNewCourses(context, catalog, state, run, target); }
+        catch (error) { log('New course selection failed', { kind: error.name, error: error.message }); }
+      }
+      const entries = [...resumed, ...fresh];
+      run.courses = entries.map(({ record, resumed: again, unviewedMinutes }) => ({ title: record.title, slug: record.slug,
+        resumed: again, catalogMinutes: record.catalogMinutes, unviewedVideoMinutes: unviewedMinutes, status: 'pending' }));
       run.unviewedVideoMinutes = run.courses.reduce((sum, course) => sum + course.unviewedVideoMinutes, 0);
-      run.shortfallMinutes = Math.max(0, targetMinutes - run.unviewedVideoMinutes);
+      const planned = run.viewedEarlierTodayMinutes + resumedMinutes +
+        fresh.reduce((sum, entry) => sum + entry.unviewedMinutes, 0);
+      run.shortfallMinutes = Math.max(0, targetMinutes - planned);
       saveState(state);
-      log('Daily plan selected', { date: run.date, courses: run.courses, catalogMinutes: run.catalogMinutes,
-        unviewedVideoMinutes: run.unviewedVideoMinutes, targetMinutes, shortfallMinutes: run.shortfallMinutes,
-        totalsDiffer: run.catalogMinutes !== run.unviewedVideoMinutes });
+      log('Daily plan selected', { date: run.date, courses: run.courses, viewedEarlierTodayMinutes: run.viewedEarlierTodayMinutes,
+        resumedMinutes, newCourseTargetMinutes: target, targetMinutes, shortfallMinutes: run.shortfallMinutes });
       if (run.shortfallMinutes)
-        log('Target not reachable', { targetMinutes, verifiedMinutes: run.unviewedVideoMinutes,
-          shortfallMinutes: run.shortfallMinutes, skipped: run.skipped.length });
+        log('Target not reachable', { targetMinutes, plannedMinutes: planned, shortfallMinutes: run.shortfallMinutes,
+          skipped: run.skipped.length });
+      if (!entries.length && run.shortfallMinutes) throw new Error('No course available to play');
       await saveAuth(context);
       stopServing = serveReviewRequests({
         requestPath: reviewRequestPath,
@@ -437,21 +534,42 @@ async function start() {
         onError: (error) => log('Review during run failed', { kind: error.name, error: error.message })
       });
       const gate = createGate(startConcurrency);
-      log('Playback starting', { courses: accepted.length, concurrency: gate.limit });
-      const opened = accepted.map(({ item, page }, index) => ({ index, item, page }));
-      // Each course settles on its own so one failure does not close the browser under the others.
-      await Promise.all(opened.map(async ({ index, item, page }) => {
+      log('Playback starting', { courses: entries.length, concurrency: gate.limit });
+      const confirmations = [];
+      // Workers take courses in order, so resumed ones start first. One failure does not stop the others.
+      const queue = entries.map((entry, index) => ({ ...entry, course: run.courses[index] }));
+      const playOne = async ({ record, page, resumed: again, course }) => {
         try {
-          Object.assign(run.courses[index], await playCourse(page, item, state, gate), { status: 'videos_viewed' });
-          saveState(state);
-        } catch (error) { fail(index, error); }
+          await playCourse(page, record, state, gate, { runStartedAt: run.startedAt, resumed: again });
+          Object.assign(course, { status: 'videos_viewed', videosViewedAt: record.videosViewedAt,
+            creditedMinutes: courseMinutes(record) });
+        } catch (error) {
+          record.lastError = redact(error.message);
+          Object.assign(course, { status: 'failed', error: record.lastError });
+          log('Course failed', { title: course.title, kind: error.name, error: error.message });
+        }
+        course.newlyViewedMinutes = runMinutes(record, run.startedAt);
+        record.runsWithoutProgress = course.newlyViewedMinutes || course.status === 'videos_viewed'
+          ? 0 : (record.runsWithoutProgress || 0) + 1;
+        saveState(state);
+        await page.close();
+        // A history problem leaves the course pending; it never turns viewed videos into a failure.
+        if (course.status === 'videos_viewed')
+          confirmations.push(confirmCourse(context, record, state)
+            .catch((error) => log('Learning History check failed', { title: course.title, error: error.message })));
+      };
+      await Promise.all(Array.from({ length: startConcurrency }, async () => {
+        while (queue.length) await playOne(queue.shift());
       }));
+      await Promise.all(confirmations);
       run.newlyViewedMinutes = run.courses.reduce((sum, course) => sum + (course.newlyViewedMinutes || 0), 0);
-      const done = run.courses.filter((course) => course.status === 'videos_viewed').length;
-      run.status = done === run.courses.length ? 'videos_viewed' : done ? 'partial' : 'failed';
-      if (done !== run.courses.length || run.shortfallMinutes) process.exitCode = 1;
-      log('Daily run finished', { date: run.date, status: run.status, viewed: done, planned: run.courses.length,
-        newlyViewedMinutes: run.newlyViewedMinutes, shortfallMinutes: run.shortfallMinutes });
+      run.dayNewMinutes = dayMinutes(state, run.date);
+      run.targetMet = run.dayNewMinutes >= targetMinutes;
+      run.status = run.courses.length ? runStatus(run.courses) : 'completed';
+      const confirmed = run.courses.filter((course) => course.status === 'history_confirmed').length;
+      if (!['completed', 'history_pending'].includes(run.status) || !run.targetMet) process.exitCode = 1;
+      log('Daily run finished', { date: run.date, status: run.status, historyConfirmed: confirmed, planned: run.courses.length,
+        newlyViewedMinutes: run.newlyViewedMinutes, dayNewMinutes: run.dayNewMinutes, targetMet: run.targetMet });
     } catch (error) {
       run.status = 'failed';
       run.error = redact(error.message);
@@ -507,6 +625,13 @@ async function recordReview(page, state) {
   state.lastReview = result;
   saveState(state);
   log('Evening review', result);
+  try { await recheckHistory(page.context(), state); }
+  catch (error) { log('Learning History recheck failed', { error: error.message }); }
+  for (const run of checkRecording(state.runs || [], { hours: result.hours, month: cardMonth(result.hoursText) })) {
+    const bug = ['not_recorded', 'partially_recorded'].includes(run.ecCheck.status);
+    log(bug ? 'BUG: completed learning not recorded in EC Points' : 'EC Points comparison', { date: run.date, ...run.ecCheck });
+  }
+  saveState(state);
   return result;
 }
 
@@ -542,8 +667,28 @@ async function lessonCheck(lessonURL) {
       if (!lesson) throw new Error('That URL is not a video lesson of ' + slug);
       if (lesson.completed) throw new Error('Lesson is already marked viewed; choose an unviewed one');
       const verified = await viewLesson(page, slug, lesson, slug, createGate(1));
+      const state = readState();
+      const record = state.courses?.[slug];
+      if (verified && record) {
+        recordViewed(record, lesson, { at: stamp(), date: localDate(), runStartedAt: null,
+          counted: contentLessons([lesson]).length > 0 });
+        saveState(state);
+      }
       log('Lesson check', { slug, lesson: lesson.title, markedViewed: verified });
       if (!verified) process.exitCode = 1;
+    } finally { await context.close(); }
+  });
+}
+
+// Read-only recheck of Learning History; with a title, reports whether that exact course is listed.
+async function history(title) {
+  return withLock(async () => {
+    const context = await browser(true);
+    try {
+      if (title) {
+        const result = await confirmWithRetry({ load: () => loadHistory(context), course: { title }, attempts: 1 });
+        log('Learning History lookup', { title, ...result });
+      } else if (!await recheckHistory(context, readState())) log('No course is waiting for Learning History');
     } finally { await context.close(); }
   });
 }
@@ -585,12 +730,13 @@ try {
   else if (command === 'start') await start();
   else if (command === 'review') await review();
   else if (command === 'smoke') await smoke(process.argv[3]);
+  else if (command === 'history') await history(process.argv[3]);
   else if (command === 'lesson') await lessonCheck(process.argv[3]);
   else if (command === 'status') {
     if (!lockHolder(lockPath)) await withLock(async () => {});
     console.log(JSON.stringify(readState(), null, 2));
   }
-  else throw new Error('Usage: node automation.mjs <setup|start|review|status|smoke|lesson>');
+  else throw new Error('Usage: node automation.mjs <setup|start|review|status|smoke|lesson|history>');
 } catch (error) {
   log('Command failed', { command, kind: error.name, error: error.message });
   process.exitCode = 1;
