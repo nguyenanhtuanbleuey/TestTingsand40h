@@ -9,6 +9,7 @@ Cập nhật: 2026-12-05 (giờ Việt Nam). Nguồn: `automation.log`, `state.j
 - Mở khóa có thể tự phát trailer hoặc đánh dấu bài đầu; trạng thái `Viewed` cần đọc lại sau khi trang tải. Khi dừng Windows Task, xác nhận tiến trình Node đã thoát và lượt chạy không còn `running`.
 - Ngày 2026-12-04: kế hoạch bốn khóa có 484 phút video chưa xem, nhưng hai player báo stall và chưa có dấu `Viewed` mới được xác nhận. Sáng 2026-12-05 `www.linkedin.com` vẫn reset kết nối HTTPS, kể cả `curl`; phiên HIEC của profile automation cũng chuyển về trang đăng nhập. Chưa có bằng chứng đạt 8 giờ.
 - Yêu cầu test: mọi khóa **được chọn** từ danh mục LinkedIn trên HIEC phải hoàn thành hết trên LinkedIn; mỗi ngày cần tối thiểu 480 phút nội dung mới. Sau khoảng 48 giờ từ bằng chứng hoàn thành, đọc EC Points. Nếu HIEC không ghi nhận, báo bug cho dev với log đã bỏ thông tin đăng nhập. Các khóa chỉ có bài đọc/trailer không được tính là đã test hoàn thành chỉ vì trailer `Viewed`.
+- [LinkedIn Learning Help](https://www.linkedin.com/help/learning/answer/a1492905) nêu Certificate of Completion được tạo khi tất cả video của khóa hoàn thành; quiz và exercise file không bắt buộc. Cần kiểm tra các dấu xanh của từng video, rồi `Completed` trong Learning History hoặc certificate. Đây là tiêu chí hoàn thành khóa; giờ/điểm HIEC vẫn phải đọc riêng.
 
 ## Theo từng khóa
 
