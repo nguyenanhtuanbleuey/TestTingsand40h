@@ -8,6 +8,7 @@
     "review": "node automation.mjs review",
     "status": "node automation.mjs status",
     "smoke": "node automation.mjs smoke",
+    "lesson": "node automation.mjs lesson",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {

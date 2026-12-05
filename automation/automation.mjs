@@ -7,6 +7,8 @@ import { chooseCourses, contentLessons, courseSlugOf, durationFromCard, hasVideo
   safeUrl, selectFreshCourses, tocProgress } from './core.mjs';
 import { serveReviewRequests, waitForReview, watchParent } from './handoff.mjs';
 import { resolveStateDir } from './paths.mjs';
+import { createGate, monitorPlayback, samplePlayer } from './player.mjs';
+import { acquireLock, lockHolder, markInterrupted, releaseLock } from './lifecycle.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const stateDir = resolveStateDir(here);
@@ -21,6 +23,7 @@ const pointsURL = 'https://member.hiec.com.vn/ec/ec-points';
 const linkedinURL = 'https://www.linkedin.com/learning/';
 const reviewRequestPath = path.join(stateDir, 'review-request');
 const targetMinutes = 480;
+const startConcurrency = Math.min(4, Math.max(1, Math.trunc(Number(process.env.HIEC_CONCURRENCY)) || 2));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 fs.mkdirSync(stateDir, { recursive: true });
@@ -47,22 +50,30 @@ class AuthError extends Error {
     this.name = 'AuthError';
   }
 }
-function processAlive(pid) {
-  try { process.kill(pid, 0); return true; }
-  catch (error) { return error.code === 'EPERM'; }
+// Marks runs left "running" by a killed process. Only call while no other process holds the lock.
+function recoverInterrupted() {
+  const state = readState();
+  const count = markInterrupted(state);
+  if (count) {
+    saveState(state);
+    log('Marked unfinished runs as interrupted', { count });
+  }
 }
 async function withLock(fn) {
-  if (fs.existsSync(lockPath)) {
-    const pid = Number(fs.readFileSync(lockPath, 'utf8'));
-    const age = Date.now() - fs.statSync(lockPath).mtimeMs;
-    if (age > 12 * 60 * 60_000 || (pid && !processAlive(pid))) fs.rmSync(lockPath, { force: true });
-    else throw Object.assign(new Error('Another automation run is still active (pid ' + pid + ')'), { name: 'LockedError' });
-  }
-  const handle = fs.openSync(lockPath, 'wx');
-  fs.writeFileSync(handle, String(process.pid));
-  try { return await fn(); }
-  finally { fs.closeSync(handle); fs.rmSync(lockPath, { force: true }); }
+  acquireLock(lockPath);
+  try {
+    recoverInterrupted();
+    return await fn();
+  } finally { releaseLock(lockPath); }
 }
+// A run in progress, so that an abrupt exit can still record it.
+let activeState = null;
+process.on('exit', () => {
+  try {
+    if (activeState && markInterrupted(activeState)) saveState(activeState);
+  } finally { releaseLock(lockPath); }
+});
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP', 'SIGBREAK']) process.on(signal, () => process.exit(130));
 function readAuth() {
   return fs.existsSync(authPath) ? JSON.parse(fs.readFileSync(authPath, 'utf8')) : null;
 }
@@ -242,44 +253,47 @@ async function lessonsFor(page) {
   return { slug, lessons };
 }
 
-async function playLesson(page, slug, lesson, courseTitle) {
-  await page.goto(lesson.href, { waitUntil: 'domcontentloaded' });
-  await waitForToc(page);
-  const deadline = Date.now() + 90 * 60_000;
-  let previousTime = -1;
-  let lastProgress = Date.now();
-  let missingSince = null;
-  while (Date.now() < deadline) {
-    const url = page.url();
-    if (isLoginUrl(url)) throw new AuthError('LinkedIn Learning', url);
-    if (new URL(url).pathname !== lesson.path) {
-      // LinkedIn moves on by itself when a video ends; completion is checked separately.
-      if (courseSlugOf(url) === slug) return;
-      throw new Error('Unexpected navigation during lesson: ' + safeUrl(url));
+// Stops playback, including LinkedIn's automatic next lesson, when this lesson gives up its turn.
+async function pausePlayer(page) {
+  await page.evaluate(() => {
+    window.hiecPlay = false;
+    document.querySelector('video')?.pause();
+  }).catch(() => {});
+}
+
+async function playLesson(page, slug, lesson, courseTitle, gate) {
+  const open = async () => {
+    await page.goto(lesson.href, { waitUntil: 'domcontentloaded' });
+    await waitForToc(page);
+  };
+  await open();
+  const details = { courseTitle, lesson: lesson.title };
+  let reported = 0;
+  const outcome = await monitorPlayback({
+    sample: async () => {
+      const url = page.url();
+      if (isLoginUrl(url)) throw new AuthError('LinkedIn Learning', url);
+      if (new URL(url).pathname !== lesson.path) {
+        // LinkedIn moves on by itself when a video ends; completion is checked separately.
+        if (courseSlugOf(url) === slug) return { advanced: true };
+        throw new Error('Unexpected navigation during lesson: ' + safeUrl(url));
+      }
+      // page.evaluate returns at once when the element is gone, unlike locator.evaluate.
+      const data = await page.evaluate(samplePlayer).catch(() => null);
+      if (data && Date.now() - reported >= 60_000) {
+        reported = Date.now();
+        log('Player status', { ...details, ...data });
+      }
+      return data;
+    },
+    reload: open,
+    onStall: (stall) => {
+      log('Player stalled', { ...details, reloads: stall.recoveries, videoMissing: stall.videoMissing,
+        concurrency: gate.limit, ...stall.player });
+      if (gate.lower()) log('Concurrency lowered', { concurrency: gate.limit });
     }
-    // page.evaluate returns at once when the element is gone, unlike locator.evaluate.
-    const data = await page.evaluate(() => {
-      const element = document.querySelector('video');
-      if (!element) return null;
-      window.hiecPlay = true;
-      element.muted = true;
-      element.playbackRate = 2;
-      if (element.paused && !element.ended) element.play().catch(() => {});
-      return { currentTime: element.currentTime, ended: element.ended };
-    }).catch(() => null);
-    if (!data) {
-      missingSince ??= Date.now();
-      if (Date.now() - missingSince > 60_000) throw new Error('Video player missing: ' + lesson.title);
-      await sleep(2000);
-      continue;
-    }
-    missingSince = null;
-    if (data.ended) return;
-    if (Math.abs(data.currentTime - previousTime) > 0.3) { previousTime = data.currentTime; lastProgress = Date.now(); }
-    if (Date.now() - lastProgress > 120_000) throw new Error('Video stalled: ' + lesson.title);
-    await sleep(5000);
-  }
-  throw new Error('Video timed out: ' + lesson.title);
+  });
+  log('Playback finished', { ...details, outcome });
 }
 
 async function markedComplete(page, slug, lesson) {
@@ -299,7 +313,17 @@ async function markedComplete(page, slug, lesson) {
   return false;
 }
 
-async function playCourse(page, item, state) {
+// Plays one lesson in its turn and reports whether LinkedIn then marks it viewed.
+async function viewLesson(page, slug, lesson, courseTitle, gate) {
+  return gate.run(async () => {
+    try {
+      await playLesson(page, slug, lesson, courseTitle, gate);
+      return await markedComplete(page, slug, lesson);
+    } finally { await pausePlayer(page); }
+  });
+}
+
+async function playCourse(page, item, state, gate) {
   const found = await lessonsFor(page);
   const { slug } = found;
   // Trailers are neither played nor counted.
@@ -311,23 +335,26 @@ async function playCourse(page, item, state) {
   log('Course lessons found', { title: item.title, count: lessons.length, alreadyViewed, videoMinutes });
   const unverified = [];
   const newlyViewed = [];
+  let failedInARow = 0;
   for (const lesson of lessons) {
     if (lesson.completed) continue;
     let verified = false;
     for (let attempt = 1; attempt <= 2 && !verified; attempt++) {
       try {
-        await playLesson(page, slug, lesson, item.title);
-        verified = await markedComplete(page, slug, lesson);
+        verified = await viewLesson(page, slug, lesson, item.title, gate);
         if (!verified) log('Lesson not marked viewed', { courseTitle: item.title, lesson: lesson.title, attempt });
       } catch (error) {
         if (error.name === 'AuthError') throw error;
         log('Lesson attempt failed', { courseTitle: item.title, lesson: lesson.title, attempt, error: error.message });
+        await sleep(30_000); // Give a network drop time to pass.
       }
     }
     if (verified) {
       newlyViewed.push(lesson);
       log('Lesson marked viewed', { courseTitle: item.title, lesson: lesson.title });
     } else unverified.push(lesson.title);
+    failedInARow = verified ? 0 : failedInARow + 1;
+    if (failedInARow >= 3) throw new Error('Stopped after 3 lessons in a row could not be viewed');
   }
   if (unverified.length) throw new Error(unverified.length + ' of ' + lessons.length + ' videos not marked viewed by LinkedIn');
   if (!newlyViewed.length) throw new Error('No video was newly viewed in this run');
@@ -346,6 +373,7 @@ async function start() {
     const run = { date: localDate(), startedAt: stamp(), status: 'running', courses: [] };
     state.runs.push(run);
     saveState(state);
+    activeState = state;
     let context;
     let stopServing;
     try {
@@ -408,11 +436,13 @@ async function start() {
         },
         onError: (error) => log('Review during run failed', { kind: error.name, error: error.message })
       });
+      const gate = createGate(startConcurrency);
+      log('Playback starting', { courses: accepted.length, concurrency: gate.limit });
       const opened = accepted.map(({ item, page }, index) => ({ index, item, page }));
       // Each course settles on its own so one failure does not close the browser under the others.
       await Promise.all(opened.map(async ({ index, item, page }) => {
         try {
-          Object.assign(run.courses[index], await playCourse(page, item, state), { status: 'videos_viewed' });
+          Object.assign(run.courses[index], await playCourse(page, item, state, gate), { status: 'videos_viewed' });
           saveState(state);
         } catch (error) { fail(index, error); }
       }));
@@ -499,6 +529,25 @@ async function review() {
   console.log(result.completedText);
 }
 
+// Plays a single lesson end to end and checks LinkedIn's Viewed marker. This does change course progress.
+async function lessonCheck(lessonURL) {
+  if (!lessonURL) throw new Error('Usage: node automation.mjs lesson <linkedin-lesson-url>');
+  return withLock(async () => {
+    const context = await browser(true);
+    try {
+      const page = await context.newPage();
+      await page.goto(lessonURL, { waitUntil: 'domcontentloaded' });
+      const { slug, lessons } = await lessonsFor(page);
+      const lesson = lessons.find((entry) => entry.path === new URL(lessonURL).pathname);
+      if (!lesson) throw new Error('That URL is not a video lesson of ' + slug);
+      if (lesson.completed) throw new Error('Lesson is already marked viewed; choose an unviewed one');
+      const verified = await viewLesson(page, slug, lesson, slug, createGate(1));
+      log('Lesson check', { slug, lesson: lesson.title, markedViewed: verified });
+      if (!verified) process.exitCode = 1;
+    } finally { await context.close(); }
+  });
+}
+
 // Read-only: never clicks "Start learning", plays video, or writes run state.
 async function smoke(courseURL) {
   return withLock(async () => {
@@ -536,8 +585,12 @@ try {
   else if (command === 'start') await start();
   else if (command === 'review') await review();
   else if (command === 'smoke') await smoke(process.argv[3]);
-  else if (command === 'status') console.log(JSON.stringify(readState(), null, 2));
-  else throw new Error('Usage: node automation.mjs <setup|start|review|status|smoke>');
+  else if (command === 'lesson') await lessonCheck(process.argv[3]);
+  else if (command === 'status') {
+    if (!lockHolder(lockPath)) await withLock(async () => {});
+    console.log(JSON.stringify(readState(), null, 2));
+  }
+  else throw new Error('Usage: node automation.mjs <setup|start|review|status|smoke|lesson>');
 } catch (error) {
   log('Command failed', { command, kind: error.name, error: error.message });
   process.exitCode = 1;
