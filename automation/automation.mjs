@@ -7,6 +7,7 @@ import { chooseCourses, contentLessons, courseSlugOf, durationFromCard, hasVideo
   safeUrl, selectFreshCourses, tocProgress } from './core.mjs';
 import { serveReviewRequests, waitForReview, watchParent } from './handoff.mjs';
 import { resolveStateDir } from './paths.mjs';
+import { parseSetupArgs, verifySignIn, withoutHiec } from './setup.mjs';
 import { createGate, monitorPlayback, samplePlayer } from './player.mjs';
 import { acquireLock, lockHolder, markInterrupted, releaseLock } from './lifecycle.mjs';
 
@@ -78,7 +79,7 @@ function readAuth() {
   return fs.existsSync(authPath) ? JSON.parse(fs.readFileSync(authPath, 'utf8')) : null;
 }
 
-async function browser(headless) {
+async function browser(headless, restore = (auth) => auth) {
   if (!fs.existsSync(chromePath)) throw new Error('Chrome executable not found: ' + chromePath);
   const context = await chromium.launchPersistentContext(profileDir, {
     executablePath: chromePath,
@@ -94,7 +95,8 @@ async function browser(headless) {
     document.addEventListener('play', (event) => { if (!window.hiecPlay) event.target.pause(); }, true);
   });
   // The snapshot only fills gaps. Overwriting live values would replay stale SSO tokens on every navigation.
-  const auth = readAuth();
+  const saved = readAuth();
+  const auth = saved && restore(saved);
   if (auth) {
     const key = (cookie) => [cookie.name, cookie.domain, cookie.path].join('|');
     const present = new Set((await context.cookies()).map(key));
@@ -129,21 +131,19 @@ async function saveAuth(context) {
   fs.renameSync(authPath + '.tmp', authPath);
 }
 
-async function setup() {
-  const context = await browser(false);
+async function setup(args) {
+  const { hiecOnly } = parseSetupArgs(args);
+  const context = await browser(false, hiecOnly ? withoutHiec : undefined);
   try {
     await context.newPage().then((page) => page.goto(hiecURL));
-    await context.newPage().then((page) => page.goto(linkedinURL));
-    console.log('\nSign in to HIEC and LinkedIn Learning in the Chrome windows just opened.');
+    if (!hiecOnly) await context.newPage().then((page) => page.goto(linkedinURL));
+    console.log('\nSign in to ' + (hiecOnly ? 'HIEC' : 'HIEC and LinkedIn Learning') + ' in the Chrome window just opened.');
     const input = readline.createInterface({ input: process.stdin, output: process.stdout });
-    await input.question('Press Enter here after both sites show your signed-in account: ');
+    await input.question('Press Enter here after ' + (hiecOnly ? 'HIEC shows' : 'both sites show') + ' your signed-in account: ');
     input.close();
-    const hiec = context.pages().find((page) => page.url().includes('member.hiec.com.vn'));
-    const linkedin = context.pages().find((page) => page.url().includes('linkedin.com'));
-    if (!hiec || !(await hiec.getByRole('link', { name: /EC Points/i }).count())) throw new Error('HIEC login not verified');
-    if (!linkedin || !(await linkedin.getByRole('link', { name: /My Content/i }).count())) throw new Error('LinkedIn Learning login not verified');
+    await verifySignIn(context.pages(), { hiecOnly });
     await saveAuth(context);
-    log('Profile setup complete');
+    log(hiecOnly ? 'HIEC setup complete (LinkedIn not checked)' : 'Profile setup complete');
   } finally { await context.close(); }
 }
 
@@ -581,7 +581,7 @@ watchParent(Number(process.env.HIEC_PARENT_PID), () => {
 
 const command = process.argv[2];
 try {
-  if (command === 'setup') await setup();
+  if (command === 'setup') await setup(process.argv.slice(3));
   else if (command === 'start') await start();
   else if (command === 'review') await review();
   else if (command === 'smoke') await smoke(process.argv[3]);

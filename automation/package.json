@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "setup": "node automation.mjs setup",
+    "setup:hiec": "node automation.mjs setup --hiec-only",
     "start": "node automation.mjs start",
     "review": "node automation.mjs review",
     "status": "node automation.mjs status",

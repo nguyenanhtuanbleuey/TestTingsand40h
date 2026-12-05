@@ -17,6 +17,8 @@ Set `HIEC_STATE_DIR` to choose where the Chrome profile, logs and state are kept
 
 From this folder run `npm install`, then `npm run setup`. A Chrome window opens HIEC and LinkedIn Learning. Sign in to the test accounts, return to the terminal, and press Enter. The setup command checks both sign-ins and saves the browser profile.
 
+If only the HIEC sign-in has expired, or LinkedIn will not load, run `npm run setup:hiec` (the same as `node automation.mjs setup --hiec-only`). It opens HIEC alone in the same profile, checks for the EC Points link and saves the sign-in without loading or checking LinkedIn. `review` can then run; `start` still needs LinkedIn.
+
 ## Run now
 
 Run `npm run start` to begin a full daily run immediately. It may take several hours depending on course duration and site behavior. Run `npm run review` to read EC Points, or `npm run status` for the saved run state.
