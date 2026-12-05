@@ -1,0 +1,36 @@
+# Kinh nghiệm code automation theo khóa
+
+Cập nhật: 2026-12-05 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points gần nhất trong log: **0h, 0 điểm, 1 khóa hoàn thành** vào tối 2026-12-04.
+
+## Quy tắc đã kiểm chứng
+
+- HIEC lọc nền tảng bằng nút có tên `LinkedIn Learning <số khóa>`; thẻ khóa có tiêu đề `h3`, thời lượng nằm ở dòng riêng trong thẻ. Nút `Start learning` trong drawer mở tab LinkedIn. Danh sách video dùng `a.classroom-toc-item__link`; dấu hoàn thành là `data-live-test-classroom-toc-item-completed`/`(Viewed)`.
+- Thời lượng danh mục có thể gồm bài đọc. Đọc từng danh sách bài và loại `trailer`, `course format`, `format note`. Không tính khóa có 0 phút video nội dung, khóa đã xem một phần hoặc chỉ có video giới thiệu vào kế hoạch 480 phút.
+- Mở khóa có thể tự phát trailer hoặc đánh dấu bài đầu; trạng thái `Viewed` cần đọc lại sau khi trang tải. Khi dừng Windows Task, xác nhận tiến trình Node đã thoát và lượt chạy không còn `running`.
+- Ngày 2026-12-04: kế hoạch bốn khóa có 484 phút video chưa xem, nhưng hai player báo stall và chưa có dấu `Viewed` mới được xác nhận. Sau đó `www.linkedin.com` reset kết nối HTTPS, kể cả `curl`. Chưa có bằng chứng đạt 8 giờ.
+
+## Theo từng khóa
+
+| Khóa | Quan sát kỹ thuật gần nhất | Trạng thái |
+| --- | --- | --- |
+| DevOps Foundations | Probe: 39 video, 189 phút; 7 bài đã `Viewed` tại thời điểm kiểm tra. | Đã xem một phần; loại khỏi kế hoạch mới. |
+| Urban Futures | Đã phát trong profile Keshi trước runner; chưa đo số bài `Viewed` trong profile automation. | Đã xem một phần theo quan sát ban đầu. |
+| Measuring Sustainable Development | Đã phát trong profile Keshi trước runner; chưa đo số bài `Viewed` trong profile automation. | Đã xem một phần theo quan sát ban đầu. |
+| Insurance and the Sustainable Development Goals by SDG Academy | 19 video ở lần chạy đầu; trailer có thể tự đánh dấu `Viewed`. Kế hoạch cũ đọc 116 phút, lượt chạy bị ngắt trước khi xác minh hoàn thành. | Có video; chưa xác minh hoàn thành. |
+| dbt Essential Training | 39 video; lần đọc sau có 3 bài `Viewed`, 117 phút video nội dung. Bài `Meet the instructor` được đánh dấu trong lượt chạy bị dừng. | Đã xem một phần; loại khỏi kế hoạch mới. |
+| Clinical Care for the Heart Failure Patient | Danh mục 146 phút nhưng probe chỉ có bài đọc và 0 phút video nội dung. Bản runner cũ ghi nhầm hoàn thành; bản ghi đó đã được sửa. | Chỉ bài đọc/trailer. |
+| Breast Cancer Types, Treatment, and Survivorship Care | Danh mục 118 phút; chỉ thấy một clip định dạng ngắn, không có phút video nội dung. Bản runner cũ ghi nhầm hoàn thành; bản ghi đó đã được sửa. | Chỉ bài đọc/trailer. |
+| Comprehensive Acute Stroke Care | Đã mở trong lượt chọn khóa đầu; chưa có log đủ để xác nhận thời lượng video. | Chưa kiểm tra đủ. |
+| Dementia: Alzheimer's Disease Patient Care | Đã mở trong lượt chọn khóa đầu; chưa có log đủ để xác nhận thời lượng video. | Chưa kiểm tra đủ. |
+| Mental Health Crisis Intervention and Support for Patients | Danh mục 147 phút, probe 0 phút video nội dung. | Chỉ bài đọc/trailer. |
+| Infection Control | Danh mục 164 phút, probe 0 phút video nội dung. | Chỉ bài đọc/trailer. |
+| AI in the Retail Industry by AI Business School | 17 video, 81 phút nội dung chưa xem tại lúc chọn. Video đầu `Evolution of AI technologies` (3m35s) báo stall ở lần thử đầu; chưa có dấu `Viewed` mới xác nhận. | Có video; đang lỗi phát/kết nối. |
+| Learning Power BI Service by Microsoft Press | 46 video, 185 phút nội dung chưa xem tại lúc chọn; chưa có dấu `Viewed` mới xác nhận. | Có video; chưa xác minh phát hết. |
+| AI in the Insurance Industry by AI Business School | 17 video, 92 phút nội dung chưa xem tại lúc chọn; chưa có dấu `Viewed` mới xác nhận. | Có video; chưa xác minh phát hết. |
+| Value-Based Selling: Win Better Clients by Mastering Outcome-Driven Selling Strategies That Elevate Your Worth | 21 video, 126 phút nội dung chưa xem tại lúc chọn. Video đầu dài 58 giây báo stall ở lần thử đầu; chưa có dấu `Viewed` mới xác nhận. | Có video; đang lỗi phát/kết nối. |
+
+## Việc cần kiểm chứng tiếp
+
+1. Khi LinkedIn hết reset kết nối, dùng lệnh `npm run lesson -- <URL bài chưa xem>` để hoàn tất **một bài** và kiểm tra `markedViewed: true`.
+2. Chỉ sau đó chạy lại lượt nhiều khóa. Đối chiếu log `Player status`, `Lesson marked viewed`, `Daily run finished` và số giờ EC Points khi đồng bộ.
+3. Với mỗi khóa mới được mở, thêm một dòng vào bảng ngay cả khi bị loại; ghi lý do và nguồn quan sát.
