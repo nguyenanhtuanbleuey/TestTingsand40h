@@ -27,7 +27,10 @@ const hiecURL = 'https://member.hiec.com.vn/ec/course';
 const pointsURL = 'https://member.hiec.com.vn/ec/ec-points';
 const linkedinURL = 'https://www.linkedin.com/learning/';
 const reviewRequestPath = path.join(stateDir, 'review-request');
-const targetMinutes = 480;
+// A one-off higher target can add courses after the normal daily run has finished.
+const configuredTargetMinutes = Number(process.env.HIEC_TARGET_MINUTES);
+const targetMinutes = Number.isFinite(configuredTargetMinutes) && configuredTargetMinutes >= 480 && configuredTargetMinutes <= 1440
+  ? Math.trunc(configuredTargetMinutes) : 480;
 const startConcurrency = Math.min(4, Math.max(1, Math.trunc(Number(process.env.HIEC_CONCURRENCY)) || 2));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

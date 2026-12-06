@@ -33,6 +33,8 @@ If only the HIEC sign-in has expired, or LinkedIn will not load, run `npm run se
 
 Run `npm run start` to begin a full daily run immediately. It may take several hours depending on course duration and site behavior. Run `npm run review` to read EC Points, or `npm run status` for the saved run state.
 
+For a one-off extra run after the current run finishes, set `HIEC_TARGET_MINUTES` to a higher cumulative daily video target (480-1440) for that process, then run `npm run start`. A value of 720 asks for about 240 additional minutes after 480 minutes were already marked Viewed today. The scheduled 07:00 run keeps its 480-minute default. Do not run two instances against the same Chrome profile at once. `run-extra-when-idle.ps1` waits for the scheduled task and profile lock to clear, then starts a one-off run for the specified local date and cumulative target.
+
 ## Daily schedule
 
 Run `powershell -ExecutionPolicy Bypass -File .\install-tasks.ps1` once. It creates two Windows tasks for 07:00 and 19:00 in the computer's local time zone. The tasks run when the user is signed in, and run after login if the scheduled time was missed. The computer must be powered on for a run to start. The Task Scheduler entries are named `HIEC LinkedIn Start 0700` and `HIEC EC Points Review 1900`.
