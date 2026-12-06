@@ -1,6 +1,6 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-05 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points gần nhất trong log: **0h, 0 điểm, 1 khóa hoàn thành** vào tối 2026-12-04.
+Cập nhật: 2026-12-06 19:05 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0h, 0 điểm, 1 khóa hoàn thành** lúc 10:33 ngày 2026-12-06; review 19:00 cùng ngày thất bại do phiên HIEC hết hạn.
 
 ## Quy tắc đã kiểm chứng
 
@@ -16,8 +16,9 @@ Cập nhật: 2026-12-05 (giờ Việt Nam). Nguồn: `automation.log`, `state.j
 - 20:25 ngày 2026-12-05: lượt chạy kết thúc với `dayNewMinutes: 711`, `targetMet: true`, 5/6 khóa `history_confirmed`; `dbt Essential Training` vẫn `history_pending`. Đây là 711 phút video được đánh dấu Viewed, không phải số giờ HIEC ghi nhận. Review 19:00 kết thúc lỗi `AuthError` (Windows Task result 1); không có số EC Points mới. Sáng 06/12 trước lịch 07:00, Windows Task học ở trạng thái `Ready`, không có lượt đang chạy.
 - 07:02 ngày 2026-12-06: Windows Task học khởi chạy đúng lịch nhưng profile HIEC hết phiên (`AuthError` tại baseline và chọn khóa). Runner xác nhận `dbt Essential Training` vẫn `not_in_history`, chọn 0 khóa cho ngày 06/12, thiếu toàn bộ mục tiêu 480 phút và kết thúc `No course available to play`. Cần đăng nhập lại HIEC trong profile automation và chạy bù lượt ngày 06/12; không mở lượt trùng trước khi xác nhận Task cũ đã `Ready`.
 - 10:33-10:38 ngày 2026-12-06: đăng nhập lại HIEC bằng `setup:hiec`; `review` và baseline xác nhận đọc được EC Points, vẫn **0h/0 điểm, 1 khóa**. Khởi chạy bù Windows Task lúc 10:33. Runner chọn bốn khóa mới với **480 phút video chưa xem theo kế hoạch** (154+67+188+71), bắt đầu phát hai bài đồng thời; bài đầu của eBPF đã `Viewed`, bài đầu SDG đang tiến thời gian phát. Đây chưa phải 8 giờ đã hoàn thành hay HIEC đã ghi nhận.
-- Người dùng yêu cầu thêm khóa ngoài bốn khóa ngày 06/12. Lượt hiện tại vẫn đang chạy, nên không mở profile Chrome thứ hai. Code hỗ trợ mục tiêu tích lũy riêng cho lượt chạy bù; hàng đợi một lần sẽ chờ Windows Task và `run.lock` nhả, rồi chạy với mục tiêu **720 phút video mới cả ngày** (thêm khoảng 240 phút theo kế hoạch). Chỉ ghi hoàn thành sau khi các bài `Viewed` và từng khóa `history_confirmed`.
+- Người dùng ban đầu yêu cầu thêm khóa ngoài bốn khóa ngày 06/12. Phương án hàng đợi 720 phút được thay trước khi chạy, vì người dùng sau đó chỉ yêu cầu đúng một khóa mới.
 - 11:56 ngày 06/12, người dùng thu hẹp yêu cầu thành **đúng một khóa mới**. Hàng đợi 720 phút được thay bằng lượt một khóa, chọn ít nhất khoảng 60 phút video chưa xem sau khi lượt bốn khóa kết thúc. Bốn khóa hiện tại vẫn đang phát và tiếp tục có bài `Viewed`; khóa mới chưa được chọn hay hoàn thành tại thời điểm này.
+- 13:01 ngày 06/12: Task wrapper của lượt bốn khóa bị dừng khi Power BI Desktop còn khoảng 12 phút chưa xem; run bị đánh dấu `interrupted`. Trong ngày có **476,3 phút video mới Viewed**, thiếu khoảng 3,7 phút so với 480; ba khóa trong bốn khóa đã `history_confirmed`. Hàng đợi một khóa chạy lúc 13:01 nhưng HIEC chuyển tới trang đăng nhập (`AuthError`), không chọn được khóa mới và kết thúc mã 1 lúc 13:04. Lượt review 19:00 cũng thất bại cùng lỗi; số 0h/0 điểm từ 10:33 là lần đọc HIEC cuối cùng, không phải số 19:00. Chrome Keshi không có trong danh sách profile kết nối lúc 19:05, nên chưa thể đọc thay thế. Cần đăng nhập lại HIEC và hoàn tất Power BI Desktop trước khi chạy một khóa mới. Chưa đủ 48 giờ từ các khóa hoàn thành 05/12 để kết luận lỗi đồng bộ.
 
 ## Theo từng khóa
 
@@ -38,15 +39,15 @@ Cập nhật: 2026-12-05 (giờ Việt Nam). Nguồn: `automation.log`, `state.j
 | Learning Power BI Service by Microsoft Press | 46 video, 185 phút nội dung chưa xem tại lúc chọn. Runner xác nhận `Completed` trong Learning History lúc 20:08 ngày 05/12. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | AI in the Insurance Industry by AI Business School | 17 video, 92 phút nội dung chưa xem tại lúc chọn. Ngày 05/12 runner xác nhận `Completed` trong Learning History. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | Value-Based Selling: Win Better Clients by Mastering Outcome-Driven Selling Strategies That Elevate Your Worth | 21 video, 126 phút nội dung chưa xem tại lúc chọn. Runner xác nhận cả 21 video `Viewed` và khóa `Completed` trong Learning History lúc 20:25 ngày 05/12. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
-| Managing Innovation and Technologies in the Extractive Industry by SDG Academy | Mở 10:33 ngày 06/12; 24 bài, 154 phút video chưa xem. Player bài `Introduction` chạy tới 112,8/296,1 giây lúc 10:38; chưa thấy dấu `Viewed` của bài này. | Có video; đang phát. |
+| Managing Innovation and Technologies in the Extractive Industry by SDG Academy | Mở 10:33 ngày 06/12; 24 bài, 154 phút video mới. `state.json` ghi cả bài được `Viewed` và khóa `history_confirmed` lúc 12:02. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | eBPF Essentials: Build and Run Your First eBPF Program | Mở 10:36 ngày 06/12; 22 bài, 67 phút video chưa xem. `state.json` ghi `history_confirmed` trong lượt ngày 06/12 sau khi runner phát các bài. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
-| Learning Power BI Desktop by Microsoft Press | Mở 10:36 ngày 06/12; kế hoạch 188 phút video chưa xem. Chưa tới lượt phát lúc 10:38. | Có video; đã chọn, đang chờ. |
-| Asking Great Sales Questions: Discover the Science and Psychology behind Asking Smart Sales Questions That Truly Convert | Mở 10:37 ngày 06/12; kế hoạch 71 phút video chưa xem. Chưa tới lượt phát lúc 10:38. | Có video; đã chọn, đang chờ. |
+| Learning Power BI Desktop by Microsoft Press | Mở 10:36 ngày 06/12; kế hoạch 188 phút video chưa xem. Task wrapper bị dừng lúc 13:01 khi còn khoảng 12 phút; `state.json` ghi `in_progress`, chưa có `Completed` trong Learning History. | Có video; cần tiếp tục. |
+| Asking Great Sales Questions: Discover the Science and Psychology behind Asking Smart Sales Questions That Truly Convert | Mở 10:37 ngày 06/12; 71 phút video mới. `state.json` ghi `history_confirmed` lúc 12:44. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | Turn Anxiety into Action with AI: A 10-Day Challenge; Transportation Management; Forecasting for Supply Chain Management; Organizational Management to Optimize Supply Chain Performance; Process Improvement and Optimization; Total Quality Management; Transportation Operations | Mở trong lượt chọn 06/12, mỗi khóa chỉ 2-7 phút video so với thời lượng danh mục 19-91 phút; runner ghi `no_video_content` và loại khỏi kế hoạch. | Chỉ bài đọc/trailer. |
 
 ## Việc cần kiểm chứng tiếp
 
 1. Kiểm tra lại `dbt Essential Training` trong Learning History; không coi khóa hoàn thành cho tới khi có `history_confirmed` hoặc certificate.
-2. Đăng nhập lại HIEC trong profile Playwright sau khi lượt chạy nhả profile; chạy review lại để lấy số giờ/điểm EC Points thực tế.
+2. Đăng nhập lại HIEC trong profile Playwright; chạy review lại để lấy số giờ/điểm EC Points thực tế. Hoàn tất Power BI Desktop và xác minh `history_confirmed`, rồi chọn đúng một khóa mới.
 3. Với mỗi khóa mới được mở, thêm một dòng vào bảng ngay cả khi bị loại; ghi lý do và nguồn quan sát.
 4. Sau 48 giờ từ khi khóa được xác minh hoàn thành, kiểm tra EC Points; nếu thiếu, chuẩn bị bug report cho dev với thời điểm, khóa, bằng chứng và sai lệch.
