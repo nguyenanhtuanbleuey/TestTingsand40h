@@ -528,6 +528,7 @@ async function start() {
       if (run.shortfallMinutes)
         log('Target not reachable', { targetMinutes, plannedMinutes: planned, shortfallMinutes: run.shortfallMinutes,
           skipped: run.skipped.length });
+      if (oneExtraCourse && fresh.length !== 1) throw new Error('One extra course could not be selected');
       if (!entries.length && run.shortfallMinutes) throw new Error('No course available to play');
       await saveAuth(context);
       stopServing = serveReviewRequests({
