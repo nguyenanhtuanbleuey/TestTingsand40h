@@ -165,6 +165,12 @@ test('fills the available slots when the target cannot be reached', async () => 
   assert.equal(result.verified, 180);
 });
 
+test('one extra course selects exactly one with enough unseen video', async () => {
+  const result = await select([90, 70, 65], {}, [], { target: 60, maxCourses: 1 });
+  assert.deepEqual(result.titles, ['C2']);
+  assert.equal(result.verified, 65);
+});
+
 test('runner exits when the task wrapper is killed', { skip: process.platform !== 'win32' }, async () => {
   const root = temp();
   const base = path.join(root, 'project');

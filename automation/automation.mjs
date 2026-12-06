@@ -31,6 +31,7 @@ const reviewRequestPath = path.join(stateDir, 'review-request');
 const configuredTargetMinutes = Number(process.env.HIEC_TARGET_MINUTES);
 const targetMinutes = Number.isFinite(configuredTargetMinutes) && configuredTargetMinutes >= 480 && configuredTargetMinutes <= 1440
   ? Math.trunc(configuredTargetMinutes) : 480;
+const oneExtraCourse = process.env.HIEC_ONE_EXTRA_COURSE === '1';
 const startConcurrency = Math.min(4, Math.max(1, Math.trunc(Number(process.env.HIEC_CONCURRENCY)) || 2));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -446,13 +447,14 @@ async function reopenUnfinished(context, state) {
 }
 
 // Opens new HIEC LinkedIn courses until their unviewed video covers "target" minutes.
-async function selectNewCourses(context, catalog, state, run, target) {
+async function selectNewCourses(context, catalog, state, run, target, maxCourses = 4) {
   const used = [...Object.values(state.courses || {}).map((record) => record.title), ...(state.playedTitles || []),
     ...(state.partlyViewedTitles || []), ...(state.noVideoTitles || [])];
   const candidates = await catalogCandidates(catalog, new Set(used.map((x) => x.toLowerCase())));
   const accepted = await selectFreshCourses({
     candidates,
     target,
+    maxCourses,
     inspect: async (item) => {
       const page = await openCourse(context, catalog, item);
       try {
@@ -506,10 +508,11 @@ async function start() {
       const resumed = await reopenUnfinished(context, state);
       run.viewedEarlierTodayMinutes = dayMinutes(state, run.date);
       const resumedMinutes = resumed.reduce((sum, entry) => sum + plannedMinutes(entry.record, entry.unviewedMinutes), 0);
-      const target = freshTarget(targetMinutes, run.viewedEarlierTodayMinutes, resumedMinutes);
+      const remainingTarget = freshTarget(targetMinutes, run.viewedEarlierTodayMinutes, resumedMinutes);
+      const target = oneExtraCourse ? Math.max(remainingTarget, 60) : remainingTarget;
       let fresh = [];
       if (target) {
-        try { fresh = await selectNewCourses(context, catalog, state, run, target); }
+        try { fresh = await selectNewCourses(context, catalog, state, run, target, oneExtraCourse ? 1 : 4); }
         catch (error) { log('New course selection failed', { kind: error.name, error: error.message }); }
       }
       const entries = [...resumed, ...fresh];
@@ -521,7 +524,7 @@ async function start() {
       run.shortfallMinutes = Math.max(0, targetMinutes - planned);
       saveState(state);
       log('Daily plan selected', { date: run.date, courses: run.courses, viewedEarlierTodayMinutes: run.viewedEarlierTodayMinutes,
-        resumedMinutes, newCourseTargetMinutes: target, targetMinutes, shortfallMinutes: run.shortfallMinutes });
+        resumedMinutes, newCourseTargetMinutes: target, targetMinutes, oneExtraCourse, shortfallMinutes: run.shortfallMinutes });
       if (run.shortfallMinutes)
         log('Target not reachable', { targetMinutes, plannedMinutes: planned, shortfallMinutes: run.shortfallMinutes,
           skipped: run.skipped.length });
