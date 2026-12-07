@@ -1,6 +1,6 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-07 08:19 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0h, 0 điểm, 1 khóa hoàn thành** lúc 10:33 ngày 2026-12-06; review 19:00 cùng ngày thất bại do phiên HIEC hết hạn.
+Cập nhật: 2026-12-07 08:29 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0h, 0 điểm, 1 khóa hoàn thành** lúc 08:22 ngày 2026-12-07.
 
 ## Quy tắc đã kiểm chứng
 
@@ -20,6 +20,7 @@ Cập nhật: 2026-12-07 08:19 (giờ Việt Nam). Nguồn: `automation.log`, `s
 - 11:56 ngày 06/12, người dùng thu hẹp yêu cầu thành **đúng một khóa mới**. Hàng đợi 720 phút được thay bằng lượt một khóa, chọn ít nhất khoảng 60 phút video chưa xem sau khi lượt bốn khóa kết thúc. Bốn khóa hiện tại vẫn đang phát và tiếp tục có bài `Viewed`; khóa mới chưa được chọn hay hoàn thành tại thời điểm này.
 - 13:01 ngày 06/12: Task wrapper của lượt bốn khóa bị dừng khi Power BI Desktop còn khoảng 12 phút chưa xem; run bị đánh dấu `interrupted`. Trong ngày có **476,3 phút video mới Viewed**, thiếu khoảng 3,7 phút so với 480; ba khóa trong bốn khóa đã `history_confirmed`. Hàng đợi một khóa chạy lúc 13:01 nhưng HIEC chuyển tới trang đăng nhập (`AuthError`), không chọn được khóa mới và kết thúc mã 1 lúc 13:04. Lượt review 19:00 cũng thất bại cùng lỗi; số 0h/0 điểm từ 10:33 là lần đọc HIEC cuối cùng, không phải số 19:00. Chrome Keshi không có trong danh sách profile kết nối lúc 19:05, nên chưa thể đọc thay thế. Cần đăng nhập lại HIEC và hoàn tất Power BI Desktop trước khi chạy một khóa mới. Chưa đủ 48 giờ từ các khóa hoàn thành 05/12 để kết luận lỗi đồng bộ.
 - 08:19 ngày 07/12: Windows Task `HIEC LinkedIn Start 0700` ở trạng thái `Ready`, `LastRunTime` vẫn là lượt chạy bù 10:33 ngày 06/12, `NextRunTime` là 07:00 ngày 08/12; không có log chọn khóa/phát video ngày 07/12. Phiên HIEC đã hết hạn từ chiều 06/12 nên cần đăng nhập lại trước lượt bù. Không ghi nhận 480 phút hay khóa hoàn thành cho 07/12.
+- 08:22-08:29 ngày 07/12: người dùng đăng nhập lại HIEC trong profile automation. `review` và baseline đọc EC Points **0h/0 điểm, 1 khóa**. Lượt bù Windows Task bắt đầu 08:22, chọn Power BI Desktop còn 6 phút video chưa xem và bốn khóa LinkedIn mới với 24+40+383+34 phút video; tổng kế hoạch khoảng **487 phút**, chưa phải kết quả Viewed hay giờ HIEC. Runner đã xác nhận bài đầu của Customer Service được `Viewed` và Power BI Desktop đang phát.
 
 ## Theo từng khóa
 
@@ -31,8 +32,8 @@ Cập nhật: 2026-12-07 08:19 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | Insurance and the Sustainable Development Goals by SDG Academy | 19 video ở lần chạy đầu; trailer có thể tự đánh dấu `Viewed`. Ngày 05/12 runner xác nhận `Completed` trong Learning History (state: `history_confirmed`). | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | dbt Essential Training | 39 video; lần đọc sau có 3 bài `Viewed`, 117 phút video nội dung. Bài `Meet the instructor` được đánh dấu trong lượt chạy bị dừng. 08:31 ngày 2026-12-05, lệnh `npm run lesson` phát hết `Introducing the course project` (122 giây) và ghi `markedViewed: true`. Đến 19:05 runner ghi `history_pending`; chưa có xác nhận `Completed` trong Learning History. | Có video; chờ xác minh hoàn thành. |
 | Clinical Care for the Heart Failure Patient | Danh mục 146 phút nhưng probe chỉ có bài đọc và 0 phút video nội dung. Bản runner cũ ghi nhầm hoàn thành; bản ghi đó đã được sửa. | Chỉ bài đọc/trailer. |
-| Breast Cancer Types, Treatment, and Survivorship Care | Danh mục 118 phút; chỉ thấy một clip định dạng ngắn, không có phút video nội dung. Bản runner cũ ghi nhầm hoàn thành; bản ghi đó đã được sửa. | Chỉ bài đọc/trailer. |
-| Comprehensive Acute Stroke Care | Đã mở trong lượt chọn khóa đầu; chưa có log đủ để xác nhận thời lượng video. | Chưa kiểm tra đủ. |
+| Breast Cancer Types, Treatment, and Survivorship Care | Danh mục 118 phút; lượt 07/12 đo 0 phút video nội dung, loại khỏi kế hoạch. Bản runner cũ ghi nhầm hoàn thành; bản ghi đó đã được sửa. | Chỉ bài đọc/trailer. |
+| Comprehensive Acute Stroke Care | Lượt 07/12 đo 0 phút video nội dung trên danh mục 258 phút, loại khỏi kế hoạch. | Chỉ bài đọc/trailer. |
 | Dementia: Alzheimer's Disease Patient Care | Đã mở trong lượt chọn khóa đầu; chưa có log đủ để xác nhận thời lượng video. | Chưa kiểm tra đủ. |
 | Mental Health Crisis Intervention and Support for Patients | Danh mục 147 phút, probe 0 phút video nội dung. | Chỉ bài đọc/trailer. |
 | Infection Control | Danh mục 164 phút, probe 0 phút video nội dung. | Chỉ bài đọc/trailer. |
@@ -42,9 +43,19 @@ Cập nhật: 2026-12-07 08:19 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | Value-Based Selling: Win Better Clients by Mastering Outcome-Driven Selling Strategies That Elevate Your Worth | 21 video, 126 phút nội dung chưa xem tại lúc chọn. Runner xác nhận cả 21 video `Viewed` và khóa `Completed` trong Learning History lúc 20:25 ngày 05/12. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | Managing Innovation and Technologies in the Extractive Industry by SDG Academy | Mở 10:33 ngày 06/12; 24 bài, 154 phút video mới. `state.json` ghi cả bài được `Viewed` và khóa `history_confirmed` lúc 12:02. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | eBPF Essentials: Build and Run Your First eBPF Program | Mở 10:36 ngày 06/12; 22 bài, 67 phút video chưa xem. `state.json` ghi `history_confirmed` trong lượt ngày 06/12 sau khi runner phát các bài. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
-| Learning Power BI Desktop by Microsoft Press | Mở 10:36 ngày 06/12; kế hoạch 188 phút video chưa xem. Task wrapper bị dừng lúc 13:01 khi còn khoảng 12 phút; `state.json` ghi `in_progress`, chưa có `Completed` trong Learning History. | Có video; cần tiếp tục. |
+| Learning Power BI Desktop by Microsoft Press | Mở 10:36 ngày 06/12; kế hoạch 188 phút video chưa xem. Task wrapper bị dừng lúc 13:01; lượt 07/12 mở lại với 47/50 bài đã `Viewed`, còn khoảng 6 phút video chưa xem và đang phát. | Có video; đang tiếp tục. |
 | Asking Great Sales Questions: Discover the Science and Psychology behind Asking Smart Sales Questions That Truly Convert | Mở 10:37 ngày 06/12; 71 phút video mới. `state.json` ghi `history_confirmed` lúc 12:44. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | Turn Anxiety into Action with AI: A 10-Day Challenge; Transportation Management; Forecasting for Supply Chain Management; Organizational Management to Optimize Supply Chain Performance; Process Improvement and Optimization; Total Quality Management; Transportation Operations | Mở trong lượt chọn 06/12, mỗi khóa chỉ 2-7 phút video so với thời lượng danh mục 19-91 phút; runner ghi `no_video_content` và loại khỏi kế hoạch. | Chỉ bài đọc/trailer. |
+| Customer Service: Developing Human Judgement for AI Workflows | Chọn 07/12, 12 bài, 24 phút video chưa xem. Bài đầu `Why human judgement is now the job` được `Viewed` lúc 08:29. | Có video; đang phát. |
+| Compliance Risk Management by Corporate Finance Institute | Chọn 07/12, 40 phút video chưa xem; chưa đến lượt phát lúc 08:29. | Có video; đang chờ. |
+| Monitoring Evaluation and Learning for National Adaptation Plan Processes by SDG Academy | Chọn 07/12, 383 phút video chưa xem; chưa đến lượt phát lúc 08:29. | Có video; đang chờ. |
+| Appear Confident and Poised When You Speak: Master Body Language and Communication Skills for Poised Presentations | Chọn 07/12, 34 phút video chưa xem; chưa đến lượt phát lúc 08:29. | Có video; đang chờ. |
+| Pain Management | Danh mục 224 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
+| Diabetes Care: Prevention and Clinical Care of Diabetic Foot Ulcers | Danh mục 232 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
+| Cardiac Patient Care: Coronary Artery Disease | Danh mục 237 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
+| Obesity in America: Management and Treatment in Children, Adolescents, and Adults | Danh mục 241 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
+| Asthma Patient Care | Danh mục 270 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
+| Wound Care | Danh mục 278 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
 
 ## Việc cần kiểm chứng tiếp
 
