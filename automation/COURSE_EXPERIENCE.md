@@ -1,6 +1,6 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-06 19:05 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0h, 0 điểm, 1 khóa hoàn thành** lúc 10:33 ngày 2026-12-06; review 19:00 cùng ngày thất bại do phiên HIEC hết hạn.
+Cập nhật: 2026-12-07 08:19 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0h, 0 điểm, 1 khóa hoàn thành** lúc 10:33 ngày 2026-12-06; review 19:00 cùng ngày thất bại do phiên HIEC hết hạn.
 
 ## Quy tắc đã kiểm chứng
 
@@ -19,6 +19,7 @@ Cập nhật: 2026-12-06 19:05 (giờ Việt Nam). Nguồn: `automation.log`, `s
 - Người dùng ban đầu yêu cầu thêm khóa ngoài bốn khóa ngày 06/12. Phương án hàng đợi 720 phút được thay trước khi chạy, vì người dùng sau đó chỉ yêu cầu đúng một khóa mới.
 - 11:56 ngày 06/12, người dùng thu hẹp yêu cầu thành **đúng một khóa mới**. Hàng đợi 720 phút được thay bằng lượt một khóa, chọn ít nhất khoảng 60 phút video chưa xem sau khi lượt bốn khóa kết thúc. Bốn khóa hiện tại vẫn đang phát và tiếp tục có bài `Viewed`; khóa mới chưa được chọn hay hoàn thành tại thời điểm này.
 - 13:01 ngày 06/12: Task wrapper của lượt bốn khóa bị dừng khi Power BI Desktop còn khoảng 12 phút chưa xem; run bị đánh dấu `interrupted`. Trong ngày có **476,3 phút video mới Viewed**, thiếu khoảng 3,7 phút so với 480; ba khóa trong bốn khóa đã `history_confirmed`. Hàng đợi một khóa chạy lúc 13:01 nhưng HIEC chuyển tới trang đăng nhập (`AuthError`), không chọn được khóa mới và kết thúc mã 1 lúc 13:04. Lượt review 19:00 cũng thất bại cùng lỗi; số 0h/0 điểm từ 10:33 là lần đọc HIEC cuối cùng, không phải số 19:00. Chrome Keshi không có trong danh sách profile kết nối lúc 19:05, nên chưa thể đọc thay thế. Cần đăng nhập lại HIEC và hoàn tất Power BI Desktop trước khi chạy một khóa mới. Chưa đủ 48 giờ từ các khóa hoàn thành 05/12 để kết luận lỗi đồng bộ.
+- 08:19 ngày 07/12: Windows Task `HIEC LinkedIn Start 0700` ở trạng thái `Ready`, `LastRunTime` vẫn là lượt chạy bù 10:33 ngày 06/12, `NextRunTime` là 07:00 ngày 08/12; không có log chọn khóa/phát video ngày 07/12. Phiên HIEC đã hết hạn từ chiều 06/12 nên cần đăng nhập lại trước lượt bù. Không ghi nhận 480 phút hay khóa hoàn thành cho 07/12.
 
 ## Theo từng khóa
 
