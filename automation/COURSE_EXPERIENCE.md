@@ -1,6 +1,6 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-07 08:29 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0h, 0 điểm, 1 khóa hoàn thành** lúc 08:22 ngày 2026-12-07.
+Cập nhật: 2026-12-07 14:10 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0h, 0 điểm, 1 khóa hoàn thành** lúc 08:22 ngày 2026-12-07.
 
 ## Quy tắc đã kiểm chứng
 
@@ -22,6 +22,7 @@ Cập nhật: 2026-12-07 08:29 (giờ Việt Nam). Nguồn: `automation.log`, `s
 - 08:19 ngày 07/12: Windows Task `HIEC LinkedIn Start 0700` ở trạng thái `Ready`, `LastRunTime` vẫn là lượt chạy bù 10:33 ngày 06/12, `NextRunTime` là 07:00 ngày 08/12; không có log chọn khóa/phát video ngày 07/12. Phiên HIEC đã hết hạn từ chiều 06/12 nên cần đăng nhập lại trước lượt bù. Không ghi nhận 480 phút hay khóa hoàn thành cho 07/12.
 - 08:22-08:29 ngày 07/12: người dùng đăng nhập lại HIEC trong profile automation. `review` và baseline đọc EC Points **0h/0 điểm, 1 khóa**. Lượt bù Windows Task bắt đầu 08:22, chọn Power BI Desktop còn 6 phút video chưa xem và bốn khóa LinkedIn mới với 24+40+383+34 phút video; tổng kế hoạch khoảng **487 phút**, chưa phải kết quả Viewed hay giờ HIEC. Runner đã xác nhận bài đầu của Customer Service được `Viewed` và Power BI Desktop đang phát.
 - 12:10 ngày 07/12: lượt chạy bắt đầu với `concurrency: 2`; các bài của hai khóa được phát song song cho tới khi chỉ còn khóa SDG Academy chưa phát hết. `state.json` ghi **483,4 phút video mới Viewed** trong ngày; Power BI Desktop, Customer Service và Compliance Risk đã `history_confirmed`, Appear Confident còn `history_pending`, SDG Academy đang phát. Không coi 483,4 phút là giờ HIEC. Không khởi chạy profile thứ hai khi runner hiện tại còn giữ `run.lock`.
+- 12:12 ngày 07/12: runner kết thúc với `dayNewMinutes: 488`, `targetMet: true`, bốn khóa `history_confirmed`, Appear Confident còn `history_pending`. `state.json` cộng theo giây cho ra khoảng **488,8 phút Viewed**; đây là bằng chứng video, chưa phải EC Points. Lúc 14:09, `review` bị `AuthError` vì HIEC lại chuyển về trang đăng nhập. Probe Playwright trong cùng profile thấy nút `FPT Software`, nhưng nhấn nút khi chạy headless vẫn trở lại `/login`; không suy ra đã xác thực. Cần xác thực tương tác trước khi tự chọn một khóa mới. Lần đọc HIEC hợp lệ cuối cùng vẫn là 0h/0 điểm lúc 08:22.
 
 ## Theo từng khóa
 
@@ -49,7 +50,7 @@ Cập nhật: 2026-12-07 08:29 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | Turn Anxiety into Action with AI: A 10-Day Challenge; Transportation Management; Forecasting for Supply Chain Management; Organizational Management to Optimize Supply Chain Performance; Process Improvement and Optimization; Total Quality Management; Transportation Operations | Mở trong lượt chọn 06/12, mỗi khóa chỉ 2-7 phút video so với thời lượng danh mục 19-91 phút; runner ghi `no_video_content` và loại khỏi kế hoạch. | Chỉ bài đọc/trailer. |
 | Customer Service: Developing Human Judgement for AI Workflows | Chọn 07/12, 12 bài, 24 phút video mới; được `history_confirmed` lúc 08:44. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | Compliance Risk Management by Corporate Finance Institute | Chọn 07/12, 40 phút video mới; được `history_confirmed` lúc 08:59. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
-| Monitoring Evaluation and Learning for National Adaptation Plan Processes by SDG Academy | Chọn 07/12, 383 phút video mới; các bài liên tục được đánh dấu `Viewed` đến 12:10, vẫn đang phát. | Có video; đang phát. |
+| Monitoring Evaluation and Learning for National Adaptation Plan Processes by SDG Academy | Chọn 07/12, 383 phút video mới; cả 59 bài được `Viewed` và khóa được `history_confirmed` lúc 12:12. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | Appear Confident and Poised When You Speak: Master Body Language and Communication Skills for Poised Presentations | Chọn 07/12, 34 phút video mới; runner ghi `history_pending` lúc 09:30 vì chưa thấy khóa trong Learning History. | Có video; chờ xác minh hoàn thành. |
 | Pain Management | Danh mục 224 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
 | Diabetes Care: Prevention and Clinical Care of Diabetic Foot Ulcers | Danh mục 232 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
@@ -61,6 +62,6 @@ Cập nhật: 2026-12-07 08:29 (giờ Việt Nam). Nguồn: `automation.log`, `s
 ## Việc cần kiểm chứng tiếp
 
 1. Kiểm tra lại `dbt Essential Training` trong Learning History; không coi khóa hoàn thành cho tới khi có `history_confirmed` hoặc certificate.
-2. Đăng nhập lại HIEC trong profile Playwright; chạy review lại để lấy số giờ/điểm EC Points thực tế. Hoàn tất Power BI Desktop và xác minh `history_confirmed`, rồi chọn đúng một khóa mới.
+2. Đăng nhập lại HIEC trong profile Playwright; chạy review lại để lấy số giờ/điểm EC Points thực tế, rồi tự chọn và hoàn tất đúng một khóa mới.
 3. Với mỗi khóa mới được mở, thêm một dòng vào bảng ngay cả khi bị loại; ghi lý do và nguồn quan sát.
 4. Sau 48 giờ từ khi khóa được xác minh hoàn thành, kiểm tra EC Points; nếu thiếu, chuẩn bị bug report cho dev với thời điểm, khóa, bằng chứng và sai lệch.
