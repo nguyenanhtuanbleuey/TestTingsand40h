@@ -25,6 +25,7 @@ Cập nhật: 2026-12-08 08:41 (giờ Việt Nam). Nguồn: `automation.log`, `s
 - 12:12 ngày 07/12: runner kết thúc với `dayNewMinutes: 488`, `targetMet: true`, bốn khóa `history_confirmed`, Appear Confident còn `history_pending`. `state.json` cộng theo giây cho ra khoảng **488,8 phút Viewed**; đây là bằng chứng video, chưa phải EC Points. Lúc 14:09, `review` bị `AuthError` vì HIEC lại chuyển về trang đăng nhập. Probe Playwright trong cùng profile thấy nút `FPT Software`, nhưng nhấn nút khi chạy headless vẫn trở lại `/login`; không suy ra đã xác thực. Cần xác thực tương tác trước khi tự chọn một khóa mới. Lần đọc HIEC hợp lệ cuối cùng vẫn là 0h/0 điểm lúc 08:22.
 - 08:37 ngày 08/12: Windows Task học 07:00 chưa chạy (`LastRunTime` vẫn là 08:25 ngày 07/12, `NextRunTime` 07:00 ngày 09/12); không có video Viewed mới ngày 08/12. Windows Task review 19:00 chưa tới giờ. Cửa sổ Chrome của `setup:hiec` còn mở tại `hiec.com.vn/login` với nút `FPT Software`; người dùng chưa hoàn tất bước đăng nhập. Dù các khóa ngày 05/12 đã quá khoảng 48 giờ, không có lần đọc EC Points hợp lệ sau mốc này, nên **chưa thể kết luận bug đồng bộ**. Cần đăng nhập HIEC, đọc EC Points và đối chiếu từng khóa trước khi lập bug report.
 - 08:40 ngày 08/12: Codex nhấn nút `FPT Software` trong cửa sổ Chrome automation và trang HIEC hiện tài khoản test; `setup:hiec` lưu phiên. `review` đọc lại **0h/0 điểm, 1 khóa hoàn thành**; bảng chi tiết chỉ có mục Level Up cũ, không có LinkedIn. Năm khóa LinkedIn ngày 05/12 đã `history_confirmed` hơn 60 giờ trước mà không có bản ghi trên HIEC. Đã lập báo cáo `BUG-2026-12-08-linkedin-ec-points.md` với thời điểm, tên khóa, sai lệch và cách tái hiện. Lượt học ngày 08/12 khởi chạy lại lúc 08:40; chưa có bằng chứng khóa mới hoàn thành.
+- 08:44 ngày 08/12: runner chọn bốn khóa LinkedIn mới với **487 phút video chưa xem theo kế hoạch** (189+128+85+85), phát song song hai bài. Bài giới thiệu của Salesforce MuleSoft và Focus Strategies đã `Viewed`; vẫn cần hoàn tất mọi bài và xác nhận từng khóa trong Learning History. Lượt đọc EC Points qua runner vẫn 0h/0 điểm, 1 khóa lúc 08:44.
 
 ## Theo từng khóa
 
@@ -60,6 +61,10 @@ Cập nhật: 2026-12-08 08:41 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | Obesity in America: Management and Treatment in Children, Adolescents, and Adults | Danh mục 241 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
 | Asthma Patient Care | Danh mục 270 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
 | Wound Care | Danh mục 278 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
+| Salesforce Certified MuleSoft Integration Foundations Cert Prep | Chọn 08/12, 47 bài, 189 phút video nội dung chưa xem; bài `Promo` và `Welcome to the course` được `Viewed` khoảng 08:44. | Có video; đang phát. |
+| Focus Strategies for Enhanced Concentration: Master Focus and Productivity with Strategies to Eliminate Distractions and Boost Performance | Chọn 08/12, 26 bài, 128 phút video nội dung chưa xem; bài giới thiệu được `Viewed` khoảng 08:44. | Có video; đang phát. |
+| How to Make Your Voice Heard and Articulate Your Value: Build Your Vocal Presence, Speak Confidently, and Communicate Your Value in Every Situation | Chọn 08/12, 85 phút video nội dung chưa xem; chưa tới lượt phát lúc 08:44. | Có video; đang chờ. |
+| Disruptive Thinking: Master the Art of Disruptive Innovation and Transform Industries with Creativity and Bold Ideas | Chọn 08/12, 85 phút video nội dung chưa xem; chưa tới lượt phát lúc 08:44. | Có video; đang chờ. |
 
 ## Việc cần kiểm chứng tiếp
 
