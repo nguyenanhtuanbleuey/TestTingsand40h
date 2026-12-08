@@ -61,14 +61,14 @@ Cập nhật: 2026-12-08 08:41 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | Obesity in America: Management and Treatment in Children, Adolescents, and Adults | Danh mục 241 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
 | Asthma Patient Care | Danh mục 270 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
 | Wound Care | Danh mục 278 phút; lượt 07/12 đo 0 phút video, loại. | Chỉ bài đọc/trailer. |
-| Salesforce Certified MuleSoft Integration Foundations Cert Prep | Chọn 08/12, 47 bài, 189 phút video nội dung chưa xem; bài `Promo` và `Welcome to the course` được `Viewed` khoảng 08:44. | Có video; đang phát. |
-| Focus Strategies for Enhanced Concentration: Master Focus and Productivity with Strategies to Eliminate Distractions and Boost Performance | Chọn 08/12, 26 bài, 128 phút video nội dung chưa xem; bài giới thiệu được `Viewed` khoảng 08:44. | Có video; đang phát. |
-| How to Make Your Voice Heard and Articulate Your Value: Build Your Vocal Presence, Speak Confidently, and Communicate Your Value in Every Situation | Chọn 08/12, 85 phút video nội dung chưa xem; chưa tới lượt phát lúc 08:44. | Có video; đang chờ. |
-| Disruptive Thinking: Master the Art of Disruptive Innovation and Transform Industries with Creativity and Bold Ideas | Chọn 08/12, 85 phút video nội dung chưa xem; chưa tới lượt phát lúc 08:44. | Có video; đang chờ. |
+| Salesforce Certified MuleSoft Integration Foundations Cert Prep | Chọn 08/12, 47 bài, 189 phút video nội dung chưa xem; `state.json` xác nhận `history_confirmed` lúc 10:50. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
+| Focus Strategies for Enhanced Concentration: Master Focus and Productivity with Strategies to Eliminate Distractions and Boost Performance | Chọn 08/12, 26 bài, 128 phút video nội dung chưa xem; `state.json` xác nhận `history_confirmed` lúc 10:50. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
+| How to Make Your Voice Heard and Articulate Your Value: Build Your Vocal Presence, Speak Confidently, and Communicate Your Value in Every Situation | Chọn 08/12, 85 phút video nội dung chưa xem; `automation.log` xác nhận trong Learning History lúc 10:45. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
+| Disruptive Thinking: Master the Art of Disruptive Innovation and Transform Industries with Creativity and Bold Ideas | Chọn 08/12, 85 phút video nội dung chưa xem; `automation.log` đang phát bài tiếp theo lúc 10:51. | Có video; đang phát. |
 
 ## Việc cần kiểm chứng tiếp
 
 1. Kiểm tra lại `dbt Essential Training` trong Learning History; không coi khóa hoàn thành cho tới khi có `history_confirmed` hoặc certificate.
-2. Đăng nhập lại HIEC trong profile Playwright; chạy review lại để lấy số giờ/điểm EC Points thực tế, rồi tự chọn và hoàn tất đúng một khóa mới.
+2. Đã xếp hàng `run-extra-when-idle.ps1 -ExtraCourses 2` lúc 10:52 ngày 08/12: sau lượt 4 khóa đang chạy, helper sẽ chọn và làm nối tiếp đúng hai khóa mới từ danh mục HIEC. Ghi tên, URL và kết quả thực tế sau khi helper chạy; hàng đợi chưa phải bằng chứng hoàn thành.
 3. Với mỗi khóa mới được mở, thêm một dòng vào bảng ngay cả khi bị loại; ghi lý do và nguồn quan sát.
 4. Sau 48 giờ từ khi khóa được xác minh hoàn thành, kiểm tra EC Points; nếu thiếu, chuẩn bị bug report cho dev với thời điểm, khóa, bằng chứng và sai lệch.

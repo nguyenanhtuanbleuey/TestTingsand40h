@@ -1,8 +1,10 @@
 param(
-  [string]$RunDate = '2026-12-06',
+  [string]$RunDate = (Get-Date -Format 'yyyy-MM-dd'),
   [ValidateRange(480, 1440)]
   [int]$TargetMinutes = 720,
-  [switch]$OneExtraCourse
+  [switch]$OneExtraCourse,
+  [ValidateRange(0, 4)]
+  [int]$ExtraCourses = 0
 )
 
 $ErrorActionPreference = 'Stop'
@@ -16,7 +18,11 @@ function Write-ExtraLog([string]$message) {
   Add-Content -LiteralPath $logPath -Value ('{0:o} {1}' -f (Get-Date), $message) -Encoding utf8
 }
 
-Write-ExtraLog "Queued target=$TargetMinutes oneExtraCourse=$OneExtraCourse date=$RunDate"
+if ($OneExtraCourse -and $ExtraCourses -gt 0) {
+  throw 'Use either -OneExtraCourse or -ExtraCourses.'
+}
+$courseCount = if ($OneExtraCourse) { 1 } else { $ExtraCourses }
+Write-ExtraLog "Queued target=$TargetMinutes extraCourses=$courseCount date=$RunDate"
 while ((Get-Date) -lt $deadline) {
   if ((Get-Date -Format 'yyyy-MM-dd') -ne $RunDate) {
     Write-ExtraLog 'Cancelled because the local date changed'
@@ -24,15 +30,21 @@ while ((Get-Date) -lt $deadline) {
   }
   $task = Get-ScheduledTask -TaskName 'HIEC LinkedIn Start 0700'
   if ($task.State -eq 'Ready' -and -not (Test-Path -LiteralPath $lockPath)) {
-    $env:HIEC_TARGET_MINUTES = [string]$TargetMinutes
-    if ($OneExtraCourse) {
-      $env:HIEC_TARGET_MINUTES = '480'
-      $env:HIEC_ONE_EXTRA_COURSE = '1'
+    $runCount = if ($courseCount -gt 0) { $courseCount } else { 1 }
+    for ($index = 1; $index -le $runCount; $index++) {
+      if ((Get-Date -Format 'yyyy-MM-dd') -ne $RunDate) {
+        Write-ExtraLog 'Cancelled because the local date changed'
+        exit 2
+      }
+      $env:HIEC_TARGET_MINUTES = if ($courseCount -gt 0) { '480' } else { [string]$TargetMinutes }
+      $env:HIEC_ONE_EXTRA_COURSE = if ($courseCount -gt 0) { '1' } else { '0' }
+      Write-ExtraLog "Starting extra run $index/$runCount"
+      & (Join-Path $base 'run-task.ps1') -Mode start
+      $exitCode = $LASTEXITCODE
+      Write-ExtraLog "Extra run $index/$runCount exited with code $exitCode"
+      if ($exitCode -ne 0) { exit $exitCode }
     }
-    Write-ExtraLog 'Starting extra run'
-    & (Join-Path $base 'run-task.ps1') -Mode start
-    Write-ExtraLog "Extra run exited with code $LASTEXITCODE"
-    exit $LASTEXITCODE
+    exit 0
   }
   Start-Sleep -Seconds 30
 }

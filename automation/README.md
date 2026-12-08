@@ -37,6 +37,8 @@ For a one-off extra run after the current run finishes, set `HIEC_TARGET_MINUTES
 
 For exactly one additional course, run the waiting script with `-OneExtraCourse`. It starts a one-off run after the active task ends and selects at most one new HIEC course with at least 60 minutes of unviewed video. Courses already selected but unfinished are resumed separately.
 
+For two additional courses on the same local date, run `powershell -ExecutionPolicy Bypass -File .\run-extra-when-idle.ps1 -RunDate YYYY-MM-DD -ExtraCourses 2`. The helper waits for the active scheduled run, then starts two sequential one-course runs. Each run chooses a fresh course from HIEC and resumes any selected course still unfinished. Check `extra-run.log` and `state.json` for actual completion; scheduling alone does not mark a course complete.
+
 ## Daily schedule
 
 Run `powershell -ExecutionPolicy Bypass -File .\install-tasks.ps1` once. It creates two Windows tasks for 07:00 and 19:00 in the computer's local time zone. The tasks run when the user is signed in, and run after login if the scheduled time was missed. The computer must be powered on for a run to start. The Task Scheduler entries are named `HIEC LinkedIn Start 0700` and `HIEC EC Points Review 1900`.
