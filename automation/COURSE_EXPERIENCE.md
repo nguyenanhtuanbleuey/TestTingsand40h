@@ -1,6 +1,6 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-08 20:55 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0.67h, 0.67 điểm, 1 khóa hoàn thành** lúc 19:50 ngày 2026-12-08 sau khi đăng nhập lại qua nút FPT.
+Cập nhật: 2026-12-08 21:56 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0.67h, 0.67 điểm, 1 khóa hoàn thành** lúc 19:50 ngày 2026-12-08 sau khi đăng nhập lại qua nút FPT.
 
 ## Quy tắc đã kiểm chứng
 
@@ -68,11 +68,11 @@ Cập nhật: 2026-12-08 20:55 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | How to Make Your Voice Heard and Articulate Your Value: Build Your Vocal Presence, Speak Confidently, and Communicate Your Value in Every Situation | Chọn 08/12, 85 phút video nội dung chưa xem; `automation.log` xác nhận trong Learning History lúc 10:45. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | Disruptive Thinking: Master the Art of Disruptive Innovation and Transform Industries with Creativity and Bold Ideas | Chọn 08/12, 85 phút video nội dung chưa xem; cả 31 bài được `Viewed` và `automation.log` xác nhận trong Learning History lúc 11:20. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | [Getting a Good Deal: Negotiating Extractive Contracts by SDG Academy](https://www.linkedin.com/learning/getting-a-good-deal-negotiating-extractive-contracts-by-sdg-academy) | Tự chọn từ HIEC lúc 19:53 ngày 08/12; cả 10 video, 74 phút nội dung mới đã `Viewed`; `automation.log` xác nhận `Completed` trong Learning History lúc 20:36 ngày 08/12. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
-| [Be a Star Presenter on a Panel: Unlock the Secrets to Captivating Any Audience with Charismatic Speaking](https://www.linkedin.com/learning/be-a-star-presenter-on-a-panel-unlock-the-secrets-to-captivating-any-audience-with-charismatic-speaking) | Tự chọn từ HIEC lúc 20:38 ngày 08/12; danh mục 77 phút, 10 video và 76 phút nội dung chưa xem. Nhiều bài đã `Viewed`; bài `Your stories will be remembered for a long time` bị stall ở giây 962/984 sau hai lần reload lúc 21:22, chưa có dấu `Viewed` và cần thử lại. Runner tiếp tục bài kế tiếp, chưa có bằng chứng hoàn thành toàn khóa. | Có video; đang lỗi một bài, các bài khác đang phát. |
+| [Be a Star Presenter on a Panel: Unlock the Secrets to Captivating Any Audience with Charismatic Speaking](https://www.linkedin.com/learning/be-a-star-presenter-on-a-panel-unlock-the-secrets-to-captivating-any-audience-with-charismatic-speaking) | Tự chọn từ HIEC lúc 20:38 ngày 08/12; danh mục 77 phút, 10 video và 76 phút nội dung chưa xem. Lượt đầu đánh dấu `Viewed` 41 phút; hai bài `Your stories will be remembered for a long time` (16m24s) và `Charisma video practice` (18m38s) đều stall sau hai lần reload, chưa có dấu `Viewed`. Runner kết thúc mã 1 lúc 21:54, khóa chưa Completed. Đã khôi phục phiên HIEC và khởi chạy lượt resume lúc 21:56 để phát lại hai bài. | Có video; đang thử lại hai bài lỗi. |
 
 ## Việc cần kiểm chứng tiếp
 
 1. Kiểm tra lại `dbt Essential Training` trong Learning History; không coi khóa hoàn thành cho tới khi có `history_confirmed` hoặc certificate.
-2. Hàng đợi `run-extra-when-idle.ps1 -ExtraCourses 2` khởi chạy lại lúc 19:52: khóa thứ nhất đã `history_confirmed` lúc 20:36, khóa thứ hai đang phát từ 20:38. Kiểm tra toàn bộ bài và Learning History của khóa thứ hai; chưa coi là hoàn thành cho tới khi `history_confirmed`.
+2. Hàng đợi `run-extra-when-idle.ps1 -ExtraCourses 2` khởi chạy lại lúc 19:52: khóa thứ nhất đã `history_confirmed` lúc 20:36, khóa thứ hai lỗi hai video và bị dừng lúc 21:54. Lượt resume lúc 21:56 đang chạy. Kiểm tra hai dấu `Viewed` còn thiếu và Learning History; chưa coi là hoàn thành cho tới khi `history_confirmed`.
 3. Với mỗi khóa mới được mở, thêm một dòng vào bảng ngay cả khi bị loại; ghi lý do và nguồn quan sát.
 4. Sau 48 giờ từ khi khóa được xác minh hoàn thành, kiểm tra EC Points; nếu thiếu, chuẩn bị bug report cho dev với thời điểm, khóa, bằng chứng và sai lệch.
