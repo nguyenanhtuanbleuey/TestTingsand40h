@@ -1,6 +1,6 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-08 08:41 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0h, 0 điểm, 1 khóa hoàn thành** lúc 08:40 ngày 2026-12-08.
+Cập nhật: 2026-12-08 19:03 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0h, 0 điểm, 1 khóa hoàn thành** lúc 08:40 ngày 2026-12-08. Lượt review 19:00 không đọc được giá trị mới vì HIEC yêu cầu đăng nhập lại.
 
 ## Quy tắc đã kiểm chứng
 
@@ -9,6 +9,7 @@ Cập nhật: 2026-12-08 08:41 (giờ Việt Nam). Nguồn: `automation.log`, `s
 - Mở khóa có thể tự phát trailer hoặc đánh dấu bài đầu; trạng thái `Viewed` cần đọc lại sau khi trang tải. Khi dừng Windows Task, xác nhận tiến trình Node đã thoát và lượt chạy không còn `running`.
 - Ngày 2026-12-04: kế hoạch bốn khóa có 484 phút video chưa xem, nhưng hai player báo stall và chưa có dấu `Viewed` mới được xác nhận. Sáng 2026-12-05 `curl` vẫn bị reset khi tới `www.linkedin.com`, nhưng **Chrome Keshi và profile Playwright lại truy cập/phát được**; không được dùng lỗi `curl` làm kết luận khóa không thể phát. Phiên HIEC đã đăng nhập lại; EC Points vẫn 0h, 0 điểm, 1 khóa vào 08:26 ngày 2026-12-05. Chưa có bằng chứng đạt 8 giờ.
 - Yêu cầu test: mọi khóa **được chọn** từ danh mục LinkedIn trên HIEC phải hoàn thành hết trên LinkedIn; mỗi ngày cần tối thiểu 480 phút nội dung mới. Sau khoảng 48 giờ từ bằng chứng hoàn thành, đọc EC Points. Nếu HIEC không ghi nhận, báo bug cho dev với log đã bỏ thông tin đăng nhập. Các khóa chỉ có bài đọc/trailer không được tính là đã test hoàn thành chỉ vì trailer `Viewed`.
+- Ngày 08/12, bốn khóa mới được `history_confirmed` sau khi 487 phút video mới được đánh dấu `Viewed` (`dayNewMinutes: 488`). Hàng đợi thêm hai khóa bị dừng ở lượt chọn đầu vì HIEC hết phiên lúc 11:23; không khóa mới nào được chọn. Review 19:00 kết thúc mã 1 với cùng `AuthError`; số liệu HIEC gần nhất vẫn là lần đọc 08:40.
 - [LinkedIn Learning Help](https://www.linkedin.com/help/learning/answer/a1492905) nêu Certificate of Completion được tạo khi tất cả video của khóa hoàn thành; quiz và exercise file không bắt buộc. Cần kiểm tra các dấu xanh của từng video, rồi `Completed` trong Learning History hoặc certificate. Đây là tiêu chí hoàn thành khóa; giờ/điểm HIEC vẫn phải đọc riêng.
 - Locator cấp khóa quan sát trong Chrome Keshi: `My Content` dẫn tới `/learning/me/my-library/in-progress`, tab `Learning history` dẫn tới `/learning/me/my-library/completed`; mỗi khóa hoàn thành nằm trong `.lls-card-detail-card` với `h3 > a` là tiêu đề và dòng `Completed <ngày>`. Menu của thẻ có `Download certificate`. Bỏ query `?u=...` khi ghi URL vào log.
 - 14:15 ngày 2026-12-05: runner tiếp tục 6 khóa đã chọn, tổng còn 708 phút video chưa xem và phát đồng thời 2 bài. HIEC từ chối phiên đăng nhập khi runner lấy baseline, nhưng lần đọc EC Points lúc 08:26 cùng ngày trước khi chạy là 0h/0 điểm. Không ghi 708 phút là giờ đã học.
@@ -64,11 +65,11 @@ Cập nhật: 2026-12-08 08:41 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | Salesforce Certified MuleSoft Integration Foundations Cert Prep | Chọn 08/12, 47 bài, 189 phút video nội dung chưa xem; `state.json` xác nhận `history_confirmed` lúc 10:50. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | Focus Strategies for Enhanced Concentration: Master Focus and Productivity with Strategies to Eliminate Distractions and Boost Performance | Chọn 08/12, 26 bài, 128 phút video nội dung chưa xem; `state.json` xác nhận `history_confirmed` lúc 10:50. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | How to Make Your Voice Heard and Articulate Your Value: Build Your Vocal Presence, Speak Confidently, and Communicate Your Value in Every Situation | Chọn 08/12, 85 phút video nội dung chưa xem; `automation.log` xác nhận trong Learning History lúc 10:45. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
-| Disruptive Thinking: Master the Art of Disruptive Innovation and Transform Industries with Creativity and Bold Ideas | Chọn 08/12, 85 phút video nội dung chưa xem; `automation.log` đang phát bài tiếp theo lúc 10:51. | Có video; đang phát. |
+| Disruptive Thinking: Master the Art of Disruptive Innovation and Transform Industries with Creativity and Bold Ideas | Chọn 08/12, 85 phút video nội dung chưa xem; cả 31 bài được `Viewed` và `automation.log` xác nhận trong Learning History lúc 11:20. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 
 ## Việc cần kiểm chứng tiếp
 
 1. Kiểm tra lại `dbt Essential Training` trong Learning History; không coi khóa hoàn thành cho tới khi có `history_confirmed` hoặc certificate.
-2. Đã xếp hàng `run-extra-when-idle.ps1 -ExtraCourses 2` lúc 10:52 ngày 08/12: sau lượt 4 khóa đang chạy, helper sẽ chọn và làm nối tiếp đúng hai khóa mới từ danh mục HIEC. Ghi tên, URL và kết quả thực tế sau khi helper chạy; hàng đợi chưa phải bằng chứng hoàn thành.
+2. Hàng đợi `run-extra-when-idle.ps1 -ExtraCourses 2` bắt đầu lúc 11:21 ngày 08/12 nhưng lượt 1 thất bại lúc 11:23 vì phiên HIEC hết hạn (`AuthError: HIEC login required`). Không có khóa mới nào được chọn hoặc mở; lượt 2 không chạy. Cần khôi phục phiên trước khi thử lại.
 3. Với mỗi khóa mới được mở, thêm một dòng vào bảng ngay cả khi bị loại; ghi lý do và nguồn quan sát.
 4. Sau 48 giờ từ khi khóa được xác minh hoàn thành, kiểm tra EC Points; nếu thiếu, chuẩn bị bug report cho dev với thời điểm, khóa, bằng chứng và sai lệch.

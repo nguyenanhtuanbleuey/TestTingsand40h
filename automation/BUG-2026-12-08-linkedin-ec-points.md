@@ -8,6 +8,7 @@ Ngày kiểm tra: 08/12/2026, 08:40 giờ Việt Nam. Tài khoản test HIEC: `T
 - Lượt ngày 05/12 có 711 phút video mới được đánh dấu `Viewed`, vượt mốc 480 phút. `dbt Essential Training` vẫn `history_pending` nên **không** nằm trong năm khóa xác nhận hoàn thành.
 - Tại HIEC `EC Points` lúc 08:40 ngày 08/12, thẻ `LEARNING HOURS (DEC)` là `0h`, `POINTS (DEC)` là `0`, `Completed courses` là `1`. Bảng chi tiết giờ học chỉ có một mục Level Up cũ, không có mục LinkedIn Learning. Kết quả giống lần đọc 0h/0 điểm lúc 08:26 ngày 05/12 và 08:22 ngày 07/12.
 - Từ lúc xác nhận khóa cuối cùng đến lần đọc HIEC mới nhất đã hơn 60 giờ; HIEC mô tả LinkedIn Learning được cập nhật hằng ngày.
+- Lượt review tự động lúc 19:00 ngày 08/12 thất bại với `AuthError` do HIEC chuyển profile automation về trang đăng nhập. Vì vậy chưa có số EC Points mới vào buổi tối; kết luận 0h/0 điểm vẫn dựa trên lần đọc thành công lúc 08:40.
 
 | Khóa LinkedIn Learning | Xác nhận trong Learning History (giờ Việt Nam) |
 | --- | --- |
