@@ -1,6 +1,6 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-08 08:37 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0h, 0 điểm, 1 khóa hoàn thành** lúc 08:22 ngày 2026-12-07.
+Cập nhật: 2026-12-08 08:41 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0h, 0 điểm, 1 khóa hoàn thành** lúc 08:40 ngày 2026-12-08.
 
 ## Quy tắc đã kiểm chứng
 
@@ -24,6 +24,7 @@ Cập nhật: 2026-12-08 08:37 (giờ Việt Nam). Nguồn: `automation.log`, `s
 - 12:10 ngày 07/12: lượt chạy bắt đầu với `concurrency: 2`; các bài của hai khóa được phát song song cho tới khi chỉ còn khóa SDG Academy chưa phát hết. `state.json` ghi **483,4 phút video mới Viewed** trong ngày; Power BI Desktop, Customer Service và Compliance Risk đã `history_confirmed`, Appear Confident còn `history_pending`, SDG Academy đang phát. Không coi 483,4 phút là giờ HIEC. Không khởi chạy profile thứ hai khi runner hiện tại còn giữ `run.lock`.
 - 12:12 ngày 07/12: runner kết thúc với `dayNewMinutes: 488`, `targetMet: true`, bốn khóa `history_confirmed`, Appear Confident còn `history_pending`. `state.json` cộng theo giây cho ra khoảng **488,8 phút Viewed**; đây là bằng chứng video, chưa phải EC Points. Lúc 14:09, `review` bị `AuthError` vì HIEC lại chuyển về trang đăng nhập. Probe Playwright trong cùng profile thấy nút `FPT Software`, nhưng nhấn nút khi chạy headless vẫn trở lại `/login`; không suy ra đã xác thực. Cần xác thực tương tác trước khi tự chọn một khóa mới. Lần đọc HIEC hợp lệ cuối cùng vẫn là 0h/0 điểm lúc 08:22.
 - 08:37 ngày 08/12: Windows Task học 07:00 chưa chạy (`LastRunTime` vẫn là 08:25 ngày 07/12, `NextRunTime` 07:00 ngày 09/12); không có video Viewed mới ngày 08/12. Windows Task review 19:00 chưa tới giờ. Cửa sổ Chrome của `setup:hiec` còn mở tại `hiec.com.vn/login` với nút `FPT Software`; người dùng chưa hoàn tất bước đăng nhập. Dù các khóa ngày 05/12 đã quá khoảng 48 giờ, không có lần đọc EC Points hợp lệ sau mốc này, nên **chưa thể kết luận bug đồng bộ**. Cần đăng nhập HIEC, đọc EC Points và đối chiếu từng khóa trước khi lập bug report.
+- 08:40 ngày 08/12: Codex nhấn nút `FPT Software` trong cửa sổ Chrome automation và trang HIEC hiện tài khoản test; `setup:hiec` lưu phiên. `review` đọc lại **0h/0 điểm, 1 khóa hoàn thành**; bảng chi tiết chỉ có mục Level Up cũ, không có LinkedIn. Năm khóa LinkedIn ngày 05/12 đã `history_confirmed` hơn 60 giờ trước mà không có bản ghi trên HIEC. Đã lập báo cáo `BUG-2026-12-08-linkedin-ec-points.md` với thời điểm, tên khóa, sai lệch và cách tái hiện. Lượt học ngày 08/12 khởi chạy lại lúc 08:40; chưa có bằng chứng khóa mới hoàn thành.
 
 ## Theo từng khóa
 
