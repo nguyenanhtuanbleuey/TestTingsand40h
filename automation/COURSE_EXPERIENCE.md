@@ -67,6 +67,7 @@ Cập nhật: 2026-12-08 19:52 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | Focus Strategies for Enhanced Concentration: Master Focus and Productivity with Strategies to Eliminate Distractions and Boost Performance | Chọn 08/12, 26 bài, 128 phút video nội dung chưa xem; `state.json` xác nhận `history_confirmed` lúc 10:50. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | How to Make Your Voice Heard and Articulate Your Value: Build Your Vocal Presence, Speak Confidently, and Communicate Your Value in Every Situation | Chọn 08/12, 85 phút video nội dung chưa xem; `automation.log` xác nhận trong Learning History lúc 10:45. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
 | Disruptive Thinking: Master the Art of Disruptive Innovation and Transform Industries with Creativity and Bold Ideas | Chọn 08/12, 85 phút video nội dung chưa xem; cả 31 bài được `Viewed` và `automation.log` xác nhận trong Learning History lúc 11:20. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
+| [Getting a Good Deal: Negotiating Extractive Contracts by SDG Academy](https://www.linkedin.com/learning/getting-a-good-deal-negotiating-extractive-contracts-by-sdg-academy) | Tự chọn từ HIEC lúc 19:53 ngày 08/12; 10 video, 74 phút nội dung chưa xem. Runner đã mở bài đầu và bắt đầu phát; chưa có bằng chứng hoàn thành. | Có video; đang phát. |
 
 ## Việc cần kiểm chứng tiếp
 
