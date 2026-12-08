@@ -36,6 +36,12 @@ while ((Get-Date) -lt $deadline) {
         Write-ExtraLog 'Cancelled because the local date changed'
         exit 2
       }
+      Write-ExtraLog "Checking HIEC sign-in before run $index/$runCount"
+      & node.exe (Join-Path $base 'reauth-hiec.mjs')
+      if ($LASTEXITCODE -ne 0) {
+        Write-ExtraLog "HIEC sign-in failed before run $index/$runCount with code $LASTEXITCODE"
+        exit $LASTEXITCODE
+      }
       $env:HIEC_TARGET_MINUTES = if ($courseCount -gt 0) { '480' } else { [string]$TargetMinutes }
       $env:HIEC_ONE_EXTRA_COURSE = if ($courseCount -gt 0) { '1' } else { '0' }
       Write-ExtraLog "Starting extra run $index/$runCount"

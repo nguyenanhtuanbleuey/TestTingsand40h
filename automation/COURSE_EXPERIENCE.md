@@ -1,6 +1,6 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-08 19:03 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0h, 0 điểm, 1 khóa hoàn thành** lúc 08:40 ngày 2026-12-08. Lượt review 19:00 không đọc được giá trị mới vì HIEC yêu cầu đăng nhập lại.
+Cập nhật: 2026-12-08 19:52 (giờ Việt Nam). Nguồn: `automation.log`, `state.json` đã lọc thông tin đăng nhập, các probe UI trong phiên test. Các số phút video là thời lượng đọc từ LinkedIn, **không phải giờ đã ghi nhận trên HIEC**. Lần đọc EC Points thành công gần nhất: **0.67h, 0.67 điểm, 1 khóa hoàn thành** lúc 19:50 ngày 2026-12-08 sau khi đăng nhập lại qua nút FPT.
 
 ## Quy tắc đã kiểm chứng
 
@@ -10,6 +10,7 @@ Cập nhật: 2026-12-08 19:03 (giờ Việt Nam). Nguồn: `automation.log`, `s
 - Ngày 2026-12-04: kế hoạch bốn khóa có 484 phút video chưa xem, nhưng hai player báo stall và chưa có dấu `Viewed` mới được xác nhận. Sáng 2026-12-05 `curl` vẫn bị reset khi tới `www.linkedin.com`, nhưng **Chrome Keshi và profile Playwright lại truy cập/phát được**; không được dùng lỗi `curl` làm kết luận khóa không thể phát. Phiên HIEC đã đăng nhập lại; EC Points vẫn 0h, 0 điểm, 1 khóa vào 08:26 ngày 2026-12-05. Chưa có bằng chứng đạt 8 giờ.
 - Yêu cầu test: mọi khóa **được chọn** từ danh mục LinkedIn trên HIEC phải hoàn thành hết trên LinkedIn; mỗi ngày cần tối thiểu 480 phút nội dung mới. Sau khoảng 48 giờ từ bằng chứng hoàn thành, đọc EC Points. Nếu HIEC không ghi nhận, báo bug cho dev với log đã bỏ thông tin đăng nhập. Các khóa chỉ có bài đọc/trailer không được tính là đã test hoàn thành chỉ vì trailer `Viewed`.
 - Ngày 08/12, bốn khóa mới được `history_confirmed` sau khi 487 phút video mới được đánh dấu `Viewed` (`dayNewMinutes: 488`). Hàng đợi thêm hai khóa bị dừng ở lượt chọn đầu vì HIEC hết phiên lúc 11:23; không khóa mới nào được chọn. Review 19:00 kết thúc mã 1 với cùng `AuthError`; số liệu HIEC gần nhất vẫn là lần đọc 08:40.
+- 19:50 ngày 08/12: đăng nhập lại HIEC thành công bằng nút FPT trong profile automation, `review` đọc **0.67h/0.67 điểm/1 khóa**. Bảng chi tiết chưa được đọc ở lượt này nên chưa xác định nguồn 0.67h. Hàng đợi hai khóa được khởi chạy lại lúc 19:52; chưa tính là hoàn thành cho tới khi có `Viewed` và `history_confirmed`.
 - [LinkedIn Learning Help](https://www.linkedin.com/help/learning/answer/a1492905) nêu Certificate of Completion được tạo khi tất cả video của khóa hoàn thành; quiz và exercise file không bắt buộc. Cần kiểm tra các dấu xanh của từng video, rồi `Completed` trong Learning History hoặc certificate. Đây là tiêu chí hoàn thành khóa; giờ/điểm HIEC vẫn phải đọc riêng.
 - Locator cấp khóa quan sát trong Chrome Keshi: `My Content` dẫn tới `/learning/me/my-library/in-progress`, tab `Learning history` dẫn tới `/learning/me/my-library/completed`; mỗi khóa hoàn thành nằm trong `.lls-card-detail-card` với `h3 > a` là tiêu đề và dòng `Completed <ngày>`. Menu của thẻ có `Download certificate`. Bỏ query `?u=...` khi ghi URL vào log.
 - 14:15 ngày 2026-12-05: runner tiếp tục 6 khóa đã chọn, tổng còn 708 phút video chưa xem và phát đồng thời 2 bài. HIEC từ chối phiên đăng nhập khi runner lấy baseline, nhưng lần đọc EC Points lúc 08:26 cùng ngày trước khi chạy là 0h/0 điểm. Không ghi 708 phút là giờ đã học.
@@ -70,6 +71,6 @@ Cập nhật: 2026-12-08 19:03 (giờ Việt Nam). Nguồn: `automation.log`, `s
 ## Việc cần kiểm chứng tiếp
 
 1. Kiểm tra lại `dbt Essential Training` trong Learning History; không coi khóa hoàn thành cho tới khi có `history_confirmed` hoặc certificate.
-2. Hàng đợi `run-extra-when-idle.ps1 -ExtraCourses 2` bắt đầu lúc 11:21 ngày 08/12 nhưng lượt 1 thất bại lúc 11:23 vì phiên HIEC hết hạn (`AuthError: HIEC login required`). Không có khóa mới nào được chọn hoặc mở; lượt 2 không chạy. Cần khôi phục phiên trước khi thử lại.
+2. Hàng đợi `run-extra-when-idle.ps1 -ExtraCourses 2` lúc 11:21 thất bại vì hết phiên HIEC; đã khôi phục phiên và khởi chạy lại lúc 19:52. Theo dõi hai lượt chọn mới, ghi tên, URL, từng bài `Viewed` và kết quả Learning History. Nếu qua nửa đêm thì helper sẽ không mở lượt thứ hai ngày 09/12.
 3. Với mỗi khóa mới được mở, thêm một dòng vào bảng ngay cả khi bị loại; ghi lý do và nguồn quan sát.
 4. Sau 48 giờ từ khi khóa được xác minh hoàn thành, kiểm tra EC Points; nếu thiếu, chuẩn bị bug report cho dev với thời điểm, khóa, bằng chứng và sai lệch.
