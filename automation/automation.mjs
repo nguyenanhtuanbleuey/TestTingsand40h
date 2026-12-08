@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import readline from 'node:readline/promises';
 import { chromium } from 'playwright-core';
-import { chooseCourses, contentLessons, courseSlugOf, durationFromCard, hasVideoContent, isKnownPartial, isLoginUrl, lessonSeconds, parseCardValue, redact,
+import { chooseCourses, contentLessons, courseSlugOf, durationFromCard, hasVideoContent, isKnownPartial, isLoginUrl, lessonSeconds, parseCardValue, redact, requiredUnviewedItems,
   safeUrl, selectFreshCourses, tocProgress } from './core.mjs';
 import { serveReviewRequests, waitForReview, watchParent } from './handoff.mjs';
 import { resolveStateDir } from './paths.mjs';
@@ -237,19 +237,23 @@ async function waitForToc(page) {
 }
 
 // Sections collapse again after navigation or reload, which would hide lessons and their Viewed markers.
-async function readToc(page, slug) {
+async function readCourseItems(page, slug) {
   const collapsed = page.locator('.classroom-toc-section button[aria-expanded="false"]');
   for (let n = await collapsed.count(); n > 0 && await collapsed.count(); n--) await collapsed.first().click({ timeout: 5000 });
   return page.locator('a.classroom-toc-item__link').evaluateAll((anchors, courseSlug) => anchors
-    .filter((anchor) => new URL(anchor.href).pathname.startsWith('/learning/' + courseSlug + '/') && /video$/i.test((anchor.textContent || '').trim()))
+    .filter((anchor) => new URL(anchor.href).pathname.startsWith('/learning/' + courseSlug + '/'))
     .map((anchor) => ({
       title: (anchor.textContent || '').replace(/\s+/g, ' ').replace(/\((?:Viewed|In progress)\)/i, '').trim(),
       href: anchor.href,
       path: new URL(anchor.href).pathname,
       completed: anchor.hasAttribute('data-live-test-classroom-toc-item-completed'),
       text: (anchor.textContent || '').replace(/\s+/g, ' ').trim()
-    })), slug)
-    .then((lessons) => lessons.map(({ text, ...lesson }) => ({ ...lesson, seconds: lessonSeconds(text) })));
+    })), slug);
+}
+
+async function readToc(page, slug) {
+  return (await readCourseItems(page, slug)).filter((item) => /video$/i.test(item.text))
+    .map(({ text, ...lesson }) => ({ ...lesson, seconds: lessonSeconds(text) }));
 }
 
 async function lessonsFor(page) {
@@ -372,6 +376,27 @@ async function recheckHistory(context, state) {
   return waiting.length;
 }
 
+async function finishRequiredItems(page, slug, title) {
+  const items = await readCourseItems(page, slug);
+  for (const item of requiredUnviewedItems(items)) {
+    if (!item.path.includes('/articles/'))
+      throw new Error('Unviewed required course item needs inspection: ' + item.title);
+    await page.goto(item.href, { waitUntil: 'domcontentloaded' });
+    await waitForToc(page);
+    let marked = false;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      await sleep(2000);
+      marked = (await readCourseItems(page, slug)).find((entry) => entry.path === item.path)?.completed === true;
+      if (marked) break;
+    }
+    if (!marked) throw new Error('Article not marked viewed by LinkedIn: ' + item.title);
+    log('Required article marked viewed', { courseTitle: title, item: item.title });
+  }
+  const remaining = requiredUnviewedItems(await readCourseItems(page, slug));
+  if (remaining.length) throw new Error(remaining.length + ' required course items not marked viewed by LinkedIn');
+  log('All required course items marked viewed', { title });
+}
+
 async function playCourse(page, record, state, gate, { runStartedAt, resumed }) {
   const { slug, lessons } = await lessonsFor(page);
   // Every video is played so LinkedIn can complete the course; trailers never count towards minutes.
@@ -400,6 +425,7 @@ async function playCourse(page, record, state, gate, { runStartedAt, resumed }) 
       await sleep(30_000); // Give a network drop time to pass.
     }
   });
+  await finishRequiredItems(page, slug, record.title);
   state.playedTitles ||= [];
   if (!state.playedTitles.includes(record.title)) state.playedTitles.push(record.title);
   saveState(state);

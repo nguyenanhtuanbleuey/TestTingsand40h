@@ -33,6 +33,8 @@ If only the HIEC sign-in has expired, or LinkedIn will not load, run `npm run se
 
 Run `npm run start` to begin a full daily run immediately. It may take several hours depending on course duration and site behavior. Run `npm run review` to read EC Points, or `npm run status` for the saved run state.
 
+Run `npm run audit:completion` to inspect every selected course against LinkedIn's current table of contents and complete Learning History. The audit writes `completion-audit.json` in the state folder. A course is treated as complete only when all required video and article items are Viewed and LinkedIn lists it as Completed. Chapter quizzes may remain optional in LinkedIn's course completion rule; the audit reports them separately. The daily runner now opens unread articles and checks their Viewed markers before requesting Learning History confirmation.
+
 For a one-off extra run after the current run finishes, set `HIEC_TARGET_MINUTES` to a higher cumulative daily video target (480-1440) for that process, then run `npm run start`. A value of 720 asks for about 240 additional minutes after 480 minutes were already marked Viewed today. The scheduled 07:00 run keeps its 480-minute default. Do not run two instances against the same Chrome profile at once. `run-extra-when-idle.ps1` waits for the scheduled task and profile lock to clear, then starts a one-off run for the specified local date and cumulative target.
 
 For exactly one additional course, run the waiting script with `-OneExtraCourse`. It starts a one-off run after the active task ends and selects at most one new HIEC course with at least 60 minutes of unviewed video. Courses already selected but unfinished are resumed separately.

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
-import { isKnownPartial, isTrailer, lessonSeconds, rejectionReason, selectFreshCourses, tocProgress } from '../core.mjs';
+import { isKnownPartial, isTrailer, lessonSeconds, rejectionReason, requiredUnviewedItems, selectFreshCourses, tocProgress } from '../core.mjs';
 import { serveReviewRequests, waitForReview } from '../handoff.mjs';
 import { resolveStateDir } from '../paths.mjs';
 
@@ -26,6 +26,14 @@ test('counts unviewed video time from contents entries', () => {
   assert.equal(lessonSeconds('Chapter Quiz 8 questions'), 0);
   assert.deepEqual(tocProgress([{ completed: true, seconds: 300 }, { completed: false, seconds: 120 }]),
     { viewedVideos: 1, unviewedMinutes: 2, videoMinutes: 7 });
+});
+
+test('requires unread articles while leaving optional quizzes out of course completion', () => {
+  const article = { path: '/learning/dbt-essential-training/articles/install-dbt', completed: false };
+  const video = { path: '/learning/dbt-essential-training/watch-intro', completed: false };
+  const quiz = { path: '/learning/dbt-essential-training/quiz/chapter-1', completed: false };
+  const viewed = { path: '/learning/dbt-essential-training/articles/read', completed: true };
+  assert.deepEqual(requiredUnviewedItems([article, video, quiz, viewed]), [article, video]);
 });
 
 const select = async (minutes, video = {}, viewed = [], options = {}) => {

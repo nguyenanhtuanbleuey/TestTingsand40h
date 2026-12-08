@@ -84,6 +84,10 @@ export function isTrailer(title) {
 
 export const contentLessons = (lessons) => lessons.filter((lesson) => !isTrailer(lesson.title));
 
+// LinkedIn can withhold a certificate when an article is unread; quizzes remain optional.
+export const requiredUnviewedItems = (items) => items.filter((item) =>
+  !item.completed && !item.path.includes('/quiz/'));
+
 export function tocProgress(lessons) {
   const content = contentLessons(lessons);
   const unviewed = content.filter((lesson) => !lesson.completed);

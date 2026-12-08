@@ -12,6 +12,7 @@
     "smoke": "node automation.mjs smoke",
     "lesson": "node automation.mjs lesson",
     "history": "node automation.mjs history",
+    "audit:completion": "node audit-completion.mjs --all",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
