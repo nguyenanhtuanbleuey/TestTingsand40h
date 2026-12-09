@@ -376,9 +376,27 @@ async function recheckHistory(context, state) {
   return waiting.length;
 }
 
-async function finishRequiredItems(page, slug, title) {
+async function finishRequiredItems(page, slug, record, gate, state, runStartedAt) {
+  const title = record.title;
   const items = await readCourseItems(page, slug);
   for (const item of requiredUnviewedItems(items)) {
+    if (/video$/i.test(item.text)) {
+      const lesson = { ...item, seconds: lessonSeconds(item.text) };
+      let verified = false;
+      for (let attempt = 1; attempt <= 2 && !verified; attempt++) {
+        try { verified = await viewLesson(page, slug, lesson, title, gate); }
+        catch (error) {
+          if (error.name === 'AuthError') throw error;
+          log('Required video retry failed', { courseTitle: title, item: item.title, attempt, error: error.message });
+        }
+      }
+      if (!verified) throw new Error('Required video still not marked viewed: ' + item.title);
+      recordViewed(record, lesson, { at: stamp(), date: localDate(), runStartedAt,
+        counted: contentLessons([lesson]).length > 0 });
+      saveState(state);
+      log('Required video marked viewed after recheck', { courseTitle: title, item: item.title });
+      continue;
+    }
     if (!item.path.includes('/articles/'))
       throw new Error('Unviewed required course item needs inspection: ' + item.title);
     await page.goto(item.href, { waitUntil: 'domcontentloaded' });
@@ -425,7 +443,7 @@ async function playCourse(page, record, state, gate, { runStartedAt, resumed }) 
       await sleep(30_000); // Give a network drop time to pass.
     }
   });
-  await finishRequiredItems(page, slug, record.title);
+  await finishRequiredItems(page, slug, record, gate, state, runStartedAt);
   state.playedTitles ||= [];
   if (!state.playedTitles.includes(record.title)) state.playedTitles.push(record.title);
   saveState(state);
