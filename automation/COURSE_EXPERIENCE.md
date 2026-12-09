@@ -1,6 +1,6 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-08 22:54 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **20/20 khóa đã chọn được LinkedIn ghi Completed; tất cả video và bài đọc bắt buộc đều Viewed.** Số phút video không phải giờ đã ghi nhận trên HIEC. Lần đọc EC Points thành công gần nhất: **0.67h, 0.67 điểm, 1 khóa hoàn thành** lúc 19:50 ngày 2026-12-08.
+Cập nhật: 2026-12-09 07:13 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **20/20 khóa đã chọn đến hết 08/12 được LinkedIn ghi Completed; tất cả video và bài đọc bắt buộc đều Viewed.** Lượt 09/12 mới bắt đầu chọn khóa. Số phút video không phải giờ đã ghi nhận trên HIEC. Baseline EC Points lúc 07:12 ngày 09/12: **0.67h, 0.67 điểm**; lần đọc `Completed courses: 1` gần nhất là 19:50 ngày 08/12.
 
 ## Quy tắc đã kiểm chứng
 
@@ -42,7 +42,12 @@ Cập nhật: 2026-12-08 22:54 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | Clinical Care for the Heart Failure Patient | Danh mục 146 phút nhưng probe chỉ có bài đọc và 0 phút video nội dung. Bản runner cũ ghi nhầm hoàn thành; bản ghi đó đã được sửa. | Chỉ bài đọc/trailer. |
 | Breast Cancer Types, Treatment, and Survivorship Care | Danh mục 118 phút; lượt 07/12 đo 0 phút video nội dung, loại khỏi kế hoạch. Bản runner cũ ghi nhầm hoàn thành; bản ghi đó đã được sửa. | Chỉ bài đọc/trailer. |
 | Comprehensive Acute Stroke Care | Lượt 07/12 đo 0 phút video nội dung trên danh mục 258 phút, loại khỏi kế hoạch. | Chỉ bài đọc/trailer. |
-| Dementia: Alzheimer's Disease Patient Care | Đã mở trong lượt chọn khóa đầu; chưa có log đủ để xác nhận thời lượng video. | Chưa kiểm tra đủ. |
+| [Dementia: Alzheimer's Disease Patient Care](https://www.linkedin.com/learning/dementia-alzheimer-s-disease-patient-care) | Mở lại lúc 07:12 ngày 09/12; danh mục 266 phút nhưng ToC cho 0 phút video nội dung, runner loại khỏi kế hoạch. | Chỉ bài đọc/trailer; không được chọn. |
+| [End-of-Life, Palliative, and Hospice Care](https://www.linkedin.com/learning/end-of-life-palliative-and-hospice-care) | Mở lúc 07:12 ngày 09/12; danh mục 195 phút nhưng ToC cho 0 phút video nội dung, runner loại khỏi kế hoạch. | Chỉ bài đọc/trailer; không được chọn. |
+| [Machine Learning Fundamentals by KodeKloud](https://www.linkedin.com/learning/machine-learning-fundamentals-by-kodekloud) | Runner mở lúc 07:12 ngày 09/12 để đo nội dung; chưa có kết quả chọn hoặc loại vào 07:13. | Chưa kiểm tra đủ. |
+| [Clinical AI for Nurses: When to Trust It, When to Override It](https://www.linkedin.com/learning/clinical-ai-for-nurses-when-to-trust-it-when-to-override-it) | Runner mở lúc 07:13 ngày 09/12 từ danh mục HIEC, thời lượng danh mục 60 phút; đang đo số video nội dung và trạng thái Viewed. | Chưa kiểm tra đủ. |
+| [Elder Care](https://www.linkedin.com/learning/elder-care) | Runner mở lúc 07:14 ngày 09/12; danh mục 267 phút nhưng ToC cho 0 phút video nội dung, loại khỏi kế hoạch. | Chỉ bài đọc/trailer; không được chọn. |
+| [The Career Shift: Pivot without Starting Over with Jenny Blake](https://www.linkedin.com/learning/the-career-shift-pivot-without-starting-over-with-jenny-blake) | Runner mở lúc 07:14 ngày 09/12; danh mục 34 phút, đang đo video nội dung. | Chưa kiểm tra đủ. |
 | Mental Health Crisis Intervention and Support for Patients | Danh mục 147 phút, probe 0 phút video nội dung. | Chỉ bài đọc/trailer. |
 | Infection Control | Danh mục 164 phút, probe 0 phút video nội dung. | Chỉ bài đọc/trailer. |
 | AI in the Retail Industry by AI Business School | 17 video, 81 phút nội dung chưa xem tại lúc chọn. Video đầu từng báo stall; ngày 05/12 runner xác nhận `Completed` trong Learning History. | Đã xác minh hoàn thành trên LinkedIn; chờ HIEC đồng bộ. |
