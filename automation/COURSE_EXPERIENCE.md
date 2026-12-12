@@ -1,8 +1,10 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-12 17:56 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **26 khóa đã chọn đều được LinkedIn ghi Completed; audit lúc 19:01 xác nhận cả hai khóa mới hoàn thành toàn bộ mục bắt buộc.** Lượt sáng 09/12 xác nhận 4/4 khóa Completed và 580 phút video mới; khóa học thêm đầu tiên cộng 63 phút theo state. Tám chapter quiz tùy chọn còn chưa làm nhưng không ngăn các khóa được ghi Completed. HIEC lúc 19:02 ngày 11/12 hiển thị **45.34h, 45.34 điểm, 25 khóa Completed**; bảng chi tiết còn hai khóa LinkedIn đã Completed trên LinkedIn ở trạng thái In Progress và thiếu khóa SAP.
+Cập nhật: 2026-12-12 18:57 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **26 khóa đã chọn đều được LinkedIn ghi Completed; audit lúc 19:01 xác nhận cả hai khóa mới hoàn thành toàn bộ mục bắt buộc.** Lượt sáng 09/12 xác nhận 4/4 khóa Completed và 580 phút video mới; khóa học thêm đầu tiên cộng 63 phút theo state. Tám chapter quiz tùy chọn còn chưa làm nhưng không ngăn các khóa được ghi Completed. HIEC lúc 19:02 ngày 11/12 hiển thị **45.34h, 45.34 điểm, 25 khóa Completed**; bảng chi tiết còn hai khóa LinkedIn đã Completed trên LinkedIn ở trạng thái In Progress và thiếu khóa SAP.
 
 ## Quy tắc đã kiểm chứng
+
+- 18:44 ngày 12/12: Windows Task bị dừng giữa hai luồng phát (Task result `3221225786`), lượt ghi `interrupted`; chưa khóa nào Completed. Task cấu hình `StopIfGoingOnBatteries: True`, lúc kiểm tra máy có pin 97% và đang cắm nguồn; chưa xác định chắc nguyên nhân dừng. Đã chạy lại Task lúc 18:56 và đặt `StopIfGoingOnBatteries/DisallowStartIfOnBatteries: False` để lượt tiếp tục khi nguồn điện thay đổi; runner đang đọc baseline, chưa xác nhận kết quả. Kế hoạch 480 phút vẫn chỉ là kế hoạch.
 
 - 17:26 ngày 12/12: Windows Task 07:00 không tự chạy. Chạy bù lúc 16:47 và một lượt retry đều thất bại do HIEC hết phiên (`AuthError`), 0 khóa chọn. `npm run reauth:hiec` bấm FPT thành công, chạy lại Windows Task lúc 17:25. Lượt mới chọn 4 khóa với đúng 480 phút video chưa xem theo kế hoạch và đang phát; không coi kế hoạch là Viewed, Completed hoặc giờ HIEC. Baseline EC Points đọc được sau khi đăng nhập lại; số liệu mới chưa được đối chiếu với bảng HIEC.
 
