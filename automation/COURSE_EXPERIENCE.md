@@ -1,8 +1,10 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-12 19:26 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **26 khóa đã chọn đều được LinkedIn ghi Completed; audit lúc 19:01 xác nhận cả hai khóa mới hoàn thành toàn bộ mục bắt buộc.** Lượt sáng 09/12 xác nhận 4/4 khóa Completed và 580 phút video mới; khóa học thêm đầu tiên cộng 63 phút theo state. Tám chapter quiz tùy chọn còn chưa làm nhưng không ngăn các khóa được ghi Completed. HIEC lúc 19:02 ngày 11/12 hiển thị **45.34h, 45.34 điểm, 25 khóa Completed**; bảng chi tiết còn hai khóa LinkedIn đã Completed trên LinkedIn ở trạng thái In Progress và thiếu khóa SAP.
+Cập nhật: 2026-12-12 19:27 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **26 khóa đã chọn đều được LinkedIn ghi Completed; audit lúc 19:01 xác nhận cả hai khóa mới hoàn thành toàn bộ mục bắt buộc.** Lượt sáng 09/12 xác nhận 4/4 khóa Completed và 580 phút video mới; khóa học thêm đầu tiên cộng 63 phút theo state. Tám chapter quiz tùy chọn còn chưa làm nhưng không ngăn các khóa được ghi Completed. HIEC lúc 19:02 ngày 11/12 hiển thị **45.34h, 45.34 điểm, 25 khóa Completed**; bảng chi tiết còn hai khóa LinkedIn đã Completed trên LinkedIn ở trạng thái In Progress và thiếu khóa SAP.
 
 ## Quy tắc đã kiểm chứng
+
+- 19:00 ngày 12/12: Scheduled Task review chuyển yêu cầu cho runner đang dùng profile và đọc HIEC **45.91h/45.91 điểm** (so với 45.34h/45.34 điểm lúc 19:02 ngày 11/12). Đây là tổng tháng do HIEC hiển thị, không chứng minh 480 phút mới của riêng ngày 12/12; lúc đọc hai khóa hôm nay mới được LinkedIn xác nhận sau đó.
 
 - 18:58 ngày 12/12: sau khi lượt đầu bị dừng, runner đếm 129 phút nội dung mới đã Viewed trong ngày, mở lại bốn khóa còn dang dở (còn 347 phút video) và chọn thêm Practice Exam 1 for ISC2 Certified in Cybersecurity (CC) với 4 phút video theo probe. Năm khóa trong kế hoạch hiện vẫn đang phát, chưa khóa nào được xác nhận Completed; tổng 480 phút mới chỉ là kế hoạch.
 
