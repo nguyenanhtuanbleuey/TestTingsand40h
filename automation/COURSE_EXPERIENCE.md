@@ -1,8 +1,10 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-12 18:57 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **26 khóa đã chọn đều được LinkedIn ghi Completed; audit lúc 19:01 xác nhận cả hai khóa mới hoàn thành toàn bộ mục bắt buộc.** Lượt sáng 09/12 xác nhận 4/4 khóa Completed và 580 phút video mới; khóa học thêm đầu tiên cộng 63 phút theo state. Tám chapter quiz tùy chọn còn chưa làm nhưng không ngăn các khóa được ghi Completed. HIEC lúc 19:02 ngày 11/12 hiển thị **45.34h, 45.34 điểm, 25 khóa Completed**; bảng chi tiết còn hai khóa LinkedIn đã Completed trên LinkedIn ở trạng thái In Progress và thiếu khóa SAP.
+Cập nhật: 2026-12-12 19:00 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **26 khóa đã chọn đều được LinkedIn ghi Completed; audit lúc 19:01 xác nhận cả hai khóa mới hoàn thành toàn bộ mục bắt buộc.** Lượt sáng 09/12 xác nhận 4/4 khóa Completed và 580 phút video mới; khóa học thêm đầu tiên cộng 63 phút theo state. Tám chapter quiz tùy chọn còn chưa làm nhưng không ngăn các khóa được ghi Completed. HIEC lúc 19:02 ngày 11/12 hiển thị **45.34h, 45.34 điểm, 25 khóa Completed**; bảng chi tiết còn hai khóa LinkedIn đã Completed trên LinkedIn ở trạng thái In Progress và thiếu khóa SAP.
 
 ## Quy tắc đã kiểm chứng
+
+- 18:58 ngày 12/12: sau khi lượt đầu bị dừng, runner đếm 129 phút nội dung mới đã Viewed trong ngày, mở lại bốn khóa còn dang dở (còn 347 phút video) và chọn thêm Practice Exam 1 for ISC2 Certified in Cybersecurity (CC) với 4 phút video theo probe. Năm khóa trong kế hoạch hiện vẫn đang phát, chưa khóa nào được xác nhận Completed; tổng 480 phút mới chỉ là kế hoạch.
 
 - 18:44 ngày 12/12: Windows Task bị dừng giữa hai luồng phát (Task result `3221225786`), lượt ghi `interrupted`; chưa khóa nào Completed. Task cấu hình `StopIfGoingOnBatteries: True`, lúc kiểm tra máy có pin 97% và đang cắm nguồn; chưa xác định chắc nguyên nhân dừng. Đã chạy lại Task lúc 18:56 và đặt `StopIfGoingOnBatteries/DisallowStartIfOnBatteries: False` để lượt tiếp tục khi nguồn điện thay đổi; runner đang đọc baseline, chưa xác nhận kết quả. Kế hoạch 480 phút vẫn chỉ là kế hoạch.
 
@@ -101,6 +103,8 @@ Cập nhật: 2026-12-12 18:57 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | [Hands-On Introduction to AWS by Pearson](https://www.linkedin.com/learning/hands-on-introduction-to-aws-by-pearson) | Mở lúc 17:28 ngày 12/12; danh mục 259 phút, 259 phút video chưa xem theo kế hoạch. Được chọn; runner chưa phát xong. | Có video; đang chạy. |
 | [Passing the Baton between Shifts (for Manufacturing Production Managers)](https://www.linkedin.com/learning/passing-the-baton-between-shifts-for-manufacturing-production-managers) | Mở lúc 17:29 ngày 12/12; danh mục 12 phút. Có trong lượt dò nhưng không nằm trong bốn khóa được kế hoạch chọn; chưa có bằng chứng Viewed/Completed. | Chưa kiểm tra đủ nội dung; không được chọn. |
 | [Trusting Your Judgment When Data Is Incomplete (for Manufacturing Production Managers)](https://www.linkedin.com/learning/trusting-your-judgment-when-data-is-incomplete-for-manufacturing-production-managers) | Mở lúc 17:29 ngày 12/12; danh mục 12 phút và 12 phút video chưa xem. Được chọn trong kế hoạch 480 phút; runner chưa phát xong. | Có video; đang chạy. |
+
+| [Practice Exam 1 for ISC2 Certified in Cybersecurity (CC)](https://www.linkedin.com/learning/practice-exam-1-for-isc2-certified-in-cybersecurity-cc-57374090) | Runner mở lúc 18:58 ngày 12/12 khi tiếp tục lượt bị gián đoạn; danh mục 4 phút và ToC báo 4 phút video chưa xem. Được chọn làm khóa thứ năm để bù 4 phút vào kế hoạch 480 phút. Chưa có bằng chứng `Viewed` toàn bộ hoặc `Completed` trong Learning History. | Có video theo probe; đang chạy. |
 
 ## Việc cần kiểm chứng tiếp
 
