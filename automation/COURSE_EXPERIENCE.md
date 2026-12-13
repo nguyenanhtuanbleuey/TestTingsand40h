@@ -1,8 +1,10 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-12 19:27 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **26 khóa đã chọn đều được LinkedIn ghi Completed; audit lúc 19:01 xác nhận cả hai khóa mới hoàn thành toàn bộ mục bắt buộc.** Lượt sáng 09/12 xác nhận 4/4 khóa Completed và 580 phút video mới; khóa học thêm đầu tiên cộng 63 phút theo state. Tám chapter quiz tùy chọn còn chưa làm nhưng không ngăn các khóa được ghi Completed. HIEC lúc 19:02 ngày 11/12 hiển thị **45.34h, 45.34 điểm, 25 khóa Completed**; bảng chi tiết còn hai khóa LinkedIn đã Completed trên LinkedIn ở trạng thái In Progress và thiếu khóa SAP.
+Cập nhật: 2026-12-13 17:06 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **26 khóa được chọn trước ngày 12/12 đã Completed trên LinkedIn. Trong năm khóa chọn ngày 12/12, mới 2 khóa được xác nhận Completed, 3 khóa đang phát.** Lượt sáng 09/12 xác nhận 4/4 khóa Completed và 580 phút video mới; khóa học thêm đầu tiên cộng 63 phút theo state. Tám chapter quiz tùy chọn còn chưa làm nhưng không ngăn các khóa được ghi Completed. HIEC lúc 19:00 ngày 12/12 hiển thị **45.91h, 45.91 điểm** cho tháng 12; đây không phải số giờ đã ghi riêng cho lượt 12/12.
 
 ## Quy tắc đã kiểm chứng
+
+- 17:05 ngày 13/12: lượt 12/12 vẫn `running` với 2/5 khóa `history_confirmed`, 3 khóa còn `pending`. Log im từ 19:32 ngày 12/12 tới 17:04 ngày 13/12, khi Chrome báo `ERR_NETWORK_IO_SUSPENDED` và sau đó mở lại bài; máy/phiên runner đã bị treo hoặc ngủ qua đêm. Vì đã sang ngày 13/12, mục tiêu 480 phút nội dung mới **trong ngày 12/12 không đạt bằng chứng**, dù kế hoạch từng đủ 480 phút. Không mở profile khác khi `run.lock` PID 11008 còn hoạt động. Giữ runner để hoàn tất các khóa đã chọn và audit sau khi dừng.
 
 - 19:00 ngày 12/12: Scheduled Task review chuyển yêu cầu cho runner đang dùng profile và đọc HIEC **45.91h/45.91 điểm** (so với 45.34h/45.34 điểm lúc 19:02 ngày 11/12). Đây là tổng tháng do HIEC hiển thị, không chứng minh 480 phút mới của riêng ngày 12/12; lúc đọc hai khóa hôm nay mới được LinkedIn xác nhận sau đó.
 
