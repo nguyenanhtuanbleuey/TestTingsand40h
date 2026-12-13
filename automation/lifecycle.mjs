@@ -11,7 +11,8 @@ export function lockHolder(lockPath, maxAgeMs = 12 * 60 * 60_000) {
   if (!fs.existsSync(lockPath)) return null;
   const pid = Number(fs.readFileSync(lockPath, 'utf8'));
   const age = Date.now() - fs.statSync(lockPath).mtimeMs;
-  return age > maxAgeMs || (pid && !processAlive(pid)) ? null : pid || 'unknown';
+  if (pid) return processAlive(pid) ? pid : null;
+  return age > maxAgeMs ? null : 'unknown';
 }
 
 export function acquireLock(lockPath) {

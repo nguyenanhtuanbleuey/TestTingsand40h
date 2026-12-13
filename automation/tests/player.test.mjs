@@ -79,6 +79,13 @@ test('lock and status recover after exit and after a hard kill', () => {
   releaseLock(lock);
   assert.ok(!fs.existsSync(lock));
 
+  fs.writeFileSync(lock, String(process.pid));
+  fs.utimesSync(lock, new Date(0), new Date(0));
+  assert.equal(lockHolder(lock, 1), process.pid);
+  assert.throws(() => acquireLock(lock), { name: 'LockedError' });
+  releaseLock(lock);
+  assert.ok(!fs.existsSync(lock));
+
   const state = { runs: [{ status: 'running', courses: [{ status: 'pending' }, { status: 'videos_viewed' }] }] };
   assert.equal(markInterrupted(state, 'now'), 1);
   assert.deepEqual(state.runs[0], { status: 'interrupted', finishedAt: 'now',
