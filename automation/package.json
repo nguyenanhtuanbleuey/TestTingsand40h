@@ -13,6 +13,7 @@
     "lesson": "node automation.mjs lesson",
     "history": "node automation.mjs history",
     "audit:completion": "node audit-completion.mjs --all",
+    "reconcile:audit": "node reconcile-audit.mjs --apply",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
