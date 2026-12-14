@@ -4,6 +4,7 @@ Cập nhật: 2026-12-14 22:26 (giờ Việt Nam). Nguồn: `automation.log`, `s
 
 ## Quy tắc đã kiểm chứng
 
+- 22:27 ngày 14/12: khởi chạy lượt bù thứ hai sau khi xác nhận runner trước đã dừng, lock được gỡ và phiên HIEC hợp lệ. Mục tiêu là tìm thêm video cho phần còn thiếu tới 480 phút trong ngày 14/12; mọi phút Viewed sau nửa đêm phải tính vào 15/12. Lượt mới đang dò khóa.
 - 22:26 ngày 14/12: sau khi cửa sổ setup đóng, `npm run reauth:hiec` tự xác nhận phiên đăng nhập và `npm run review` đọc được 47.19h, 47.19 điểm và 28 khóa Completed. HIEC chưa cập nhật bốn khóa vừa hoàn thành; cần kiểm tra sau lịch đồng bộ, chưa kết luận bug trong vài giờ đầu.
 - 21:41 ngày 14/12: runner kết thúc 4/4 khóa được LinkedIn ghi `Completed 12/14/2026`; state ghi 326 phút video mới từ bốn khóa, `dayNewMinutes: 327`, mục tiêu 480 phút không đạt. Audit độc lập sau lượt xác nhận 35/35 khóa được chọn có Learning History Completed và toàn bộ video/bài đọc bắt buộc Viewed; 8 chapter quiz tùy chọn ở hai khóa cũ còn để trống. Review HIEC sau lượt lỗi `AuthError` lúc 21:02; sau đó đã phục hồi phiên.
 - 18:59 ngày 14/12: runner chọn 4 khóa với 326 phút video chưa xem (50+107+105+64), thiếu 154 phút so với mục tiêu 480 phút. Đây là kế hoạch, chưa phải phút Viewed. Runner đã bắt đầu phát 2 khóa đồng thời. Review trực tiếp trong runner lúc 18:59 hiển thị 47.19h/47.19 điểm tháng 12 và 28 khóa Completed trên HIEC; số này chưa phản ánh lượt đang phát.
@@ -138,6 +139,7 @@ Cập nhật: 2026-12-14 22:26 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | [Accounting for Inventory by Corporate Finance Institute](https://www.linkedin.com/learning/accounting-for-inventory-by-corporate-finance-institute/course-introduction) | Mở từ HIEC lúc 18:57 ngày 14/12; danh mục 64 phút, probe 64 phút video chưa xem. Runner ghi mọi mục bắt buộc và 22/22 video Viewed lúc 20:40; Learning History `Completed 12/14/2026` lúc 20:41. Audit cuối xác nhận lại toàn bộ. | Đã xác minh hoàn thành 100% nội dung bắt buộc trên LinkedIn; chờ HIEC đồng bộ. |
 | [Master Scheduling Foundations for Supply Chain Management by ASCM](https://www.linkedin.com/learning/master-scheduling-foundations-for-supply-chain-management-by-ascm/course-overview) | Mở từ HIEC lúc 18:57 ngày 14/12; danh mục 62 phút nhưng probe chỉ 2 phút video nội dung, runner loại `no_video_content`. | Không được chọn. |
 | [AI Infrastructure: LLM, vLLM, and GPUs by KodeKloud](https://www.linkedin.com/learning/ai-infrastructure-llm-vllm-and-gpus-by-kodekloud/an-introduction-to-ai-infrastructure) | Mở từ HIEC lúc 18:59 ngày 14/12; danh mục 51 phút, probe 50 phút video chưa xem. Runner ghi mọi mục bắt buộc và 13/13 video Viewed lúc 19:27; Learning History `Completed 12/14/2026` lúc 19:28. Audit cuối xác nhận lại toàn bộ. | Đã xác minh hoàn thành 100% nội dung bắt buộc trên LinkedIn; chờ HIEC đồng bộ. |
+| [Business Value Creation by Modern Technologies by AI Business School](https://www.linkedin.com/learning/business-value-creation-by-modern-technologies-by-ai-business-school) | Lượt bù thứ hai mở từ HIEC lúc 22:27 ngày 14/12; danh mục 41 phút. Chưa có kết quả probe hoặc xác nhận Viewed/Completed. | Đang kiểm tra. |
 
 ## Việc cần kiểm chứng tiếp
 
