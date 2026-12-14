@@ -143,7 +143,12 @@ async function setup(args) {
   const { hiecOnly } = parseSetupArgs(args);
   const context = await browser(false, hiecOnly ? withoutHiec : undefined);
   try {
-    await context.newPage().then((page) => page.goto(hiecURL));
+    const hiecPage = await context.newPage();
+    try { await hiecPage.goto(hiecURL); }
+    catch (error) {
+      // Keep the visible setup window open so the user can inspect a TLS or navigation error.
+      console.log('HIEC did not open automatically: ' + error.message.split('\n')[0]);
+    }
     if (!hiecOnly) await context.newPage().then((page) => page.goto(linkedinURL));
     console.log('\nSign in to ' + (hiecOnly ? 'HIEC' : 'HIEC and LinkedIn Learning') + ' in the Chrome window just opened.');
     const input = readline.createInterface({ input: process.stdin, output: process.stdout });
