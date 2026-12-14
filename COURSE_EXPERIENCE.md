@@ -128,7 +128,8 @@ Cập nhật: 2026-12-14 18:54 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | [Trading Using Technical Analysis by Corporate Finance Institute](https://www.linkedin.com/learning/trading-using-technical-analysis-by-corporate-finance-institute/course-introduction-55973412) | Mở từ HIEC lúc 18:55 ngày 14/12; danh mục 108 phút. Chưa có kết quả probe hoặc xác nhận Viewed/Completed. | Đang kiểm tra. |
 | [Loan Pricing Fundamentals by Corporate Finance Institute](https://www.linkedin.com/learning/loan-pricing-fundamentals-by-corporate-finance-institute/course-introduction-55966425) | Mở từ HIEC lúc 18:55 ngày 14/12; danh mục 105 phút. Chưa có kết quả probe hoặc xác nhận Viewed/Completed. | Đang kiểm tra. |
 | [Process Design Strategies for Supply Chain Management](https://www.linkedin.com/learning/process-design-strategies-for-supply-chain-management/course-format-note) | Mở từ HIEC lúc 18:55 ngày 14/12; danh mục 83 phút nhưng probe chỉ 3 phút video nội dung, runner loại `no_video_content`. | Không được chọn. |
-| [Demand Management for Supply Chain Operations](https://www.linkedin.com/learning/demand-management-for-supply-chain-operations/course-format-note) | Mở từ HIEC lúc 18:56 ngày 14/12; danh mục 78 phút. Chưa có kết quả probe hoặc xác nhận Viewed/Completed. | Đang kiểm tra. |
+| [Demand Management for Supply Chain Operations](https://www.linkedin.com/learning/demand-management-for-supply-chain-operations/course-format-note) | Mở từ HIEC lúc 18:56 ngày 14/12; danh mục 78 phút nhưng probe chỉ 2 phút video nội dung, runner loại `no_video_content`. | Không được chọn. |
+| [Warehouse Management by ASCM](https://www.linkedin.com/learning/warehouse-management-by-ascm/course-overview) | Mở từ HIEC lúc 18:56 ngày 14/12; danh mục 72 phút nhưng probe chỉ 3 phút video nội dung, runner loại `no_video_content`. | Không được chọn. |
 
 ## Việc cần kiểm chứng tiếp
 
