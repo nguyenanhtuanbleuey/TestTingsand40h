@@ -188,7 +188,8 @@ async function nextCatalogPage(page, pageNo) {
 async function catalogCandidates(page, usedTitles) {
   await openCatalog(page);
   const candidates = [];
-  for (let pageNo = 1; pageNo <= 10; pageNo++) {
+  // Older catalog pages can still contain long, untouched courses after the first pages are exhausted.
+  for (let pageNo = 1; pageNo <= 30; pageNo++) {
     const items = await page.locator('h3').evaluateAll((headings) => headings.map((heading) => ({
       title: heading.textContent?.trim() || '',
       cardText: heading.parentElement?.innerText || ''
