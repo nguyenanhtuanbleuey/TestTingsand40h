@@ -4,13 +4,19 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { resolveStateDir } from './paths.mjs';
 import { collectHistory, findCompletion, historyURL } from './history.mjs';
+import { acquireLock, releaseLock } from './lifecycle.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const stateDir = resolveStateDir(here);
-if (fs.existsSync(path.join(stateDir, 'run.lock'))) throw new Error('Another runner holds the Chrome profile');
+const lockPath = path.join(stateDir, 'run.lock');
+acquireLock(lockPath);
+process.on('exit', () => releaseLock(lockPath));
 const state = JSON.parse(fs.readFileSync(path.join(stateDir, 'state.json'), 'utf8'));
+const latestOnly = process.argv.includes('--latest-run');
+const latestSlugs = new Set((state.runs?.at(-1)?.courses || []).map((course) => course.slug));
 const records = Object.values(state.courses || {}).filter((record) =>
-  process.argv.includes('--all') || record.status !== 'history_confirmed');
+  process.argv.includes('--all') || (latestOnly ? latestSlugs.has(record.slug) : record.status !== 'history_confirmed'));
+if (latestOnly && records.length === 0) throw new Error('Latest run has no selected courses to audit');
 const context = await chromium.launchPersistentContext(path.join(stateDir, 'chrome-profile'), {
   executablePath: process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   headless: true,
@@ -69,6 +75,6 @@ try {
     results.push(result);
     console.log(JSON.stringify(result));
   }
-  fs.writeFileSync(path.join(stateDir, 'completion-audit.json'), JSON.stringify({ checkedAt: new Date().toISOString(),
+  fs.writeFileSync(path.join(stateDir, latestOnly ? 'completion-audit-latest.json' : 'completion-audit.json'), JSON.stringify({ checkedAt: new Date().toISOString(),
     historyComplete: history.complete, historyCardCount: history.cards.length, results }, null, 2));
-} finally { await context.close(); }
+} finally { await context.close(); releaseLock(lockPath); }
