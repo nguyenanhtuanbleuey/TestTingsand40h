@@ -1,9 +1,10 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-15 12:24 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **Audit độc lập xác nhận 43/43 khóa đã chọn được LinkedIn ghi Completed và mọi video/bài đọc bắt buộc Viewed.** Tám chapter quiz tùy chọn ở hai khóa cũ còn để trống. Ngày 14/12 hai lượt runner ghi tổng `dayNewMinutes: 484`, đạt mục tiêu 480 phút video mới theo state. Lượt đầu ngày 15/12 ghi 213 phút video mới, còn thiếu 267 phút; đã khởi chạy lượt bù lúc 12:24. HIEC lúc 08:55 ngày 15/12 hiển thị **47.76h, 47.76 điểm và 28 khóa Completed** cho tháng 12; đây là số HIEC thật sự, chưa phải giờ của ngày mới.
+Cập nhật: 2026-12-15 12:47 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **Audit độc lập xác nhận 43/43 khóa đã chọn được LinkedIn ghi Completed và mọi video/bài đọc bắt buộc Viewed.** Tám chapter quiz tùy chọn ở hai khóa cũ còn để trống. Ngày 14/12 hai lượt runner ghi tổng `dayNewMinutes: 484`, đạt mục tiêu 480 phút video mới theo state. Lượt đầu ngày 15/12 ghi 213 phút video mới, còn thiếu 267 phút; lượt bù lúc 12:24 lỗi phiên HIEC, đã xác thực lại và chạy từ 12:47. HIEC lúc 08:55 ngày 15/12 hiển thị **47.76h, 47.76 điểm và 28 khóa Completed** cho tháng 12; đây là số HIEC thật sự, chưa phải giờ của ngày mới.
 
 ## Quy tắc đã kiểm chứng
 
+- 12:47 ngày 15/12: lượt bù khởi chạy lúc 12:24 không đọc được HIEC (`AuthError`) ở baseline và bước chọn khóa, kết thúc với 0 khóa mới. `npm run reauth:hiec` bấm FPT và xác nhận đăng nhập; đã khởi chạy lại Task lúc 12:47. Phiên HIEC cần được kiểm tra trước lần chạy sau.
 - 12:24 ngày 15/12: audit độc lập xác nhận 43/43 khóa được LinkedIn ghi Completed và mọi video/bài đọc bắt buộc Viewed. Đã khởi chạy lượt bù cho 267 phút còn thiếu trong ngày 15/12 sau khi xác nhận runner và lock trước đã dừng.
 - 11:59 ngày 15/12: lượt đầu hoàn thành 4/4 khóa được LinkedIn ghi Completed; runner ghi `newlyViewedMinutes: 213`, `dayNewMinutes: 213`, `targetMet: false`.
 - 08:58 ngày 15/12: lượt bù chọn bốn khóa với 213 phút video chưa xem theo probe (96+50+38+29), còn thiếu 267 phút so với mục tiêu 480. Đây là kế hoạch; runner đã loại một khóa chỉ có 12 phút video và ghi một khóa lỗi mở.
