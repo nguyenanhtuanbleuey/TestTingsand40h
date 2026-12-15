@@ -173,6 +173,7 @@ Cập nhật: 2026-12-15 19:32 (giờ Việt Nam). Nguồn: `automation.log`, `s
 | [Communicating Trade-Offs When AI Reprioritizes Work (for Manufacturing Production Managers)](https://www.linkedin.com/learning/communicating-trade-offs-when-ai-reprioritizes-work-for-manufacturing-production-managers/explain-ai-priority-changes-to-your-team) | Lượt 19:32 mở từ HIEC lúc 19:34 ngày 15/12; danh mục 12 phút. Chưa có kết quả kế hoạch hoặc bằng chứng Viewed/Completed. | Đang kiểm tra để chọn. |
 | [Catching Small Errors before They Multiply (for Manufacturing Production Managers)](https://www.linkedin.com/learning/catching-small-errors-before-they-multiply-for-manufacturing-production-managers) | Lượt 19:32 mở từ HIEC lúc 19:34 ngày 15/12; danh mục 12 phút. Chưa có kết quả kế hoạch hoặc bằng chứng Viewed/Completed. | Đang kiểm tra để chọn. |
 | [Recovering for the Next Guest after a Tough Interaction (for QSR Employees)](https://www.linkedin.com/learning/recovering-for-the-next-guest-after-a-tough-interaction-for-qsr-employees) | Lượt 19:32 mở từ HIEC lúc 19:35 ngày 15/12; danh mục 12 phút. Chưa có kết quả kế hoạch hoặc bằng chứng Viewed/Completed. | Đang kiểm tra để chọn. |
+| [Choosing What Not to Fix Right Now (for QSR Employees)](https://www.linkedin.com/learning/choosing-what-not-to-fix-right-now-for-qsr-employees/prioritize-what-can-wait-and-win-the-rush) | Lượt 19:32 mở từ HIEC lúc 19:36 ngày 15/12; danh mục 12 phút. Chưa có kết quả kế hoạch hoặc bằng chứng Viewed/Completed. | Đang kiểm tra để chọn. |
 
 ## Việc cần kiểm chứng tiếp
 
