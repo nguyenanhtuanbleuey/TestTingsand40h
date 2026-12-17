@@ -68,7 +68,11 @@ for ($attempt = 1; $attempt -le 40 -and (Get-Date) -lt $deadline; $attempt++) {
   # FPT SSO often expires overnight. Refresh it before each course-selection pass.
   $reauth = Join-Path $base 'reauth-hiec.mjs'
   $authExit = Invoke-Node $reauth ''
-  if ($authExit -ne 0) { exit $authExit }
+  if ($authExit -ne 0) {
+    # HIEC occasionally refuses connections for a short period. Keep the daily task alive.
+    Start-Sleep -Seconds 60
+    continue
+  }
 
   $runExit = Invoke-Node $script 'start'
   $after = Get-DayProgress
