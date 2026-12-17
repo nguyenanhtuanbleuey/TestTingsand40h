@@ -56,14 +56,30 @@ function Get-DayProgress {
   }
 }
 
+function Test-HiecPort {
+  $client = New-Object System.Net.Sockets.TcpClient
+  try {
+    $attempt = $client.BeginConnect('member.hiec.com.vn', 443, $null, $null)
+    if (-not $attempt.AsyncWaitHandle.WaitOne(5000)) { return $false }
+    $client.EndConnect($attempt)
+    return $true
+  } catch { return $false }
+  finally { $client.Close() }
+}
+
 if ($Mode -eq 'review') { exit (Invoke-Node $script $Mode) }
 
 $deadline = (Get-Date).Date.AddHours(23)
 $previousMinutes = -1
 $stalled = 0
-for ($attempt = 1; $attempt -le 40 -and (Get-Date) -lt $deadline; $attempt++) {
+for ($attempt = 1; $attempt -le 1000 -and (Get-Date) -lt $deadline; $attempt++) {
   $before = Get-DayProgress
   if ($before -and $before.Minutes -ge 480 -and $before.AllConfirmed) { exit 0 }
+
+  if (-not (Test-HiecPort)) {
+    Start-Sleep -Seconds 60
+    continue
+  }
 
   # FPT SSO often expires overnight. Refresh it before each course-selection pass.
   $reauth = Join-Path $base 'reauth-hiec.mjs'
