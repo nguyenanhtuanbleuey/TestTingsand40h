@@ -27,13 +27,57 @@ if (Test-Path -LiteralPath $log) {
 
 # cmd.exe does the redirection: Node's bytes reach the file unchanged (UTF-8), and stderr output
 # never becomes a PowerShell error record.
-$info = New-Object System.Diagnostics.ProcessStartInfo
-$info.FileName = $env:ComSpec
-$info.Arguments = '/d /s /c ""{0}" "{1}" {2} >> "{3}" 2>&1"' -f $node, $script, $Mode, $log
-$info.WorkingDirectory = $base
-$info.UseShellExecute = $false
-$info.CreateNoWindow = $true
-$info.EnvironmentVariables['HIEC_PARENT_PID'] = [string]$PID
-$process = [System.Diagnostics.Process]::Start($info)
-$process.WaitForExit()
-exit $process.ExitCode
+function Invoke-Node([string]$entry, [string]$argument) {
+  $info = New-Object System.Diagnostics.ProcessStartInfo
+  $info.FileName = $env:ComSpec
+  $info.Arguments = '/d /s /c ""{0}" "{1}" {2} >> "{3}" 2>&1"' -f $node, $entry, $argument, $log
+  $info.WorkingDirectory = $base
+  $info.UseShellExecute = $false
+  $info.CreateNoWindow = $true
+  $info.EnvironmentVariables['HIEC_PARENT_PID'] = [string]$PID
+  $process = [System.Diagnostics.Process]::Start($info)
+  $process.WaitForExit()
+  return $process.ExitCode
+}
+
+function Get-DayProgress {
+  $statePath = Join-Path $stateDir 'state.json'
+  if (-not (Test-Path -LiteralPath $statePath)) { return $null }
+  $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+  $today = Get-Date -Format 'yyyy-MM-dd'
+  $runs = @($state.runs | Where-Object { $_.date -eq $today })
+  if ($runs.Count -eq 0) { return $null }
+  $latest = $runs[-1]
+  $selected = @($runs | ForEach-Object { $_.courses } | Where-Object { $_ })
+  return [pscustomobject]@{
+    Minutes = [int]$latest.dayNewMinutes
+    Status = [string]$latest.status
+    AllConfirmed = (@($selected | Where-Object { $_.status -ne 'history_confirmed' }).Count -eq 0)
+  }
+}
+
+if ($Mode -eq 'review') { exit (Invoke-Node $script $Mode) }
+
+$deadline = (Get-Date).Date.AddHours(23)
+$previousMinutes = -1
+$stalled = 0
+for ($attempt = 1; $attempt -le 40 -and (Get-Date) -lt $deadline; $attempt++) {
+  $before = Get-DayProgress
+  if ($before -and $before.Minutes -ge 480 -and $before.AllConfirmed) { exit 0 }
+
+  # FPT SSO often expires overnight. Refresh it before each course-selection pass.
+  $reauth = Join-Path $base 'reauth-hiec.mjs'
+  $authExit = Invoke-Node $reauth ''
+  if ($authExit -ne 0) { exit $authExit }
+
+  $runExit = Invoke-Node $script 'start'
+  $after = Get-DayProgress
+  if (-not $after) { exit 1 }
+  if ($after.Minutes -ge 480 -and $after.AllConfirmed) { exit 0 }
+  if ($after.Minutes -le [Math]::Max($previousMinutes, [int]$before.Minutes)) { $stalled++ }
+  else { $stalled = 0 }
+  if ($stalled -ge 2) { exit 1 }
+  $previousMinutes = $after.Minutes
+  Start-Sleep -Seconds 3
+}
+exit 1
