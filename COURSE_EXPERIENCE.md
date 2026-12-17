@@ -217,7 +217,7 @@ Lượt 07:00 lỗi phiên HIEC, chọn 0 khóa; `npm run reauth:hiec` bấm FPT
 | How to Spot a Bad Boss in an Interview (URL chưa xác minh) | Thử mở 09:11 nhưng không hoàn tất locator mở khóa; chưa có URL/bài học được xác minh. | Đang lỗi mở; không chọn. |
 | [Problem-Solving: A 5‑Day Skill‑Building Challenge](https://www.linkedin.com/learning/problem-solving-a-5-day-skill-building-challenge/day-1-pinning-the-problem) | Mở 09:11; danh mục 1 phút nhưng probe 3 phút video mới. Một video cần phát lại để được đánh dấu Viewed; runner ghi 3/3 video, mọi mục bắt buộc Viewed và Learning History Completed lúc 09:19; `newlyViewedMinutes: 3`. | Đã hoàn thành theo runner; cần audit độc lập. |
 
-11:11 ngày 17/12: HIEC vẫn từ chối TCP 443. Wrapper cũ dừng sau 40 lần thử lúc 10:53; đã sửa để kiểm tra cổng trước khi mở Chrome, đợi 60 giây và tiếp tục tới 23:00. Task được khởi động lại, đang chờ dịch vụ phục hồi; số phút mới vẫn là 66/480.
+11:11 ngày 17/12: HIEC vẫn từ chối TCP 443. Wrapper cũ dừng sau 40 lần thử lúc 10:53; đã sửa để kiểm tra cổng trước khi mở Chrome, đợi 60 giây và tiếp tục tới 23:00. Task được khởi động lại, đang chờ dịch vụ phục hồi; số phút mới vẫn là 66/480. Review tự động 19:00 cũng lỗi `ERR_CONNECTION_REFUSED`, vì vậy không có giờ/điểm HIEC mới sau baseline 62.57h/62.57 điểm lúc 09:08. Đây là lỗi truy cập trang, chưa thể kết luận lỗi đồng bộ điểm của từng khóa.
 
 ## Việc cần kiểm chứng tiếp
 
