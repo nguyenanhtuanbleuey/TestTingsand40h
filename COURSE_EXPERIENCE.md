@@ -202,6 +202,18 @@ Nguồn: `automation.log`, `state.json` và `completion-audit-latest.json`. Lư�
 | [Helping the Team Regain Rhythm (for QSR managers)](https://www.linkedin.com/learning/helping-the-team-regain-rhythm-for-qsr-managers) | Mở 08:32; danh mục và probe 13 phút video mới. Runner ghi Learning History Completed lúc 09:16; `newlyViewedMinutes: 13`. Audit 19:04 xác nhận 9/9 video và mục bắt buộc Viewed. | Đã xác minh hoàn thành 100% nội dung bắt buộc trên LinkedIn; chờ HIEC đồng bộ. |
 | [Adjusting on the Next Order (for QSR Employees)](https://www.linkedin.com/learning/adjusting-on-the-next-order-for-qsr-employees) | Mở 08:32; danh mục và probe 11 phút video mới. Một bài cần phát lại để được đánh dấu Viewed; Learning History Completed lúc 09:18; `newlyViewedMinutes: 11`. Audit 19:04 xác nhận 9/9 video và mục bắt buộc Viewed. | Đã xác minh hoàn thành 100% nội dung bắt buộc trên LinkedIn; chờ HIEC đồng bộ. |
 
+## Lượt ngày 17/12/2026
+
+Lượt 07:00 lỗi phiên HIEC, chọn 0 khóa; `npm run reauth:hiec` bấm FPT và xác nhận đăng nhập, sau đó Task chạy lại lúc 07:03. Lượt đầu ghi `dayNewMinutes: 43/480` và bốn khóa `Learning History Completed 12/17/2026`; chưa audit độc lập. HIEC baseline đọc lúc 09:08 là 62.57h/62.57 điểm tháng 12. Lúc 09:08 đã đổi Windows Task sang wrapper lặp các lượt cho tới mục tiêu; đây là số phút runner, không phải giờ HIEC đã ghi nhận cho ngày 17/12.
+
+| Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
+| --- | --- | --- |
+| [Taking Responsibility beyond Your Station (for Manufacturing Production Managers)](https://www.linkedin.com/learning/taking-responsibility-beyond-your-station-for-manufacturing-production-managers) | Mở 07:04; danh mục/probe 11 phút video mới. Runner ghi mọi mục bắt buộc và video Viewed, Learning History Completed ngày 17/12; `newlyViewedMinutes: 11`. | Đã hoàn thành theo runner; cần audit độc lập. |
+| [Turning Recovery Moments into Trust Builders (for QSR managers)](https://www.linkedin.com/learning/turning-recovery-moments-into-trust-builders-for-qsr-managers) | Mở 07:04; danh mục 11 phút, probe 10 phút video mới. Runner ghi mọi mục bắt buộc và video Viewed, Learning History Completed ngày 17/12; `newlyViewedMinutes: 10`. | Đã hoàn thành theo runner; cần audit độc lập. |
+| [Slowing the Line for the Right Reasons (for Manufacturing Production Managers)](https://www.linkedin.com/learning/slowing-the-line-for-the-right-reasons-for-manufacturing-production-managers/slow-the-line-when-it-prevents-harm) | Mở 07:04; danh mục 11 phút, probe 10 phút video mới. Runner ghi 10/10 video và mọi mục bắt buộc Viewed lúc 07:21, Learning History Completed lúc 07:23; `newlyViewedMinutes: 10`. | Đã hoàn thành theo runner; cần audit độc lập. |
+| [Turning Recovery Moments into System Improvements (for QSR Managers)](https://www.linkedin.com/learning/turning-recovery-moments-into-system-improvements-for-qsr-managers) | Mở 07:04; danh mục 11 phút, probe 10 phút video mới. Runner ghi 9/9 video và mọi mục bắt buộc Viewed lúc 07:21, Learning History Completed lúc 07:23; `newlyViewedMinutes: 10`. | Đã hoàn thành theo runner; cần audit độc lập. |
+| Aggregate Operations Planning for Supply Chain Management by ASCM (URL chưa xác minh) | Thử mở lúc 07:04 và 09:09 nhưng locator `Start learning` timeout 30 giây; chưa chọn, không có bằng chứng Viewed. | Đang lỗi mở; không chọn. |
+
 ## Việc cần kiểm chứng tiếp
 
 1. Audit lúc 19:49 ngày 13/12 xác nhận 31/31 khóa đã chọn `Completed`, toàn bộ video và bài đọc bắt buộc Viewed; 8 quiz tùy chọn ở 2 khóa cũ còn để trống. Lượt 12/12 đã hoàn thành năm khóa sau khi sửa một bài thiếu ngày 13/12.
