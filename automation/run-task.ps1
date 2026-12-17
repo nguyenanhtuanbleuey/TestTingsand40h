@@ -69,7 +69,7 @@ function Test-HiecPort {
 
 if ($Mode -eq 'review') { exit (Invoke-Node $script $Mode) }
 
-$deadline = (Get-Date).Date.AddHours(23)
+$deadline = (Get-Date).Date.AddDays(1).AddMinutes(-1)
 $previousMinutes = -1
 $stalled = 0
 for ($attempt = 1; $attempt -le 1000 -and (Get-Date) -lt $deadline; $attempt++) {
