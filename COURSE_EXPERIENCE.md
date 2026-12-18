@@ -1,6 +1,6 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-18 19:01 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json`, `completion-audit-latest.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **Audit độc lập xác nhận 67/67 khóa đã chọn tới 16/12 có Learning History Completed và mọi video/bài đọc bắt buộc Viewed.** Tám khóa chọn ngày 17/12 được runner xác nhận Completed nhưng chưa audit độc lập. Tám chapter quiz tùy chọn ở hai khóa cũ còn để trống. Ngày 14/12 runner ghi `dayNewMinutes: 484`; ngày 15/12 ghi **483 phút**, đều đạt mục tiêu 480 phút video mới theo state. Ngày 16/12 đạt **147/480 phút**, ngày 17/12 **66/480 phút**; ngày 18/12 chưa có lượt học vì HIEC không truy cập được. HIEC gần nhất đọc thành công lúc 09:08 ngày 17/12 hiển thị **62.57h và 62.57 điểm tháng 12**; chưa thể quy phần tăng cho từng ngày do đồng bộ trễ và outage.
+Cập nhật: 2026-12-18 20:01 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json`, `completion-audit-latest.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **Audit độc lập xác nhận 67 khóa đã chọn tới 16/12 cùng một khóa trực tiếp ngày 18/12 có Learning History Completed và mọi video/bài đọc bắt buộc Viewed.** Tám khóa chọn ngày 17/12 được runner xác nhận Completed nhưng chưa audit độc lập. Tám chapter quiz tùy chọn ở hai khóa cũ còn để trống. Ngày 14/12 runner ghi `dayNewMinutes: 484`; ngày 15/12 ghi **483 phút**, đều đạt mục tiêu 480 phút video mới theo state. Ngày 16/12 đạt **147/480 phút**, ngày 17/12 **66/480 phút**. Ngày 18/12 có **4 phút video LinkedIn trực tiếp** đã xác minh, khóa Excel 104 phút đang chạy; HIEC vẫn không truy cập được. HIEC gần nhất đọc thành công lúc 09:08 ngày 17/12 hiển thị **62.57h và 62.57 điểm tháng 12**; chưa thể quy phần tăng cho từng ngày do đồng bộ trễ và outage.
 
 ## Quy tắc đã kiểm chứng
 
@@ -221,7 +221,12 @@ Lượt 07:00 lỗi phiên HIEC, chọn 0 khóa; `npm run reauth:hiec` bấm FPT
 
 ## Lượt ngày 18/12/2026
 
-Windows Task chạy lúc 07:00 nhưng HIEC không tải được; wrapper chờ kết nối nên không có lượt `state.runs` ngày 18/12, không mở/chọn/loại khóa nào và không có phút video mới. Review 19:00 lỗi `ERR_CONNECTION_TIMED_OUT`; chưa đọc được giờ/điểm HIEC mới. Audit độc lập các khóa 17/12 thử sau khi Task dừng cũng lỗi `ERR_CONNECTION_RESET` trên LinkedIn Learning History. Báo cáo riêng: `BUG_REPORT_HIEC_AVAILABILITY_2026-12-18.md`. Task chờ bị ngắt gần 19:00 với giới hạn Windows 12 giờ; đã tăng giới hạn lên 18 giờ cho các ngày sau. Không suy lỗi đồng bộ khóa từ việc trang không truy cập được.
+Windows Task chạy lúc 07:00 nhưng HIEC không tải được; wrapper chờ kết nối nên không có khóa HIEC được chọn. Review 19:00 lỗi `ERR_CONNECTION_TIMED_OUT`; chưa đọc được giờ/điểm HIEC mới. Audit độc lập các khóa 17/12 thử sau khi Task dừng cũng lỗi `ERR_CONNECTION_RESET` trên LinkedIn Learning History. Báo cáo riêng: `BUG_REPORT_HIEC_AVAILABILITY_2026-12-18.md`. Task chờ bị ngắt gần 19:00 với giới hạn Windows 12 giờ; đã tăng giới hạn lên 18 giờ cho các ngày sau. Theo yêu cầu người dùng, khoảng 19:45 đã kết nối Cloudflare WARP: LinkedIn Learning tải lại được, HIEC vẫn timeout. Chọn khóa trực tiếp từ LinkedIn bằng chế độ `direct` mới; những phút này chưa được HIEC xác nhận.
+
+| Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
+| --- | --- | --- |
+| [Decision-Making: Your 5‑Day Skill‑Building Challenge](https://www.linkedin.com/learning/decision-making-your-5-day-skill-building-challenge) | Chọn từ đề xuất LinkedIn lúc 19:52; 4 phút video mới. Runner ghi 5/5 video và 7/7 mục bắt buộc Viewed, Learning History `Completed 12/18/2026` lúc 19:58. `npm run audit:latest` xác nhận độc lập cùng kết quả. | Đã xác minh hoàn thành 100% nội dung bắt buộc trên LinkedIn; HIEC chưa kiểm tra được. |
+| [Learning Excel Desktop (Microsoft 365)](https://www.linkedin.com/learning/learning-excel-desktop-microsoft-365-27993592) | Chọn từ kết quả tìm kiếm LinkedIn lúc 20:00; probe 22 video, 25 mục, 104 phút video chưa xem. Runner đang phát và kiểm tra từng dấu Viewed. | Đang học; chưa gọi Completed trước khi có Learning History và audit. |
 
 ## Việc cần kiểm chứng tiếp
 
