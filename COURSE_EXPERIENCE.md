@@ -226,7 +226,7 @@ Windows Task chạy lúc 07:00 nhưng HIEC không tải được; wrapper chờ 
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
 | [Decision-Making: Your 5‑Day Skill‑Building Challenge](https://www.linkedin.com/learning/decision-making-your-5-day-skill-building-challenge) | Chọn từ đề xuất LinkedIn lúc 19:52; 4 phút video mới. Runner ghi 5/5 video và 7/7 mục bắt buộc Viewed, Learning History `Completed 12/18/2026` lúc 19:58. `npm run audit:latest` xác nhận độc lập cùng kết quả. | Đã xác minh hoàn thành 100% nội dung bắt buộc trên LinkedIn; HIEC chưa kiểm tra được. |
-| [Learning Excel Desktop (Microsoft 365)](https://www.linkedin.com/learning/learning-excel-desktop-microsoft-365-27993592) | Chọn từ kết quả tìm kiếm LinkedIn lúc 20:00; probe 22 video, 25 mục, 104 phút video chưa xem. Runner đang phát và kiểm tra từng dấu Viewed. | Đang học; chưa gọi Completed trước khi có Learning History và audit. |
+| [Learning Excel Desktop (Microsoft 365)](https://www.linkedin.com/learning/learning-excel-desktop-microsoft-365-27993592) | Chọn từ kết quả tìm kiếm LinkedIn lúc 20:00; probe 22 video, 25 mục, 104 phút video chưa xem. Runner kết thúc lúc 21:04: 22/22 video Viewed, Learning History `Completed 12/18/2026`. Audit độc lập xác nhận lại 22/22 video và đúng thẻ Completed; 3 quiz chương tùy chọn chưa làm nên báo cáo audit có 22/25 mục Viewed. Tổng `dayNewMinutes` trong state là 109. | Đã xác minh hoàn thành toàn bộ video bắt buộc trên LinkedIn và Learning History Completed; HIEC chưa kiểm tra được. |
 
 ## Việc cần kiểm chứng tiếp
 
