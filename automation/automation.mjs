@@ -737,6 +737,60 @@ async function lessonCheck(lessonURL) {
   });
 }
 
+// Complete one course discovered directly on LinkedIn Learning when the HIEC catalog is unavailable.
+// This records LinkedIn evidence separately from any later EC Points check.
+async function directCourse(inputURL, title) {
+  if (!inputURL || !title) throw new Error('Usage: node automation.mjs direct <linkedin-course-url> <title>');
+  const input = new URL(inputURL);
+  const slug = courseSlugOf(input.href);
+  if (input.origin !== 'https://www.linkedin.com' || !slug)
+    throw new Error('Expected a LinkedIn Learning course URL');
+  return withLock(async () => {
+    const state = readState();
+    const run = { date: localDate(), startedAt: stamp(), status: 'running', source: 'linkedin_direct',
+      courses: [], skipped: [] };
+    state.runs.push(run);
+    saveState(state);
+    let context;
+    try {
+      context = await browser(true);
+      const page = await context.newPage();
+      await page.goto('https://www.linkedin.com/learning/' + slug, { waitUntil: 'domcontentloaded' });
+      const found = await lessonsFor(page);
+      if (found.slug !== slug) throw new Error('LinkedIn opened another course');
+      const { videoMinutes, unviewedMinutes } = tocProgress(found.lessons);
+      if (unviewedMinutes <= 0) throw new Error('Course has no new video minutes');
+      const record = selectCourse(state, { slug, title, catalogMinutes: videoMinutes }, run.startedAt);
+      const course = { title, slug, catalogMinutes: videoMinutes, unviewedVideoMinutes: unviewedMinutes,
+        status: 'pending', source: 'linkedin_direct' };
+      run.courses.push(course);
+      saveState(state);
+      log('Direct LinkedIn course selected', { title, slug, videoMinutes, unviewedMinutes });
+      await playCourse(page, record, state, createGate(1), { runStartedAt: run.startedAt, resumed: false });
+      Object.assign(course, { status: 'videos_viewed', videosViewedAt: record.videosViewedAt,
+        creditedMinutes: courseMinutes(record), newlyViewedMinutes: runMinutes(record, run.startedAt) });
+      saveState(state);
+      await page.close();
+      await confirmCourse(context, record, state);
+      run.newlyViewedMinutes = course.newlyViewedMinutes;
+      run.dayNewMinutes = dayMinutes(state, run.date);
+      run.status = runStatus(run.courses);
+      if (run.status !== 'completed') process.exitCode = 1;
+      log('Direct LinkedIn course finished', { title, status: run.status,
+        newlyViewedMinutes: run.newlyViewedMinutes, dayNewMinutes: run.dayNewMinutes });
+    } catch (error) {
+      run.status = 'failed';
+      run.error = redact(error.message);
+      log('Direct LinkedIn course failed', { title, kind: error.name, error: error.message });
+      process.exitCode = 1;
+    } finally {
+      run.finishedAt = stamp();
+      saveState(state);
+      await context?.close();
+    }
+  });
+}
+
 // Read-only recheck of Learning History; with a title, reports whether that exact course is listed.
 async function history(title) {
   return withLock(async () => {
@@ -789,11 +843,12 @@ try {
   else if (command === 'smoke') await smoke(process.argv[3]);
   else if (command === 'history') await history(process.argv[3]);
   else if (command === 'lesson') await lessonCheck(process.argv[3]);
+  else if (command === 'direct') await directCourse(process.argv[3], process.argv[4]);
   else if (command === 'status') {
     if (!lockHolder(lockPath)) await withLock(async () => {});
     console.log(JSON.stringify(readState(), null, 2));
   }
-  else throw new Error('Usage: node automation.mjs <setup|start|review|status|smoke|lesson|history>');
+  else throw new Error('Usage: node automation.mjs <setup|start|direct|review|status|smoke|lesson|history>');
 } catch (error) {
   log('Command failed', { command, kind: error.name, error: error.message });
   process.exitCode = 1;
