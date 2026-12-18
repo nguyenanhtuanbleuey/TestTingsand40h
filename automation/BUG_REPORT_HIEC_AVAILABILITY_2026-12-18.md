@@ -1,0 +1,24 @@
+# HIEC không truy cập được trong lượt kiểm thử 17–18/12/2026
+
+Môi trường: tài khoản test HIEC tại `https://member.hiec.com.vn/ec/ec-points`, giờ Việt Nam. Báo cáo ghi hiện tượng truy cập từ máy kiểm thử và trình duyệt người dùng; chưa xác định nguyên nhân phía máy khách hay dịch vụ.
+
+## Quan sát
+
+| Thời điểm | Bằng chứng |
+| --- | --- |
+| 09:08 ngày 17/12 | Runner đọc thành công EC Points tháng 12: 62.57 giờ, 62.57 điểm. Đây là mốc HIEC cuối cùng đọc được trong lượt kiểm thử. |
+| Sau 09:20 ngày 17/12 | `member.hiec.com.vn:443` nhiều lần từ chối kết nối. Người dùng xác nhận Chrome thường cũng không vào được HIEC. Có một khoảng truy cập ngắn gần 10:00 nhưng lượt chọn khóa không tìm được khóa đủ điều kiện. |
+| 19:00 ngày 17/12 | Windows Task `HIEC EC Points Review 1900` thất bại: `page.goto: net::ERR_CONNECTION_REFUSED`. |
+| 07:00–19:00 ngày 18/12 | Wrapper ngày 18/12 không tạo được lượt học vì HIEC không tải được; các lần HEAD bị timeout. |
+| 19:00 ngày 18/12 | Task review thất bại: `page.goto: net::ERR_CONNECTION_TIMED_OUT` tại URL EC Points. |
+| Sau 19:00 ngày 18/12 | Audit đọc LinkedIn Learning History cũng thất bại với `net::ERR_CONNECTION_RESET` tại `/learning/me/my-library/completed`. Điều này gợi ý đường mạng trên máy kiểm thử có thể ảnh hưởng nhiều dịch vụ; chưa xác định nguyên nhân. |
+
+Ảnh hưởng: lượt 17/12 chỉ ghi 66/480 phút video mới trong runner trước khi mất kết nối; ngày 18/12 chưa chọn được khóa nào. Không đọc được giờ/điểm HIEC mới, nên chưa thể kết luận việc đồng bộ từng khóa sau 48 giờ. Tám khóa được chọn ngày 17/12 đã được runner xác nhận `Learning History Completed`; audit độc lập đã thử sau khi Task dừng nhưng bị lỗi kết nối LinkedIn.
+
+## Cách tái hiện
+
+1. Từ máy kiểm thử, mở `https://member.hiec.com.vn/ec/ec-points` trong Chrome hoặc gửi HEAD tới URL này.
+2. Quan sát trang không tải hoặc nhận `ERR_CONNECTION_REFUSED` / `ERR_CONNECTION_TIMED_OUT` trước màn hình đăng nhập.
+3. Chạy Windows Task review và xem lỗi `page.goto` trong `work/hiec-automation/automation.log` và `scheduler-review.log`.
+
+Kỳ vọng: HIEC tải trang đăng nhập hoặc EC Points để chọn khóa và kiểm tra số giờ/điểm. Thực tế: không thể truy cập ổn định. Cần dev kiểm tra khả năng phục vụ HTTPS và đường mạng tới `member.hiec.com.vn`; báo cáo không khẳng định nguyên nhân gốc. Chưa gửi vì chưa xác định kênh dev trong dự án.

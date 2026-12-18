@@ -1,6 +1,6 @@
 # Kinh nghiệm code automation theo khóa
 
-Cập nhật: 2026-12-16 19:04 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json`, `completion-audit-latest.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **Audit độc lập xác nhận 67/67 khóa đã chọn có Learning History Completed và mọi video/bài đọc bắt buộc Viewed**, gồm 63 khóa đã audit trước và bốn khóa trong lượt 16/12. Tám chapter quiz tùy chọn ở hai khóa cũ còn để trống. Ngày 14/12 runner ghi `dayNewMinutes: 484`; ngày 15/12 ghi **483 phút**, đều đạt mục tiêu 480 phút video mới theo state. Ngày 16/12 mới đạt **147/480 phút**, thiếu 333 phút. HIEC lúc 19:04 ngày 16/12 hiển thị **58.29h, 58.29 điểm và 33 khóa Completed** cho tháng 12, tăng 4.61h/4.61 điểm và 3 khóa so với 08:27. Đây là số HIEC thật sự; chưa quy được riêng phần tăng cho từng ngày học do đồng bộ trễ.
+Cập nhật: 2026-12-18 19:01 (giờ Việt Nam). Nguồn: `automation.log`, `state.json`, `completion-audit.json`, `completion-audit-latest.json` và các lần quan sát UI đã lọc thông tin đăng nhập. **Audit độc lập xác nhận 67/67 khóa đã chọn tới 16/12 có Learning History Completed và mọi video/bài đọc bắt buộc Viewed.** Tám khóa chọn ngày 17/12 được runner xác nhận Completed nhưng chưa audit độc lập. Tám chapter quiz tùy chọn ở hai khóa cũ còn để trống. Ngày 14/12 runner ghi `dayNewMinutes: 484`; ngày 15/12 ghi **483 phút**, đều đạt mục tiêu 480 phút video mới theo state. Ngày 16/12 đạt **147/480 phút**, ngày 17/12 **66/480 phút**; ngày 18/12 chưa có lượt học vì HIEC không truy cập được. HIEC gần nhất đọc thành công lúc 09:08 ngày 17/12 hiển thị **62.57h và 62.57 điểm tháng 12**; chưa thể quy phần tăng cho từng ngày do đồng bộ trễ và outage.
 
 ## Quy tắc đã kiểm chứng
 
@@ -218,6 +218,10 @@ Lượt 07:00 lỗi phiên HIEC, chọn 0 khóa; `npm run reauth:hiec` bấm FPT
 | [Problem-Solving: A 5‑Day Skill‑Building Challenge](https://www.linkedin.com/learning/problem-solving-a-5-day-skill-building-challenge/day-1-pinning-the-problem) | Mở 09:11; danh mục 1 phút nhưng probe 3 phút video mới. Một video cần phát lại để được đánh dấu Viewed; runner ghi 3/3 video, mọi mục bắt buộc Viewed và Learning History Completed lúc 09:19; `newlyViewedMinutes: 3`. | Đã hoàn thành theo runner; cần audit độc lập. |
 
 11:11 ngày 17/12: HIEC vẫn từ chối TCP 443. Wrapper cũ dừng sau 40 lần thử lúc 10:53; đã sửa để kiểm tra cổng trước khi mở Chrome, đợi 60 giây và tiếp tục tới cuối ngày. Task được khởi động lại, đang chờ dịch vụ phục hồi; số phút mới vẫn là 66/480. Review tự động 19:00 cũng lỗi `ERR_CONNECTION_REFUSED`, vì vậy không có giờ/điểm HIEC mới sau baseline 62.57h/62.57 điểm lúc 09:08. Lúc 19:37 Task chờ bị ngắt với mã Windows `3221225786`; đã khởi động lại và xác nhận Task Running. Người dùng kiểm tra Chrome thường cũng không vào được HIEC. Đây là lỗi truy cập trang, chưa thể kết luận lỗi đồng bộ điểm của từng khóa.
+
+## Lượt ngày 18/12/2026
+
+Windows Task chạy lúc 07:00 nhưng HIEC không tải được; wrapper chờ kết nối nên không có lượt `state.runs` ngày 18/12, không mở/chọn/loại khóa nào và không có phút video mới. Review 19:00 lỗi `ERR_CONNECTION_TIMED_OUT`; chưa đọc được giờ/điểm HIEC mới. Audit độc lập các khóa 17/12 thử sau khi Task dừng cũng lỗi `ERR_CONNECTION_RESET` trên LinkedIn Learning History. Báo cáo riêng: `BUG_REPORT_HIEC_AVAILABILITY_2026-12-18.md`. Task chờ bị ngắt gần 19:00 với giới hạn Windows 12 giờ; đã tăng giới hạn lên 18 giờ cho các ngày sau. Không suy lỗi đồng bộ khóa từ việc trang không truy cập được.
 
 ## Việc cần kiểm chứng tiếp
 
