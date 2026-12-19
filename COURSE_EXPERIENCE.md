@@ -229,6 +229,14 @@ Windows Task chạy lúc 07:00 nhưng HIEC không tải được; wrapper chờ 
 | [Learning Excel Desktop (Microsoft 365)](https://www.linkedin.com/learning/learning-excel-desktop-microsoft-365-27993592) | Chọn từ kết quả tìm kiếm LinkedIn lúc 20:00; probe 22 video, 25 mục, 104 phút video chưa xem. Runner kết thúc lúc 21:04: 22/22 video Viewed, Learning History `Completed 12/18/2026`. Audit độc lập xác nhận lại 22/22 video và đúng thẻ Completed; 3 quiz chương tùy chọn chưa làm nên báo cáo audit có 22/25 mục Viewed. Tổng `dayNewMinutes` trong state là 109. | Đã xác minh hoàn thành toàn bộ video bắt buộc trên LinkedIn và Learning History Completed; HIEC chưa kiểm tra được. |
 | [Excel 2021 Essential Training (Office 2021/LTSC)](https://www.linkedin.com/learning/excel-2021-essential-training-office-2021-ltsc) | Kết quả tìm kiếm LinkedIn đã probe 32 video, 39 mục và khoảng 111 phút video chưa xem. Runner kết thúc lúc 22:32: 32/32 video Viewed, Learning History `Completed 12/18/2026`. Audit độc lập xác nhận đúng thẻ Completed và 32/32 video; 7 quiz chương tùy chọn chưa làm nên báo cáo có 32/39 mục Viewed. Tổng `dayNewMinutes` trong state là 221. | Đã xác minh hoàn thành toàn bộ video bắt buộc trên LinkedIn và Learning History Completed; HIEC chưa kiểm tra được. |
 
+## Lượt ngày 19/12/2026
+
+Windows Task khởi động lúc 07:00 nhưng đến 20:50 vẫn không tạo lượt học HIEC: `member.hiec.com.vn` timeout, state không có run ngày 19/12. Máy ngủ từ 14:46 đến 20:50 nên Task review 19:00 không chạy; đã bật `WakeToRun` cho Task review. Sau khi người dùng yêu cầu tiếp tục, dừng wrapper HIEC đang chờ mạng, giữ máy thức đến 23:59 và chạy chế độ LinkedIn trực tiếp. Chưa đọc được giờ/điểm HIEC mới; phút LinkedIn trực tiếp không được coi là điểm HIEC.
+
+| Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
+| --- | --- | --- |
+| [Excel 2024 Essential Training (Office 2024/LTSC)](https://www.linkedin.com/learning/excel-2024-essential-training-office-2024-ltsc) | Probe từ tìm kiếm LinkedIn: 33 video, 41 mục, 113 phút video chưa xem. Chọn lúc 20:52; runner direct đã phát bài đầu và tạo run.lock. | Đang học; cần kiểm tra mọi video Viewed và Learning History Completed. |
+
 ## Việc cần kiểm chứng tiếp
 
 1. Audit lúc 19:49 ngày 13/12 xác nhận 31/31 khóa đã chọn `Completed`, toàn bộ video và bài đọc bắt buộc Viewed; 8 quiz tùy chọn ở 2 khóa cũ còn để trống. Lượt 12/12 đã hoàn thành năm khóa sau khi sửa một bài thiếu ngày 13/12.
