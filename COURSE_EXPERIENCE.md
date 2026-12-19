@@ -235,7 +235,7 @@ Windows Task khởi động lúc 07:00 nhưng đến 20:50 vẫn không tạo l�
 
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
-| [Excel 2024 Essential Training (Office 2024/LTSC)](https://www.linkedin.com/learning/excel-2024-essential-training-office-2024-ltsc) | Probe từ tìm kiếm LinkedIn: 33 video, 41 mục, 113 phút video chưa xem. Chọn lúc 20:52; runner direct đã phát bài đầu và tạo run.lock. | Đang học; cần kiểm tra mọi video Viewed và Learning History Completed. |
+| [Excel 2024 Essential Training (Office 2024/LTSC)](https://www.linkedin.com/learning/excel-2024-essential-training-office-2024-ltsc) | Probe từ tìm kiếm LinkedIn: 33 video, 41 mục, 113 phút video chưa xem. Chọn lúc 20:52; runner hoàn tất lúc 21:55, ghi 113 phút mới. Audit độc lập xác nhận 33/33 video Viewed và Learning History `Completed 12/19/2026`; 8 quiz chương tùy chọn chưa làm nên báo cáo có 33/41 mục Viewed. | Đã xác minh hoàn thành toàn bộ video bắt buộc trên LinkedIn và Learning History Completed; HIEC chưa kiểm tra được. |
 
 ## Việc cần kiểm chứng tiếp
 
