@@ -4,6 +4,20 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# The daily wrapper can wait for HIEC for hours. Keep Windows awake while it runs
+# so the 19:00 review task is not skipped; the request ends with this process.
+if ($Mode -eq 'start') {
+  Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class HiecSleepGuard {
+  [DllImport("kernel32.dll")]
+  public static extern uint SetThreadExecutionState(uint flags);
+}
+'@
+  $previousExecutionState = [HiecSleepGuard]::SetThreadExecutionState([uint32]2147483649)
+  if ($previousExecutionState -eq 0) { throw 'Failed to keep Windows awake for the daily automation task.' }
+}
 $base = Split-Path -Parent $MyInvocation.MyCommand.Path
 # Same resolution order as paths.mjs.
 $legacy = Join-Path $base '..\..\work\hiec-automation'

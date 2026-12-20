@@ -237,6 +237,10 @@ Windows Task khởi động lúc 07:00 nhưng đến 20:50 vẫn không tạo l�
 | --- | --- | --- |
 | [Excel 2024 Essential Training (Office 2024/LTSC)](https://www.linkedin.com/learning/excel-2024-essential-training-office-2024-ltsc) | Probe từ tìm kiếm LinkedIn: 33 video, 41 mục, 113 phút video chưa xem. Chọn lúc 20:52; runner hoàn tất lúc 21:55, ghi 113 phút mới. Audit độc lập xác nhận 33/33 video Viewed và Learning History `Completed 12/19/2026`; 8 quiz chương tùy chọn chưa làm nên báo cáo có 33/41 mục Viewed. | Đã xác minh hoàn thành toàn bộ video bắt buộc trên LinkedIn và Learning History Completed; HIEC chưa kiểm tra được. |
 
+## Lượt ngày 20/12/2026
+
+Windows Task học khởi động lúc 07:00 nhưng đến 19:33 vẫn đang chờ HIEC và không tạo run hoặc chọn khóa mới. HEAD tới EC Points tiếp tục timeout sau 6 giây; vì vậy hôm nay chưa có phút video mới từ runner và chưa đọc được giờ/điểm HIEC. Máy ngủ từ 17:23 đến 19:33, khiến Task review 19:00 không chạy dù `WakeToRun` và `StartWhenAvailable` đã bật. Đã sửa wrapper để yêu cầu Windows giữ thức trong suốt lượt chạy từ ngày sau; cần quan sát thực tế lượt 21/12. Không có khóa nào được mở/chọn trong ngày này.
+
 ## Việc cần kiểm chứng tiếp
 
 1. Audit lúc 19:49 ngày 13/12 xác nhận 31/31 khóa đã chọn `Completed`, toàn bộ video và bài đọc bắt buộc Viewed; 8 quiz tùy chọn ở 2 khóa cũ còn để trống. Lượt 12/12 đã hoàn thành năm khóa sau khi sửa một bài thiếu ngày 13/12.
