@@ -245,6 +245,12 @@ Windows Task học khởi động lúc 07:00 nhưng đến 19:33 vẫn đang ch�
 
 Task 07:00 bị bỏ lỡ vì wrapper từ ngày 20/12 còn chạy khi máy thức dậy; Task Scheduler ghi `NumberOfMissedRuns = 1`. Sau khi wrapper cũ thoát, đã khởi chạy lại Task lúc 07:46, xác nhận `Running` và PID mới. HEAD tới EC Points vẫn timeout dù WARP báo Connected/healthy; chưa có khóa mới được chọn hoặc số giờ/điểm HIEC mới.
 
+Khoảng 07:54, thử HEAD tới `member.hiec.com.vn/ec/ec-points` và `hiec.com.vn/login` qua WARP rồi tắt WARP để thử đường thường: cả bốn phép thử đều timeout sau 8 giây. Đã bật lại WARP và xác nhận Connected/healthy; DNS HIEC trả `3.1.48.131` nhưng TCP 443 không kết nối được. Theo yêu cầu tiếp tục công việc, dừng wrapper HIEC đang chờ mạng để dùng profile LinkedIn trực tiếp. Máy được đặt không tự ngủ/ngủ đông trên nguồn AC và pin; lưu script khôi phục cấu hình cũ trong `work/hiec-automation/restore-power-2026-12-21.ps1`.
+
+| Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
+| --- | --- | --- |
+| [Excel Essential Training (Microsoft 365)](https://www.linkedin.com/learning/excel-essential-training-microsoft-365-33921712) | Probe từ tìm kiếm LinkedIn trước đó: 64 video, 82 mục và 235 phút video chưa xem. Runner direct chọn lúc 07:55, xác nhận 64 video chưa Viewed và tạo run.lock. | Đang học; cần xác nhận mọi nội dung bắt buộc và Learning History Completed. |
+
 ## Việc cần kiểm chứng tiếp
 
 1. Audit lúc 19:49 ngày 13/12 xác nhận 31/31 khóa đã chọn `Completed`, toàn bộ video và bài đọc bắt buộc Viewed; 8 quiz tùy chọn ở 2 khóa cũ còn để trống. Lượt 12/12 đã hoàn thành năm khóa sau khi sửa một bài thiếu ngày 13/12.
