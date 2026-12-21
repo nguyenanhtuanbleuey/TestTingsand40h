@@ -249,10 +249,13 @@ Khoảng 07:54, thử HEAD tới `member.hiec.com.vn/ec/ec-points` và `hiec.com
 
 Lúc 10:38, người dùng báo HIEC có vẻ đăng nhập được. Kiểm tra lại HEAD EC Points và trang login qua WARP rồi mạng thường đều timeout sau 10 giây trên máy automation. `npm run review` bằng Chrome profile của runner cũng gặp `net::ERR_CONNECTION_TIMED_OUT` trước màn hình đăng nhập. Đang xác định người dùng thấy trang trên profile hoặc thiết bị nào; chưa thể kết luận HIEC đã hồi phục từ máy này.
 
+Lúc 13:00 sau khi Data Analytics hoàn tất, tắt WARP và thử HEAD EC Points qua mạng thường thêm lần nữa: vẫn timeout sau 8 giây. Đã bật lại WARP và xác nhận Connected/healthy trước khi chạy khóa tiếp theo.
+
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
 | [Excel Essential Training (Microsoft 365)](https://www.linkedin.com/learning/excel-essential-training-microsoft-365-33921712) | Probe từ tìm kiếm LinkedIn trước đó: 64 video, 82 mục và 235 phút video chưa xem. Runner direct chọn lúc 07:55, hoàn tất lúc 10:05. Audit độc lập xác nhận 64/64 video và 72/72 mục bắt buộc Viewed, Learning History `Completed 12/21/2026`; 10 quiz chương tùy chọn chưa làm nên báo cáo có 72/82 mục Viewed. `dayNewMinutes` là 235. | Đã xác minh hoàn thành toàn bộ nội dung bắt buộc trên LinkedIn; HIEC chưa kiểm tra được. |
-| [Learning Data Analytics: 1 Foundations](https://www.linkedin.com/learning/learning-data-analytics-1-foundations) | Chọn từ danh sách khóa thịnh hành trên LinkedIn sau khi Excel hoàn tất; runner direct lúc 10:39 xác nhận 209 phút video chưa xem và bắt đầu bài đầu. | Đang học; cần xác nhận mọi nội dung bắt buộc và Learning History Completed. |
+| [Learning Data Analytics: 1 Foundations](https://www.linkedin.com/learning/learning-data-analytics-1-foundations) | Chọn từ danh sách khóa thịnh hành trên LinkedIn; runner direct lúc 10:39 xác nhận 209 phút video chưa xem, hoàn tất lúc 12:31. Audit độc lập xác nhận 51/51 video Viewed, Learning History `Completed 12/21/2026`; 7 quiz chương tùy chọn chưa làm nên báo cáo có 51/58 mục Viewed. `dayNewMinutes` sau khóa là 444. | Đã xác minh hoàn thành toàn bộ video bắt buộc trên LinkedIn; HIEC chưa kiểm tra được. |
+| [What Is Generative AI?](https://www.linkedin.com/learning/what-is-generative-ai) | Chọn từ danh sách khóa thịnh hành LinkedIn lúc 13:00; runner xác nhận 20 video và 63 phút video chưa xem. Khóa này nếu hoàn tất sẽ đưa tổng ngày lên khoảng 507 phút, vượt mốc 480 phút LinkedIn. | Đang học; cần xác nhận mọi nội dung bắt buộc và Learning History Completed. |
 
 ## Việc cần kiểm chứng tiếp
 
