@@ -247,9 +247,12 @@ Task 07:00 bị bỏ lỡ vì wrapper từ ngày 20/12 còn chạy khi máy th�
 
 Khoảng 07:54, thử HEAD tới `member.hiec.com.vn/ec/ec-points` và `hiec.com.vn/login` qua WARP rồi tắt WARP để thử đường thường: cả bốn phép thử đều timeout sau 8 giây. Đã bật lại WARP và xác nhận Connected/healthy; DNS HIEC trả `3.1.48.131` nhưng TCP 443 không kết nối được. Theo yêu cầu tiếp tục công việc, dừng wrapper HIEC đang chờ mạng để dùng profile LinkedIn trực tiếp. Máy được đặt không tự ngủ/ngủ đông trên nguồn AC và pin; lưu script khôi phục cấu hình cũ trong `work/hiec-automation/restore-power-2026-12-21.ps1`.
 
+Lúc 10:38, người dùng báo HIEC có vẻ đăng nhập được. Kiểm tra lại HEAD EC Points và trang login qua WARP rồi mạng thường đều timeout sau 10 giây trên máy automation. `npm run review` bằng Chrome profile của runner cũng gặp `net::ERR_CONNECTION_TIMED_OUT` trước màn hình đăng nhập. Đang xác định người dùng thấy trang trên profile hoặc thiết bị nào; chưa thể kết luận HIEC đã hồi phục từ máy này.
+
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
-| [Excel Essential Training (Microsoft 365)](https://www.linkedin.com/learning/excel-essential-training-microsoft-365-33921712) | Probe từ tìm kiếm LinkedIn trước đó: 64 video, 82 mục và 235 phút video chưa xem. Runner direct chọn lúc 07:55, xác nhận 64 video chưa Viewed và tạo run.lock. | Đang học; cần xác nhận mọi nội dung bắt buộc và Learning History Completed. |
+| [Excel Essential Training (Microsoft 365)](https://www.linkedin.com/learning/excel-essential-training-microsoft-365-33921712) | Probe từ tìm kiếm LinkedIn trước đó: 64 video, 82 mục và 235 phút video chưa xem. Runner direct chọn lúc 07:55, hoàn tất lúc 10:05. Audit độc lập xác nhận 64/64 video và 72/72 mục bắt buộc Viewed, Learning History `Completed 12/21/2026`; 10 quiz chương tùy chọn chưa làm nên báo cáo có 72/82 mục Viewed. `dayNewMinutes` là 235. | Đã xác minh hoàn thành toàn bộ nội dung bắt buộc trên LinkedIn; HIEC chưa kiểm tra được. |
+| [Learning Data Analytics: 1 Foundations](https://www.linkedin.com/learning/learning-data-analytics-1-foundations) | Chọn từ danh sách khóa thịnh hành trên LinkedIn sau khi Excel hoàn tất; runner direct lúc 10:39 xác nhận 209 phút video chưa xem và bắt đầu bài đầu. | Đang học; cần xác nhận mọi nội dung bắt buộc và Learning History Completed. |
 
 ## Việc cần kiểm chứng tiếp
 
