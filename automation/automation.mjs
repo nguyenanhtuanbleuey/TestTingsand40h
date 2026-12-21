@@ -416,8 +416,16 @@ async function finishRequiredItems(page, slug, record, gate, state, runStartedAt
     if (!marked) throw new Error('Article not marked viewed by LinkedIn: ' + item.title);
     log('Required article marked viewed', { courseTitle: title, item: item.title });
   }
-  const remaining = requiredUnviewedItems(await readCourseItems(page, slug));
-  if (remaining.length) throw new Error(remaining.length + ' required course items not marked viewed by LinkedIn');
+  // LinkedIn can show an article as Viewed on its page before the whole-course
+  // table of contents catches up. Recheck that table before failing the run.
+  let remaining;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    remaining = requiredUnviewedItems(await readCourseItems(page, slug));
+    if (!remaining.length) break;
+    if (attempt < 4) await sleep(2000);
+  }
+  if (remaining.length) throw new Error(remaining.length + ' required course items not marked viewed by LinkedIn: '
+    + remaining.map((item) => item.title).join('; '));
   log('All required course items marked viewed', { title });
 }
 
