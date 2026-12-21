@@ -239,7 +239,11 @@ Windows Task khởi động lúc 07:00 nhưng đến 20:50 vẫn không tạo l�
 
 ## Lượt ngày 20/12/2026
 
-Windows Task học khởi động lúc 07:00 nhưng đến 19:33 vẫn đang chờ HIEC và không tạo run hoặc chọn khóa mới. HEAD tới EC Points tiếp tục timeout sau 6 giây; vì vậy hôm nay chưa có phút video mới từ runner và chưa đọc được giờ/điểm HIEC. Máy ngủ từ 17:23 đến 19:33, khiến Task review 19:00 không chạy dù `WakeToRun` và `StartWhenAvailable` đã bật. Đã sửa wrapper để yêu cầu Windows giữ thức trong suốt lượt chạy từ ngày sau; cần quan sát thực tế lượt 21/12. Không có khóa nào được mở/chọn trong ngày này.
+Windows Task học khởi động lúc 07:00 nhưng đến 19:33 vẫn đang chờ HIEC và không tạo run hoặc chọn khóa mới. HEAD tới EC Points tiếp tục timeout sau 6 giây; vì vậy hôm nay chưa có phút video mới từ runner và chưa đọc được giờ/điểm HIEC. Máy ngủ từ 17:23 đến 19:33, khiến Task review không chạy đúng 19:00 dù `WakeToRun` đã bật; Task chạy bù lúc 19:39 nhưng `page.goto` tiếp tục `ERR_CONNECTION_TIMED_OUT`. Đã sửa wrapper để yêu cầu Windows giữ thức trong suốt lượt chạy từ ngày sau; cần quan sát thực tế. Không có khóa nào được mở/chọn trong ngày này.
+
+## Lượt ngày 21/12/2026
+
+Task 07:00 bị bỏ lỡ vì wrapper từ ngày 20/12 còn chạy khi máy thức dậy; Task Scheduler ghi `NumberOfMissedRuns = 1`. Sau khi wrapper cũ thoát, đã khởi chạy lại Task lúc 07:46, xác nhận `Running` và PID mới. HEAD tới EC Points vẫn timeout dù WARP báo Connected/healthy; chưa có khóa mới được chọn hoặc số giờ/điểm HIEC mới.
 
 ## Việc cần kiểm chứng tiếp
 
