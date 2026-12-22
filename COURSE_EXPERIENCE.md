@@ -265,7 +265,7 @@ Máy vào sleep lúc 20:15 ngày 21/12 với Windows Event 42 `Sleep Reason: App
 
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
-| [Project Management Foundations (2025)](https://www.linkedin.com/learning/project-management-foundations-2025) | Tìm từ LinkedIn Learning search; runner direct lúc 07:29 xác nhận 80 video và 212 phút video chưa xem, bắt đầu phát. | Đang học; cần audit mọi nội dung bắt buộc và Learning History Completed. |
+| [Project Management Foundations (2025)](https://www.linkedin.com/learning/project-management-foundations-2025) | Tìm từ LinkedIn Learning search; runner direct lúc 07:29 xác nhận 80 video và 212 phút chưa xem. Codex app khởi động lại khoảng 08:25, làm tiến trình Node bị ngắt với 36/80 video Viewed và 101 phút đã ghi trong ledger; run.lock còn PID cũ. Lúc 09:34 khởi chạy lại qua Windows Task riêng, runner tự đánh dấu run cũ `interrupted` và tiếp tục từ 36 video đã xem, còn 111 phút mới. | Đang học; cần audit mọi nội dung bắt buộc và Learning History Completed. |
 
 ## Việc cần kiểm chứng tiếp
 
