@@ -259,6 +259,14 @@ Task review EC Points lúc 19:00 chạy đúng giờ nhưng thất bại với `
 | [Learning Data Analytics: 1 Foundations](https://www.linkedin.com/learning/learning-data-analytics-1-foundations) | Chọn từ danh sách khóa thịnh hành trên LinkedIn; runner direct lúc 10:39 xác nhận 209 phút video chưa xem, hoàn tất lúc 12:31. Audit độc lập xác nhận 51/51 video Viewed, Learning History `Completed 12/21/2026`; 7 quiz chương tùy chọn chưa làm nên báo cáo có 51/58 mục Viewed. `dayNewMinutes` sau khóa là 444. | Đã xác minh hoàn thành toàn bộ video bắt buộc trên LinkedIn; HIEC chưa kiểm tra được. |
 | [What Is Generative AI?](https://www.linkedin.com/learning/what-is-generative-ai) | Chọn từ danh sách khóa thịnh hành LinkedIn lúc 13:00; 20 video, 63 phút mới. Runner ghi 20/20 video Viewed lúc 13:34 nhưng báo lỗi vì một bài đọc vừa Viewed chưa kịp cập nhật trong danh mục. Audit độc lập sau đó xác nhận 20/20 video, 26/26 mục bắt buộc Viewed và Learning History `Completed 12/21/2026`; 4 quiz chương tùy chọn chưa làm nên báo cáo có 26/30 mục Viewed. `npm run history` xác nhận lại thẻ Completed; đã khôi phục trạng thái run từ bằng chứng audit, giữ lỗi ban đầu trong `initialError`. Tổng `dayNewMinutes` là 508 theo ledger bài học, đạt mốc 480 phút LinkedIn. Đã thêm lượt chờ/recheck danh mục để tránh lỗi đồng bộ chậm này. | Đã xác minh hoàn thành toàn bộ nội dung bắt buộc trên LinkedIn; HIEC chưa kiểm tra được. |
 
+## Lượt ngày 22/12/2026
+
+Máy vào sleep lúc 20:15 ngày 21/12 với Windows Event 42 `Sleep Reason: Application API` dù thời gian tự sleep/hibernate AC/DC vẫn là 0 (Never); máy thức dậy lúc 07:23 ngày 22/12. Vì vậy Windows Task 07:00 bị bỏ lỡ (`NumberOfMissedRuns = 1`), không có run HIEC mới. Không thể xác định ứng dụng nào yêu cầu sleep từ Event 42. Sau khi máy thức dậy, xác nhận pin 99%, đang sạc, cấu hình Never vẫn giữ nguyên. HEAD EC Points vẫn timeout sau 8 giây dù WARP Connected/healthy; không có khóa HIEC được chọn. Chọn khóa LinkedIn trực tiếp để tiếp tục mục tiêu 480 phút trong ngày.
+
+| Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
+| --- | --- | --- |
+| [Project Management Foundations (2025)](https://www.linkedin.com/learning/project-management-foundations-2025) | Tìm từ LinkedIn Learning search; runner direct lúc 07:29 xác nhận 80 video và 212 phút video chưa xem, bắt đầu phát. | Đang học; cần audit mọi nội dung bắt buộc và Learning History Completed. |
+
 ## Việc cần kiểm chứng tiếp
 
 1. Audit lúc 19:49 ngày 13/12 xác nhận 31/31 khóa đã chọn `Completed`, toàn bộ video và bài đọc bắt buộc Viewed; 8 quiz tùy chọn ở 2 khóa cũ còn để trống. Lượt 12/12 đã hoàn thành năm khóa sau khi sửa một bài thiếu ngày 13/12.
