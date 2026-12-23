@@ -4,9 +4,9 @@ Nguồn: danh sách người dùng gửi trong chat tối 22/12. Tên, thời l�
 
 | Thứ tự | Khóa | Người dùng thấy | Thời lượng hiển thị | Tình trạng automation |
 | --- | --- | --- | --- | --- |
-| 1 | dbt Essential Training | In Progress (95%) | 2h 1m | Chờ probe; ưu tiên hoàn tất phần còn lại. |
-| 2 | Aggregate Operations Planning for Supply Chain Management by ASCM | In Progress (32%) | 58m | Chờ probe. |
-| 3 | Measuring Sustainable Development by SDG Academy | In Progress (29%) | 2h 2m | Chờ probe. |
+| 1 | dbt Essential Training | In Progress (95%) | 2h 1m | Runner 23/12 thấy 0 phút video mới; probe độc lập thấy 39/39 video và 44/44 mục Viewed. Learning History chưa xác nhận Completed vì mới tải được 60 thẻ; cần kiểm lại, không phát lại. |
+| 2 | Aggregate Operations Planning for Supply Chain Management by ASCM | In Progress (32%) | 58m | Runner 23/12 thấy 0 phút video mới; cần audit độc lập sau khi runner khác dừng, chưa xác minh Completed. |
+| 3 | Measuring Sustainable Development by SDG Academy | In Progress (29%) | 2h 2m | Runner 23/12 xác nhận 99 phút video chưa xem, đang chạy direct qua Windows Task. |
 | 4 | Transportation Management by ASCM | Chưa bắt đầu theo danh sách | 1h 10m | Chờ probe. |
 | 5 | AI Infrastructure: LLM, vLLM, and GPUs by KodeKloud | Chưa bắt đầu theo danh sách | 51m | Chờ probe. |
 | 6 | Turn Anxiety into Action with AI: A 10-Day Challenge | Chưa bắt đầu theo danh sách | 32m | Chờ probe. |
