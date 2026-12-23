@@ -9,8 +9,8 @@ Nguồn: danh sách người dùng gửi trong chat tối 22/12. Tên, thời l�
 | 3 | Measuring Sustainable Development by SDG Academy | In Progress (29%) | 2h 2m | Đã hoàn thành 23/12: 7/7 video, 7/7 mục Viewed, Learning History Completed; 99 phút video mới. |
 | 4 | Transportation Management by ASCM | Chưa bắt đầu theo danh sách | 1h 10m | Đã hoàn thành/audit 23/12: 2/2 video, 21/21 mục Viewed, Learning History Completed; ngày tăng khoảng 4 phút video. |
 | 5 | AI Infrastructure: LLM, vLLM, and GPUs by KodeKloud | Chưa bắt đầu theo danh sách | 51m | Runner thấy 0 phút mới và 0 mục bắt buộc chưa Viewed; probe thấy 13/13 video, 14/14 mục Viewed. Cần xác minh Learning History. |
-| 6 | Turn Anxiety into Action with AI: A 10-Day Challenge | Chưa bắt đầu theo danh sách | 32m | Runner 23/12 xác nhận 10 video/14 phút mới; đang chạy. |
-| 7 | Cardiac Patient Care: Coronary Artery Disease | Chưa bắt đầu theo danh sách | 3h 57m | Chờ probe. |
+| 6 | Turn Anxiety into Action with AI: A 10-Day Challenge | Chưa bắt đầu theo danh sách | 32m | Đã hoàn thành/audit 23/12: 10/10 video, 16/16 mục Viewed, Learning History Completed; 14 phút video mới. |
+| 7 | Cardiac Patient Care: Coronary Artery Disease | Chưa bắt đầu theo danh sách | 3h 57m | Probe thấy một video giới thiệu 5 giây và 13 bài đọc; runner đang hoàn thành. Thời lượng bài đọc không tính vào 480 phút video mới. |
 | 8 | Infection Control | Chưa bắt đầu theo danh sách | 2h 44m | Chờ probe. |
 | 9 | Clinical Care for the Heart Failure Patient | Chưa bắt đầu theo danh sách | 2h 26m | Chờ probe. |
 | 10 | Obesity in America: Management and Treatment in Children, Adolescents, and Adults | Chưa bắt đầu theo danh sách | 4h 1m | Chờ probe. |

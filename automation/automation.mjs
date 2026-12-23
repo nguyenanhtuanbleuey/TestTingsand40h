@@ -434,7 +434,8 @@ async function playCourse(page, record, state, gate, { runStartedAt, resumed }) 
   // Every video is played so LinkedIn can complete the course; trailers never count towards minutes.
   const content = new Set(contentLessons(lessons));
   const { videoMinutes } = tocProgress(lessons);
-  if (!hasVideoContent(videoMinutes, record.catalogMinutes))
+  // A directly selected reading course can have only a short format-note trailer.
+  if (record.catalogMinutes > 0 && !hasVideoContent(videoMinutes, record.catalogMinutes))
     throw new Error('Only ' + videoMinutes + ' of ' + record.catalogMinutes + ' catalog minutes are course video');
   const alreadyViewed = lessons.filter((lesson) => lesson.completed).length;
   log('Course lessons found', { title: record.title, count: lessons.length, alreadyViewed, videoMinutes, resumed });
@@ -449,7 +450,7 @@ async function playCourse(page, record, state, gate, { runStartedAt, resumed }) 
     },
     save: () => saveState(state),
     runStartedAt,
-    resumed: resumed || alreadyViewed === lessons.length,
+    resumed: resumed || content.size === 0 || alreadyViewed === lessons.length,
     clock: () => ({ at: stamp(), date: localDate() }),
     onViewed: (lesson) => log('Lesson marked viewed', { courseTitle: record.title, lesson: lesson.title }),
     onError: async (lesson, attempt, error) => {
