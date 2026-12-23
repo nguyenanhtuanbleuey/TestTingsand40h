@@ -449,7 +449,7 @@ async function playCourse(page, record, state, gate, { runStartedAt, resumed }) 
     },
     save: () => saveState(state),
     runStartedAt,
-    resumed,
+    resumed: resumed || alreadyViewed === lessons.length,
     clock: () => ({ at: stamp(), date: localDate() }),
     onViewed: (lesson) => log('Lesson marked viewed', { courseTitle: record.title, lesson: lesson.title }),
     onError: async (lesson, attempt, error) => {
@@ -767,7 +767,8 @@ async function directCourse(inputURL, title) {
       const found = await lessonsFor(page);
       if (found.slug !== slug) throw new Error('LinkedIn opened another course');
       const { videoMinutes, unviewedMinutes } = tocProgress(found.lessons);
-      if (unviewedMinutes <= 0) throw new Error('Course has no new video minutes');
+      if (unviewedMinutes <= 0 && !requiredUnviewedItems(await readCourseItems(page, slug)).length)
+        throw new Error('Course has no new video minutes or required items');
       const record = selectCourse(state, { slug, title, catalogMinutes: videoMinutes }, run.startedAt);
       const course = { title, slug, catalogMinutes: videoMinutes, unviewedVideoMinutes: unviewedMinutes,
         status: 'pending', source: 'linkedin_direct' };
