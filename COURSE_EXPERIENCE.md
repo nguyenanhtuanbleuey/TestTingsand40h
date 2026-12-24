@@ -284,6 +284,14 @@ Máy bỏ lỡ Windows Task 07:00 (`NumberOfMissedRuns = 1`), Task gần nhất 
 | [Project Management Foundations](https://www.linkedin.com/learning/project-management-foundations-57356153) | Chọn bổ sung từ LinkedIn Learning search vì nhiều khóa ASCM/Wild Iris trong danh sách chủ yếu là bài đọc. Runner direct xác nhận 64 video, 169 phút mới và hoàn tất lúc 12:36. Audit độc lập xác nhận 64/64 video, 77/77 mục bắt buộc Viewed và Learning History `Completed 12/23/2026`; 8 quiz chương tùy chọn chưa làm nên tổng mục là 77/85. `dayNewMinutes` là 287. Đây là khóa khác bản 2025 hoàn thành ngày 22/12. | Đã xác minh hoàn thành nội dung bắt buộc trên LinkedIn; HIEC chưa kiểm tra được. |
 | [Project Management with Jira Cloud: Improve Your Process to Effectively Manage and Deliver Work](https://www.linkedin.com/learning/project-management-with-jira-cloud-improve-your-process-to-effectively-manage-and-deliver-work) | Chọn bổ sung từ LinkedIn Learning search để lấp 193 phút video mới còn thiếu ngày 23/12. Runner direct xác nhận 46 video và 195 phút chưa xem; hoàn tất lúc 14:33. Audit độc lập xác nhận 46/46 video, 50/50 mục bắt buộc Viewed và Learning History `Completed 12/23/2026`; 6 quiz chương tùy chọn chưa làm nên tổng mục là 50/56. `dayNewMinutes` là 483, đạt mốc 480 phút LinkedIn hôm nay. | Đã xác minh hoàn thành nội dung bắt buộc trên LinkedIn; HIEC chưa kiểm tra được. |
 
+## Lượt ngày 24/12/2026
+
+Máy sleep lúc 17:33 ngày 23/12 theo Windows Event 42 `Sleep Reason: Application API` dù sleep/hibernate timeout và lid action AC/DC đã đặt Never/Do nothing. Task học 07:00 và review 19:00 ngày 24/12 đều bị bỏ lỡ; không có run LinkedIn mới trước tối. Lúc 20:40 HEAD EC Points vẫn timeout sau 5 giây qua WARP và mạng thường; đã bật lại WARP `Connected/healthy`. Người dùng yêu cầu tiếp tục, nên chạy bù trực tiếp khóa video mới qua Windows Scheduled Task độc lập. Do bắt đầu muộn, không được suy hoặc hứa đủ 480 phút video trong ngày 24/12; ledger sẽ ghi theo ngày thực tế từng video được Viewed.
+
+| Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
+| --- | --- | --- |
+| [Linux Fundamentals by Pearson](https://www.linkedin.com/learning/linux-fundamentals-by-pearson) | Chọn bổ sung từ LinkedIn Learning search để có nội dung video mới trong khi các khóa Wild Iris còn bài kiểm tra/đánh giá bắt buộc. Runner direct lúc 20:43 xác nhận 238 video, 623 phút chưa xem và bắt đầu phát qua Windows Task `HIEC Direct Queue 2026-12-24`. Khóa sẽ qua nửa đêm; tính phút theo ngày ghi trong ledger, audit khi Task hoàn tất. | Đang học; chưa xác nhận hoàn thành. |
+
 ## Việc cần kiểm chứng tiếp
 
 1. Audit lúc 19:49 ngày 13/12 xác nhận 31/31 khóa đã chọn `Completed`, toàn bộ video và bài đọc bắt buộc Viewed; 8 quiz tùy chọn ở 2 khóa cũ còn để trống. Lượt 12/12 đã hoàn thành năm khóa sau khi sửa một bài thiếu ngày 13/12.
