@@ -290,11 +290,15 @@ Máy sleep lúc 17:33 ngày 23/12 theo Windows Event 42 `Sleep Reason: Applicati
 
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
-| [Linux Fundamentals by Pearson](https://www.linkedin.com/learning/linux-fundamentals-by-pearson) | Chọn bổ sung từ LinkedIn Learning search để có nội dung video mới trong khi các khóa Wild Iris còn bài kiểm tra/đánh giá bắt buộc. Runner direct lúc 20:43 xác nhận 238 video, 623 phút chưa xem. Lúc 21:23 Windows trả `EPERM` khi đổi tên `state.json.tmp` thành `state.json`; Node không thoát ngay nên đã dừng Task. Bản tmp là JSON hợp lệ, có 22 bài đã lưu so với 21 ở bản chính; sao lưu bản chính, đưa tmp lên và thêm retry cho thao tác rename khi bị `EPERM/EACCES/EBUSY`. Chạy lại cùng Task lúc 21:49; LinkedIn xác nhận 22 video đã Viewed và còn 555 phút video chưa xem. Khóa sẽ qua nửa đêm; tính phút theo ngày ghi trong ledger, audit khi Task hoàn tất. | Đang học tiếp; chưa xác nhận hoàn thành. |
+| [Linux Fundamentals by Pearson](https://www.linkedin.com/learning/linux-fundamentals-by-pearson) | Chọn bổ sung từ LinkedIn Learning search để có nội dung video mới trong khi các khóa Wild Iris còn bài kiểm tra/đánh giá bắt buộc. Runner direct xác nhận 238 video, 623 phút chưa xem. Lúc 21:23 Windows trả `EPERM` khi đổi tên `state.json.tmp` thành `state.json`; đã dừng Task, xác minh tmp là JSON hợp lệ và có 22 bài đã lưu so với 21 ở bản chính, sao lưu bản chính, đưa tmp lên và thêm retry cho rename. Chạy lại lúc 21:49; LinkedIn xác nhận 22 video đã Viewed. Runner kết thúc lúc 03:01 ngày 25/12, audit độc lập xác nhận 238/238 video, 238/238 mục Viewed và Learning History `Completed 12/25/2026`. Ledger phân 300 phút video mới vào 24/12 và 322 phút vào 25/12 theo timestamp từng bài; tổng 622 phút do làm tròn theo ngày. | Đã xác minh hoàn thành 100% trên LinkedIn; HIEC chưa kiểm tra được. |
 
 ## Lượt ngày 25/12/2026
 
-Runner Linux Fundamentals by Pearson tiếp tục qua nửa đêm. Lúc 00:47 ledger ghi 88 phút video mới ngày 25/12; Task còn `Running` và WARP `Connected/healthy`. HEAD HIEC tiếp tục timeout sau 5 giây. Khi runner kết thúc, audit mọi video/mục bắt buộc và Learning History; sau đó bổ sung khóa video mới nếu ngày 25/12 còn thiếu 480 phút.
+Runner Linux Fundamentals by Pearson tiếp tục qua nửa đêm và hoàn tất lúc 03:01; audit độc lập xác nhận 238/238 video và Learning History Completed. Ledger ghi 322 phút video mới ngày 25/12 từ khóa này. HEAD HIEC lúc 03:52 vẫn timeout sau 5 giây dù WARP `Connected/healthy`. Để bù phần còn thiếu của mốc 480, chọn thêm khóa video từ LinkedIn.
+
+| Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
+| --- | --- | --- |
+| [Project Management Foundations: Schedules](https://www.linkedin.com/learning/project-management-foundations-schedules-2) | Tìm đúng URL qua LinkedIn Learning search; runner direct lúc 03:54 xác nhận 44 video, 127 phút mới. Chạy qua Windows Task `HIEC Direct Queue 2026-12-25`; nếu hoàn tất sẽ đưa tổng ngày lên khoảng 449 phút, sau đó cần thêm một khóa ngắn. | Đang học; cần audit sau khi xong. |
 
 ## Việc cần kiểm chứng tiếp
 
