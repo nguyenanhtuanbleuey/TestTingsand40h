@@ -286,11 +286,15 @@ Máy bỏ lỡ Windows Task 07:00 (`NumberOfMissedRuns = 1`), Task gần nhất 
 
 ## Lượt ngày 24/12/2026
 
-Máy sleep lúc 17:33 ngày 23/12 theo Windows Event 42 `Sleep Reason: Application API` dù sleep/hibernate timeout và lid action AC/DC đã đặt Never/Do nothing. Task học 07:00 và review 19:00 ngày 24/12 đều bị bỏ lỡ; không có run LinkedIn mới trước tối. Lúc 20:40 HEAD EC Points vẫn timeout sau 5 giây qua WARP và mạng thường; đã bật lại WARP `Connected/healthy`. Người dùng yêu cầu tiếp tục, nên chạy bù trực tiếp khóa video mới qua Windows Scheduled Task độc lập. Do bắt đầu muộn, không được suy hoặc hứa đủ 480 phút video trong ngày 24/12; ledger sẽ ghi theo ngày thực tế từng video được Viewed.
+Máy sleep lúc 17:33 ngày 23/12 theo Windows Event 42 `Sleep Reason: Application API` dù sleep/hibernate timeout và lid action AC/DC đã đặt Never/Do nothing. Task học 07:00 và review 19:00 ngày 24/12 đều bị bỏ lỡ; không có run LinkedIn mới trước tối. Lúc 20:40 HEAD EC Points vẫn timeout sau 5 giây qua WARP và mạng thường; đã bật lại WARP `Connected/healthy`. Người dùng yêu cầu tiếp tục, nên chạy bù trực tiếp khóa video mới qua Windows Scheduled Task độc lập. Do bắt đầu muộn, ledger ngày 24/12 kết thúc ở 300 phút video mới theo timestamp từng bài Viewed, thiếu 180 phút so với mục tiêu 480; các video sau nửa đêm được tính cho ngày 25/12. Đây không phải số giờ/điểm HIEC.
 
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
 | [Linux Fundamentals by Pearson](https://www.linkedin.com/learning/linux-fundamentals-by-pearson) | Chọn bổ sung từ LinkedIn Learning search để có nội dung video mới trong khi các khóa Wild Iris còn bài kiểm tra/đánh giá bắt buộc. Runner direct lúc 20:43 xác nhận 238 video, 623 phút chưa xem. Lúc 21:23 Windows trả `EPERM` khi đổi tên `state.json.tmp` thành `state.json`; Node không thoát ngay nên đã dừng Task. Bản tmp là JSON hợp lệ, có 22 bài đã lưu so với 21 ở bản chính; sao lưu bản chính, đưa tmp lên và thêm retry cho thao tác rename khi bị `EPERM/EACCES/EBUSY`. Chạy lại cùng Task lúc 21:49; LinkedIn xác nhận 22 video đã Viewed và còn 555 phút video chưa xem. Khóa sẽ qua nửa đêm; tính phút theo ngày ghi trong ledger, audit khi Task hoàn tất. | Đang học tiếp; chưa xác nhận hoàn thành. |
+
+## Lượt ngày 25/12/2026
+
+Runner Linux Fundamentals by Pearson tiếp tục qua nửa đêm. Lúc 00:47 ledger ghi 88 phút video mới ngày 25/12; Task còn `Running` và WARP `Connected/healthy`. HEAD HIEC tiếp tục timeout sau 5 giây. Khi runner kết thúc, audit mọi video/mục bắt buộc và Learning History; sau đó bổ sung khóa video mới nếu ngày 25/12 còn thiếu 480 phút.
 
 ## Việc cần kiểm chứng tiếp
 
