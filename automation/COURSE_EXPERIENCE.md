@@ -290,7 +290,7 @@ Máy sleep lúc 17:33 ngày 23/12 theo Windows Event 42 `Sleep Reason: Applicati
 
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
-| [Linux Fundamentals by Pearson](https://www.linkedin.com/learning/linux-fundamentals-by-pearson) | Chọn bổ sung từ LinkedIn Learning search để có nội dung video mới trong khi các khóa Wild Iris còn bài kiểm tra/đánh giá bắt buộc. Runner direct lúc 20:43 xác nhận 238 video, 623 phút chưa xem và bắt đầu phát qua Windows Task `HIEC Direct Queue 2026-12-24`. Khóa sẽ qua nửa đêm; tính phút theo ngày ghi trong ledger, audit khi Task hoàn tất. | Đang học; chưa xác nhận hoàn thành. |
+| [Linux Fundamentals by Pearson](https://www.linkedin.com/learning/linux-fundamentals-by-pearson) | Chọn bổ sung từ LinkedIn Learning search để có nội dung video mới trong khi các khóa Wild Iris còn bài kiểm tra/đánh giá bắt buộc. Runner direct lúc 20:43 xác nhận 238 video, 623 phút chưa xem. Lúc 21:23 Windows trả `EPERM` khi đổi tên `state.json.tmp` thành `state.json`; Node không thoát ngay nên đã dừng Task. Bản tmp là JSON hợp lệ, có 22 bài đã lưu so với 21 ở bản chính; sao lưu bản chính, đưa tmp lên và thêm retry cho thao tác rename khi bị `EPERM/EACCES/EBUSY`. Chạy lại cùng Task lúc 21:49; LinkedIn xác nhận 22 video đã Viewed và còn 555 phút video chưa xem. Khóa sẽ qua nửa đêm; tính phút theo ngày ghi trong ledger, audit khi Task hoàn tất. | Đang học tiếp; chưa xác nhận hoàn thành. |
 
 ## Việc cần kiểm chứng tiếp
 

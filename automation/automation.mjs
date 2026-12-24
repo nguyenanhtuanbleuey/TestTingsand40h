@@ -46,7 +46,14 @@ function readState() {
 function saveState(state) {
   const temp = statePath + '.tmp';
   fs.writeFileSync(temp, JSON.stringify(state, null, 2));
-  fs.renameSync(temp, statePath);
+  // Windows can briefly deny replacement while another process scans state.json.
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try { fs.renameSync(temp, statePath); return; }
+    catch (error) {
+      if (!['EPERM', 'EACCES', 'EBUSY'].includes(error.code) || attempt === 4) throw error;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 150 * (attempt + 1));
+    }
+  }
 }
 function log(message, details = {}) {
   const line = redact(JSON.stringify({ at: stamp(), message, ...details }));
