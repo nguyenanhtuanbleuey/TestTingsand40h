@@ -299,7 +299,9 @@ Runner Linux Fundamentals by Pearson tiếp tục qua nửa đêm và hoàn tấ
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
 | [Project Management Foundations: Schedules](https://www.linkedin.com/learning/project-management-foundations-schedules-2) | Tìm đúng URL qua LinkedIn Learning search; runner direct xác nhận 44 video, 127 phút mới và hoàn tất lúc 05:05. Audit độc lập xác nhận 44/44 video, 51/51 mục bắt buộc Viewed và Learning History `Completed 12/25/2026`; 7 quiz chương tùy chọn chưa làm nên tổng mục là 51/58. Ledger ngày 25/12 đạt 450 phút mới sau khóa. | Đã xác minh hoàn thành nội dung bắt buộc trên LinkedIn; HIEC chưa kiểm tra được. |
-| [Project Management: Setting and Managing Expectations](https://www.linkedin.com/learning/project-management-setting-and-managing-expectations) | Tìm từ LinkedIn Learning search để bù 30 phút còn thiếu trong ngày; probe cho thấy 12 video/34 phút chưa xem. Runner direct bắt đầu lúc 05:58 qua Windows Task; cần audit mọi mục bắt buộc và Learning History sau khi kết thúc. Nếu hoàn thành, tổng ngày dự kiến khoảng 484 phút mới. | Đang học; chưa tính vào kết quả hoàn thành. |
+| [Project Management: Setting and Managing Expectations](https://www.linkedin.com/learning/project-management-setting-and-managing-expectations) | Tìm từ LinkedIn Learning search để bù 30 phút còn thiếu trong ngày; runner direct từ 05:58 đến 06:18 xác nhận 34 phút video mới. Audit độc lập lúc 06:57 xác nhận 12/12 video, 14/14 mục bắt buộc Viewed và Learning History `Completed 12/25/2026`; 2 quiz chương tùy chọn chưa làm nên tổng mục là 14/16. Ledger ngày 25/12 đạt 485 phút video mới. | Đã xác minh hoàn thành nội dung bắt buộc trên LinkedIn; HIEC chưa kiểm tra được. |
+
+Ngày 25/12 đã đạt mục tiêu 480 phút video mới và mọi khóa bắt đầu trong ngày đã hoàn thành, được audit. Dừng chọn khóa mới trong ngày. HIEC HEAD lúc 06:57 vẫn timeout sau 5 giây qua WARP `Connected/healthy`; chưa có số giờ/điểm HIEC mới để đối chiếu.
 
 ## Việc cần kiểm chứng tiếp
 
