@@ -28,6 +28,7 @@ Môi trường: tài khoản test HIEC tại `https://member.hiec.com.vn/ec/ec-p
 | 06:57 ngày 25/12 | HEAD EC Points vẫn timeout sau 5 giây qua WARP `Connected/healthy`. LinkedIn Learning đã ghi `Completed 12/25/2026` cho ba khóa được audit hôm nay và ledger đạt 485 phút video mới, nhưng chưa thể đối chiếu giờ/điểm HIEC. |
 | 19:00 ngày 25/12 | Windows Task `HIEC EC Points Review 1900` chạy đúng lịch nhưng trả mã 1 lúc 19:00:27; `page.goto` lỗi `net::ERR_CONNECTION_TIMED_OUT` tại EC Points trước trang đăng nhập. Không có số giờ/điểm HIEC mới để đối chiếu các khóa LinkedIn hoàn thành từ ngày 23/12 trở về trước. |
 | 19:00 ngày 26/12 | Task review trả mã 1 lúc 19:00:32 với cùng lỗi `ERR_CONNECTION_TIMED_OUT` tại EC Points. Chưa thể đọc giờ/điểm HIEC để xác nhận sai lệch đồng bộ. |
+| 19:00 ngày 27/12 | Task review trả mã 1 lúc 19:00:33 với cùng lỗi `ERR_CONNECTION_TIMED_OUT`. Chưa có giờ/điểm HIEC mới để đối chiếu. |
 | Sau 19:00 ngày 18/12 | Audit đọc LinkedIn Learning History cũng thất bại với `net::ERR_CONNECTION_RESET` tại `/learning/me/my-library/completed`. Điều này gợi ý đường mạng trên máy kiểm thử có thể ảnh hưởng nhiều dịch vụ; chưa xác định nguyên nhân. |
 
 Ảnh hưởng: lượt 17/12 chỉ ghi 66/480 phút video mới trong runner trước khi mất kết nối; ngày 18/12 chưa chọn được khóa nào. Không đọc được giờ/điểm HIEC mới, nên chưa thể kết luận việc đồng bộ từng khóa sau 48 giờ. Tám khóa được chọn ngày 17/12 đã được runner xác nhận `Learning History Completed`; audit độc lập đã thử sau khi Task dừng nhưng bị lỗi kết nối LinkedIn.
