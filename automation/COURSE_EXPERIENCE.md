@@ -317,4 +317,8 @@ Người dùng sẽ tự gửi report cho dev và yêu cầu tiếp tục kiểm
 
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
-| [Cloud Native Platform Engineering by Pearson](https://www.linkedin.com/learning/cloud-native-platform-engineering-by-pearson) | Probe ToC xác nhận 75 video, 0 video Viewed, khoảng 623 phút theo cách làm tròn từng video. Runner direct lúc 20:29 đo lại 630 phút chưa xem và bắt đầu phát qua Windows Task. Chỉ tính phút sau khi video có dấu Viewed, và cần audit Learning History Completed sau khi runner kết thúc. | Đang chạy, chưa tính là hoàn thành. |
+| [Cloud Native Platform Engineering by Pearson](https://www.linkedin.com/learning/cloud-native-platform-engineering-by-pearson) | Runner direct từ 20:29 ngày 28/12 đến 02:20 ngày 29/12 đo 630 phút video mới. Audit độc lập lúc 02:33 xác nhận 75/75 video và 75/75 mục Viewed, Learning History `Completed 12/29/2026`. Ledger theo ngày ghi 42 video/379 phút ngày 28/12 và 33 video/250 phút ngày 29/12; 1 phút chênh do làm tròn tổng thời lượng. | Đã xác minh hoàn thành trên LinkedIn; HIEC vẫn timeout nên chưa đối chiếu điểm. |
+
+Ngày 29/12 mới có 250 phút video mới. Để đạt 480 phút trong riêng ngày này, cần thêm ít nhất 230 phút và hoàn thành/audit toàn bộ khóa được chọn.
+
+| [Building Agentic AI by Pearson](https://www.linkedin.com/learning/building-agentic-ai-by-pearson) | Probe trước đó thấy 25 video/288 phút mới, chưa Viewed. Runner direct bắt đầu lúc 02:34 ngày 29/12 và xác nhận lại 25 video/288 phút chưa xem. Cần kiểm tra dấu Viewed từng video và Learning History sau khi Task kết thúc. | Đang chạy, chưa tính là hoàn thành. |
