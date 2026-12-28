@@ -305,7 +305,16 @@ Ngày 25/12 đã đạt mục tiêu 480 phút video mới và mọi khóa bắt 
 
 ## Việc cần kiểm chứng tiếp
 
+
 1. Audit lúc 19:49 ngày 13/12 xác nhận 31/31 khóa đã chọn `Completed`, toàn bộ video và bài đọc bắt buộc Viewed; 8 quiz tùy chọn ở 2 khóa cũ còn để trống. Lượt 12/12 đã hoàn thành năm khóa sau khi sửa một bài thiếu ngày 13/12.
 2. EC Points gần nhất đọc thành công lúc 09:08 ngày 17/12: 62.57h/62.57 điểm tháng 12. Các lượt review 17–22/12 không đọc được HIEC vì lỗi kết nối; Task 19:00 ngày 22/12 cũng timeout. Xem `automation/BUG_REPORT_HIEC_AVAILABILITY_2026-12-18.md`. Ba sai lệch quá 48 giờ đã ghi trong `BUG_REPORT_2026-12-11.md`; cần kênh dev để gửi. Không suy số giờ HIEC từ thời lượng LinkedIn hoặc từ `dayNewMinutes`.
 3. Với mỗi khóa mới được mở, thêm một dòng vào bảng ngay cả khi bị loại; ghi lý do và nguồn quan sát.
 4. Sau 48 giờ từ khi khóa được xác minh hoàn thành, kiểm tra EC Points; nếu thiếu, chuẩn bị bug report cho dev với thời điểm, khóa, bằng chứng và sai lệch.
+
+## Lượt tiếp tục ngày 28/12/2026
+
+Người dùng sẽ tự gửi report cho dev và yêu cầu tiếp tục kiểm thử 8 giờ nội dung mới để đối chiếu sau khi HIEC được sửa. HEAD EC Points lúc 20:26 vẫn timeout sau 8 giây, nên chưa có số giờ/điểm HIEC mới. Probe trực tiếp LinkedIn Learning lúc khoảng 20:30 qua profile automation cho thấy khóa dưới đây chưa có video Viewed. Lượt bắt đầu muộn sẽ ghi phút theo ngày thực tế khi mỗi video được đánh dấu Viewed.
+
+| Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
+| --- | --- | --- |
+| [Cloud Native Platform Engineering by Pearson](https://www.linkedin.com/learning/cloud-native-platform-engineering-by-pearson) | Probe ToC xác nhận 75 video, 0 video Viewed, khoảng 623 phút theo cách làm tròn từng video. Runner direct lúc 20:29 đo lại 630 phút chưa xem và bắt đầu phát qua Windows Task. Chỉ tính phút sau khi video có dấu Viewed, và cần audit Learning History Completed sau khi runner kết thúc. | Đang chạy, chưa tính là hoàn thành. |
