@@ -321,4 +321,6 @@ Người dùng sẽ tự gửi report cho dev và yêu cầu tiếp tục kiểm
 
 Ngày 29/12 mới có 250 phút video mới. Để đạt 480 phút trong riêng ngày này, cần thêm ít nhất 230 phút và hoàn thành/audit toàn bộ khóa được chọn.
 
-| [Building Agentic AI by Pearson](https://www.linkedin.com/learning/building-agentic-ai-by-pearson) | Probe trước đó thấy 25 video/288 phút mới, chưa Viewed. Runner direct bắt đầu lúc 02:34 ngày 29/12 và xác nhận lại 25 video/288 phút chưa xem. Cần kiểm tra dấu Viewed từng video và Learning History sau khi Task kết thúc. | Đang chạy, chưa tính là hoàn thành. |
+| [Building Agentic AI by Pearson](https://www.linkedin.com/learning/building-agentic-ai-by-pearson) | Runner direct từ 02:34 đến 05:08 ngày 29/12 xác nhận 288 phút video mới. Audit độc lập lúc 05:32 xác nhận 25/25 video và 25/25 mục Viewed, Learning History `Completed 12/29/2026`. Sau khóa này, ledger ngày 29/12 đạt 539 phút video mới. | Đã xác minh hoàn thành trên LinkedIn; HIEC vẫn timeout nên chưa đối chiếu điểm. |
+
+Ngày 29/12 đã đạt mục tiêu 480 phút video mới và cả hai khóa đã bắt đầu đều được audit hoàn thành. Dừng chọn khóa mới trong ngày. HEAD HIEC lúc 05:32 vẫn timeout sau 5 giây, nên chưa có số giờ/điểm HIEC mới để xác nhận lỗi đã được sửa.
