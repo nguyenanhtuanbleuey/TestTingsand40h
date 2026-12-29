@@ -23,6 +23,7 @@ Trạng thái: đã có bằng chứng sai lệch theo từng khóa ngày 11/12/
 - Lần đọc EC Points gần nhất thành công lúc 09:08 ngày 17/12 hiển thị 62.57 giờ và 62.57 điểm tháng 12. Chưa có ảnh chụp bảng chi tiết mới để quy phần tăng cho từng khóa.
 - LinkedIn Learning đã xác nhận nhiều khóa hoàn thành sau ngày 17/12. Riêng ngày 25/12, ledger ghi 485 phút video mới từ các khóa đã được audit. Phút video trong ledger không được dùng làm số giờ/điểm HIEC kỳ vọng vì chưa có quy tắc đồng bộ được xác minh.
 - Các lần review 19:00 ngày 25, 26, 27 và 28/12 đều trả `net::ERR_CONNECTION_TIMED_OUT` khi mở EC Points, trước màn hình đăng nhập. Kiểm tra HEAD lúc 20:26 ngày 28/12 cũng timeout sau 8 giây. Vì vậy chưa thể đo sai lệch tổng giờ/điểm mới mà người dùng vừa báo.
+- Lượt kiểm thử tiếp theo ngày 29/12 ghi 539 phút video LinkedIn mới. Audit xác nhận `Cloud Native Platform Engineering by Pearson` có 75/75 mục Viewed và `Building Agentic AI by Pearson` có 25/25 mục Viewed; cả hai hiển thị `Completed 12/29/2026` trong Learning History. Task HIEC review lúc 19:00 ngày 29/12 vẫn lỗi `ERR_CONNECTION_TIMED_OUT`, nên chưa thể xác minh giờ/điểm sau lượt này. Chỉ đối chiếu đồng bộ sau khi HIEC truy cập được và qua lịch cập nhật dữ liệu của hệ thống.
 
 ## Cách tái hiện và điều cần dev kiểm tra
 

@@ -324,3 +324,5 @@ Ngày 29/12 mới có 250 phút video mới. Để đạt 480 phút trong riêng
 | [Building Agentic AI by Pearson](https://www.linkedin.com/learning/building-agentic-ai-by-pearson) | Runner direct từ 02:34 đến 05:08 ngày 29/12 xác nhận 288 phút video mới. Audit độc lập lúc 05:32 xác nhận 25/25 video và 25/25 mục Viewed, Learning History `Completed 12/29/2026`. Sau khóa này, ledger ngày 29/12 đạt 539 phút video mới. | Đã xác minh hoàn thành trên LinkedIn; HIEC vẫn timeout nên chưa đối chiếu điểm. |
 
 Ngày 29/12 đã đạt mục tiêu 480 phút video mới và cả hai khóa đã bắt đầu đều được audit hoàn thành. Dừng chọn khóa mới trong ngày. HEAD HIEC lúc 05:32 vẫn timeout sau 5 giây, nên chưa có số giờ/điểm HIEC mới để xác nhận lỗi đã được sửa.
+
+Task review HIEC chạy đúng 19:00 ngày 29/12 nhưng trả mã 1 lúc 19:00:45 do `ERR_CONNECTION_TIMED_OUT` trước màn hình đăng nhập. Chưa thể đối chiếu giờ/điểm HIEC với 539 phút LinkedIn đã audit.
