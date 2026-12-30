@@ -326,3 +326,11 @@ Ngày 29/12 mới có 250 phút video mới. Để đạt 480 phút trong riêng
 Ngày 29/12 đã đạt mục tiêu 480 phút video mới và cả hai khóa đã bắt đầu đều được audit hoàn thành. Dừng chọn khóa mới trong ngày. HEAD HIEC lúc 05:32 vẫn timeout sau 5 giây, nên chưa có số giờ/điểm HIEC mới để xác nhận lỗi đã được sửa.
 
 Task review HIEC chạy đúng 19:00 ngày 29/12 nhưng trả mã 1 lúc 19:00:45 do `ERR_CONNECTION_TIMED_OUT` trước màn hình đăng nhập. Chưa thể đối chiếu giờ/điểm HIEC với 539 phút LinkedIn đã audit.
+
+## Lượt ngày 30/12/2026
+
+Task 07:00 tiếp tục chờ HIEC nhưng HEAD EC Points vẫn timeout sau 5 giây, nên dừng wrapper và chọn khóa video trực tiếp trên LinkedIn. Probe khóa `Terraform: The Complete Training by Pearson` thấy 169 video/1.280 phút chưa xem, quá dài để hoàn thành trong lượt ngày nên không mở khóa đó. Mục tiêu là ít nhất 480 phút video mới trong ngày và audit mọi khóa đã bắt đầu.
+
+| Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
+| --- | --- | --- |
+| [AWS Cloud Engineer Automation by Pearson](https://www.linkedin.com/learning/aws-cloud-engineer-automation-by-pearson) | Probe thấy 57 video chưa Viewed, khoảng 259 phút theo cách làm tròn từng video. Runner direct từ 07:04 đo lại 271 phút chưa xem và bắt đầu qua Windows Task. Cần xác minh mọi video/mục bắt buộc Viewed và Learning History Completed. | Đang chạy, chưa tính là hoàn thành. |
