@@ -334,10 +334,18 @@ Task 07:00 tiếp tục chờ HIEC nhưng HEAD EC Points vẫn timeout sau 5 gi�
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
 | [AWS Cloud Engineer Automation by Pearson](https://www.linkedin.com/learning/aws-cloud-engineer-automation-by-pearson) | Runner direct từ 07:04 đến 09:30 xác nhận 271 phút video mới. Audit độc lập xác nhận 57/57 video và 57/57 mục Viewed, Learning History `Completed 12/30/2026`. | Đã xác minh hoàn thành trên LinkedIn; HIEC chưa đối chiếu được. |
-| [Generative Analysis: The Power of Generative AI for Object-Oriented Software Engineering with UML by Pearson](https://www.linkedin.com/learning/generative-analysis-the-power-of-generative-ai-for-object-oriented-software-engineering-with-uml-by-pearson) | Runner direct bắt đầu lúc 10:03, đo 380 phút video chưa xem. Máy sleep 11:30–18:38 do `Application API` và Task bị ngắt. Sau khi thức, xác nhận PID trong `run.lock` đã được Windows tái sử dụng cho ứng dụng ChatGPT khởi động sau thời điểm lock, nên bỏ lock cũ và chạy lại Task lúc 18:45. Runner nhận 28/92 video đã Viewed, còn 270 phút chưa xem và đang tiếp tục cùng khóa; không tính khóa Completed trước khi audit. | Đã resume, đang chạy. |
+| [Generative Analysis: The Power of Generative AI for Object-Oriented Software Engineering with UML by Pearson](https://www.linkedin.com/learning/generative-analysis-the-power-of-generative-ai-for-object-oriented-software-engineering-with-uml-by-pearson) | Runner direct đo 380 phút video mới. Máy sleep hai lần ngày 30/12; sau lượt resume ngày 01/01, khóa hoàn tất lúc 11:36. Audit độc lập xác nhận 92/92 video và 92/92 mục Viewed, Learning History `Completed 1/1/2027`. Ledger phân 37 video/153 phút ngày 30/12 và 55 video/227 phút ngày 01/01. | Đã xác minh hoàn thành trên LinkedIn; HIEC chưa đối chiếu được. |
 
 Windows Event 42 ghi sleep lúc 11:30:57 ngày 30/12 và Power-Troubleshooter ghi wake lúc 18:38:19. Lỗi giữ máy thức vẫn tái diễn dù thời gian tự sleep trước đó đã đặt Never; chưa xác định ứng dụng yêu cầu sleep. Lock chỉ chứa PID nên PID tái sử dụng có thể làm runner hiểu sai rằng phiên cũ còn sống. Cần kiểm tra khóa học sau khi Task kết thúc và chỉ tính video có dấu Viewed.
 
 Task review 19:00 ngày 30/12 bị bỏ lỡ (`NumberOfMissedRuns = 1`, `LastRunTime` vẫn 29/12); runner LinkedIn đang hoạt động với lock riêng. HEAD HIEC lúc 19:03 vẫn timeout sau 5 giây. Chưa có số giờ/điểm EC Points mới để đánh giá đồng bộ.
 
 Máy ngủ lần nữa lúc 19:10 ngày 30/12 do `Application API` và chỉ thức lúc 09:28 ngày 01/01/2027. Task Generative Analysis bị ngắt sau 37/92 video Viewed; ngày 30/12 không đạt mục tiêu 480 phút. Review HIEC chạy bù khi máy thức và vẫn lỗi `ERR_CONNECTION_TIMED_OUT`. Không có bằng chứng lượt học ngày 31/12. Lúc 09:33 ngày 01/01, chạy lại Task cùng khóa, runner thấy 227 phút video chưa xem và tiếp tục. Phút mới được ghi vào ngày thực tế của từng video Viewed; chưa gọi khóa Completed trước khi audit.
+
+Kết quả ngày 30/12 là 424 phút video mới (271 AWS + 153 Generative Analysis), thiếu 56 phút so với mốc 480. Ngày 31/12 không có video mới được ghi nhận do máy ngủ. Ngày 01/01 đã ghi 227 phút từ phần còn lại của Generative Analysis. Chọn thêm khóa video để đủ phần thiếu trong ngày 01/01.
+
+## Lượt ngày 01/01/2027
+
+| Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
+| --- | --- | --- |
+| [Intelligent NetDevOps: Automating Network Engineering with AI by Pearson](https://www.linkedin.com/learning/intelligent-netdevops-automating-network-engineering-with-ai-by-pearson) | Probe xác nhận 27 video chưa Viewed, khoảng 257 phút theo cách làm tròn từng video. Runner direct từ 12:37 đo lại 263 phút chưa xem và bắt đầu qua Windows Task. Cần audit mọi video/mục bắt buộc và Learning History khi hoàn tất. | Đang chạy, chưa tính là hoàn thành. |
