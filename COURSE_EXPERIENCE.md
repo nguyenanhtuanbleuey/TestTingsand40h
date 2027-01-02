@@ -356,4 +356,5 @@ Power-Troubleshooter ghi wake lúc 07:04 sau sleep từ 22:26 ngày trước. Pi
 
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
-| [Reliability Engineering in the Cloud by Pearson](https://www.linkedin.com/learning/reliability-engineering-in-the-cloud-by-pearson) | Probe và runner direct cùng xác nhận 50 video/301 phút chưa xem. Task bắt đầu lúc 13:15 ngày 02/01 để tiếp tục mục tiêu 480 phút trong ngày; cần audit mọi video/mục bắt buộc và Learning History khi hoàn tất. | Đang chạy, chưa tính là hoàn thành. |
+| [Reliability Engineering in the Cloud by Pearson](https://www.linkedin.com/learning/reliability-engineering-in-the-cloud-by-pearson) | Runner ghi 301 phút video mới, hoàn tất 15:53 ngày 02/01. Audit độc lập xác nhận 50/50 video và mục bắt buộc Viewed; Learning History `Completed 1/2/2027`. Tổng runner ngày 02/01 sau khóa này là 437 phút. | Đã xác minh hoàn thành trên LinkedIn; HIEC chưa đối chiếu được. |
+| [Software Engineering Principles by Pearson](https://www.linkedin.com/learning/software-engineering-principles-by-pearson) | Runner direct chọn 25 video/157 phút chưa xem và bắt đầu lúc 16:26 ngày 02/01 để vượt mốc 480 phút. Cần audit mọi video/mục bắt buộc và Learning History khi hoàn tất. | Đang chạy, chưa tính là hoàn thành. |
