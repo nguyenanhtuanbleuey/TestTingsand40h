@@ -348,4 +348,8 @@ Kết quả ngày 30/12 là 424 phút video mới (271 AWS + 153 Generative Anal
 
 | Khóa/URL | Bằng chứng và kinh nghiệm automation | Trạng thái |
 | --- | --- | --- |
-| [Intelligent NetDevOps: Automating Network Engineering with AI by Pearson](https://www.linkedin.com/learning/intelligent-netdevops-automating-network-engineering-with-ai-by-pearson) | Probe xác nhận 27 video chưa Viewed, khoảng 257 phút theo cách làm tròn từng video. Runner direct từ 12:37 đo lại 263 phút chưa xem và bắt đầu qua Windows Task. Cần audit mọi video/mục bắt buộc và Learning History khi hoàn tất. | Đang chạy, chưa tính là hoàn thành. |
+| [Intelligent NetDevOps: Automating Network Engineering with AI by Pearson](https://www.linkedin.com/learning/intelligent-netdevops-automating-network-engineering-with-ai-by-pearson) | Runner direct từ 12:37 đo 263 phút video chưa xem. Máy sleep lúc 22:26 ngày 01/01 do `Battery`, Task bị ngắt sau 13/27 video Viewed. Máy thức lúc 07:04 ngày 02/01, HIEC vẫn timeout; chạy lại Task cùng khóa lúc 07:17, runner xác nhận còn 135 phút video chưa xem. Cần audit toàn bộ 27 video/mục và Learning History sau khi hoàn tất. | Đã resume, đang chạy. |
+
+## Lượt ngày 02/01/2027
+
+Power-Troubleshooter ghi wake lúc 07:04 sau sleep từ 22:26 ngày trước. Pin lúc 07:16 còn 41%, Windows báo trạng thái pin OK; chưa xác minh được nguyên nhân nguồn điện. Task 07:00 đang chờ HIEC nên đã dừng wrapper, rồi resume đúng khóa LinkedIn đang dở. Ngày 01/01 ghi 227 phút từ Generative Analysis và 127 phút từ 13 video NetDevOps đã Viewed, tổng 354 phút, thiếu mục tiêu 480. Ngày 02/01 sẽ ghi theo timestamp video thực, không chuyển phần học của ngày 01 sang ngày mới.
